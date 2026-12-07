@@ -1,0 +1,307 @@
+[
+  {
+    "rule_id": "485-phe-age",
+    "visa": "485",
+    "stream": "post-higher-education-work",
+    "check": "age",
+    "operator": "<=",
+    "value": 35,
+    "unit": "years",
+    "exceptions": [
+      {
+        "operator": "<",
+        "value": 50,
+        "applies_if_any": [
+          "holds a Hong Kong passport",
+          "holds a British National (Overseas) passport",
+          "completed a masters degree (research)",
+          "completed a doctoral degree"
+        ]
+      }
+    ],
+    "plain_text": "You must be 35 or under when you apply, or under 50 if an exception applies.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-higher-education-work",
+    "legal_ref": "Migration Regulations 1994, Schedule 1 item 1229(4)(b)",
+    "effective_from": null,
+    "verified_on": "2026-12-07",
+    "source_text_sha256": "cf41924072db79858f0962b9223368f3c3737ef3eb6ec8efba030781f7fae01a"
+  },
+  {
+    "rule_id": "485-phe-completion-timing",
+    "visa": "485",
+    "stream": "post-higher-education-work",
+    "check": "months_since_course_completion",
+    "operator": "<=",
+    "value": 6,
+    "unit": "months",
+    "exceptions": [],
+    "plain_text": "You must have completed your eligible degree in the 6 months immediately before you apply.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-higher-education-work",
+    "legal_ref": "Migration Regulations 1994, Schedule 2 clause 485.231(1B)",
+    "effective_from": null,
+    "verified_on": "2026-12-07",
+    "source_text_sha256": "c5531813d753b41bb40acaa94dd5b0a4cd26d365f2c5f5741caf5cf0b5757d59"
+  },
+  {
+    "rule_id": "485-phe-study-months",
+    "visa": "485",
+    "stream": "post-higher-education-work",
+    "check": "study_calendar_months",
+    "operator": ">=",
+    "value": 16,
+    "unit": "calendar months",
+    "exceptions": [],
+    "plain_text": "Your course or courses must have been completed in a total of at least 16 calendar months.",
+    "source_url": "https://www.legislation.gov.au/F1996B03551/latest/text",
+    "legal_ref": "Migration Regulations 1994, Schedule 2 clause 485.231(1B)(b)",
+    "effective_from": null,
+    "verified_on": "2026-12-07"
+  },
+  {
+    "rule_id": "485-phe-study-years",
+    "visa": "485",
+    "stream": "post-higher-education-work",
+    "check": "study_academic_years",
+    "operator": ">=",
+    "value": 2,
+    "unit": "academic years",
+    "exceptions": [],
+    "plain_text": "Your course or courses must be the result of at least 2 academic years of study.",
+    "source_url": "https://www.legislation.gov.au/F1996B03551/latest/text",
+    "legal_ref": "Migration Regulations 1994, Schedule 2 clause 485.231(1B)(c)",
+    "effective_from": null,
+    "verified_on": "2026-12-07"
+  },
+  {
+    "rule_id": "485-phe-english-ielts-academic",
+    "visa": "485",
+    "stream": "post-higher-education-work",
+    "check": "english_ielts_academic",
+    "operator": ">=",
+    "value": {
+      "overall": 6.5,
+      "listening": 5.5,
+      "reading": 5.5,
+      "writing": 5.5,
+      "speaking": 5.5
+    },
+    "unit": "IELTS band",
+    "conditions": {
+      "test_taken_on_or_after": "2025-08-07",
+      "test_taken_within_months_before_applying": 12
+    },
+    "exceptions": [
+      {
+        "exempt": true,
+        "applies_if_any": [
+          "citizen with a valid United Kingdom passport",
+          "citizen with a valid United States passport",
+          "citizen with a valid Canadian passport",
+          "citizen with a valid New Zealand passport",
+          "citizen with a valid Republic of Ireland passport"
+        ]
+      },
+      {
+        "operator": ">=",
+        "value": {
+          "overall": 6.0,
+          "listening": 5.0,
+          "reading": 5.0,
+          "writing": 5.0,
+          "speaking": 5.0
+        },
+        "applies_if_any": [
+          "holds a Hong Kong passport",
+          "holds a British National (Overseas) passport"
+        ]
+      }
+    ],
+    "plain_text": "IELTS Academic: at least 6.5 overall and 5.5 in each skill, unless an exception applies. Other accepted tests and older test dates are not covered by this rule yet.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-higher-education-work",
+    "legal_ref": "Migration Regulations 1994, Schedule 2 clause 485.212; scores are set by a legislative instrument (not yet checked)",
+    "effective_from": null,
+    "verified_on": "2026-12-07",
+    "source_text_sha256": "3739395668f2bdad234dc14e09730f505b64937a19bb3001e6c67236bd21d1d5"
+  },
+  {
+    "rule_id": "485-pvew-age",
+    "visa": "485",
+    "stream": "post-vocational-education-work",
+    "check": "age",
+    "operator": "<=",
+    "value": 35,
+    "unit": "years",
+    "exceptions": [
+      {
+        "operator": "<",
+        "value": 50,
+        "applies_if_any": [
+          "holds a Hong Kong passport",
+          "holds a British National (Overseas) passport"
+        ]
+      }
+    ],
+    "plain_text": "You must be 35 or under when you apply, or under 50 if you hold a Hong Kong or British National (Overseas) passport.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-vocational-education-work",
+    "legal_ref": "Migration Regulations 1994, Schedule 1 item 1229(4)(b)",
+    "effective_from": null,
+    "verified_on": "2026-12-07",
+    "source_text_sha256": "84120e0a5f5d1d3cadf00b6cfaeb0ee3b31e6fdfa76b5828bf4dc2608403c93d"
+  },
+  {
+    "rule_id": "485-pvew-completion-timing",
+    "visa": "485",
+    "stream": "post-vocational-education-work",
+    "check": "months_since_course_completion",
+    "operator": "<=",
+    "value": 6,
+    "unit": "months",
+    "exceptions": [],
+    "plain_text": "You must have completed your eligible qualification in the 6 months immediately before you apply.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-vocational-education-work",
+    "legal_ref": "Migration Regulations 1994, Schedule 2 clause 485.231(1B)",
+    "effective_from": null,
+    "verified_on": "2026-12-07",
+    "source_text_sha256": "9ec438587281d48cfe638a479324e3230135ecd9d986f35d4ccccd8d6d4f1299"
+  },
+  {
+    "rule_id": "485-pvew-english-ielts-academic",
+    "visa": "485",
+    "stream": "post-vocational-education-work",
+    "check": "english_ielts_academic",
+    "operator": ">=",
+    "value": {
+      "overall": 6.5,
+      "listening": 5.5,
+      "reading": 5.5,
+      "writing": 5.5,
+      "speaking": 5.5
+    },
+    "unit": "IELTS band",
+    "conditions": {
+      "test_taken_on_or_after": "2025-08-07",
+      "test_taken_within_months_before_applying": 12
+    },
+    "exceptions": [
+      {
+        "exempt": true,
+        "applies_if_any": [
+          "citizen with a valid United Kingdom passport",
+          "citizen with a valid United States passport",
+          "citizen with a valid Canadian passport",
+          "citizen with a valid New Zealand passport",
+          "citizen with a valid Republic of Ireland passport"
+        ]
+      },
+      {
+        "operator": ">=",
+        "value": {
+          "overall": 6.0,
+          "listening": 5.0,
+          "reading": 5.0,
+          "writing": 5.0,
+          "speaking": 5.0
+        },
+        "applies_if_any": [
+          "holds a Hong Kong passport",
+          "holds a British National (Overseas) passport"
+        ]
+      }
+    ],
+    "plain_text": "IELTS Academic: at least 6.5 overall and 5.5 in each skill, unless an exception applies. Other accepted tests and older test dates are not covered by this rule yet.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-vocational-education-work",
+    "legal_ref": "Migration Regulations 1994, Schedule 2 clause 485.212; scores are set by a legislative instrument (not yet checked)",
+    "effective_from": null,
+    "verified_on": "2026-12-07",
+    "source_text_sha256": "3739395668f2bdad234dc14e09730f505b64937a19bb3001e6c67236bd21d1d5"
+  },
+  {
+    "rule_id": "485-pvew-study-months",
+    "visa": "485",
+    "stream": "post-vocational-education-work",
+    "check": "study_calendar_months",
+    "operator": ">=",
+    "value": 16,
+    "unit": "calendar months",
+    "exceptions": [],
+    "plain_text": "Your course or courses must have been completed in a total of at least 16 calendar months.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-vocational-education-work",
+    "legal_ref": "Migration Regulations 1994, Schedule 2 clause 485.221(b)",
+    "effective_from": null,
+    "verified_on": "2026-12-07"
+  },
+  {
+    "rule_id": "485-pvew-study-years",
+    "visa": "485",
+    "stream": "post-vocational-education-work",
+    "check": "study_academic_years",
+    "operator": ">=",
+    "value": 2,
+    "unit": "academic years",
+    "exceptions": [],
+    "plain_text": "Your course or courses must be the result of at least 2 academic years of study.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-vocational-education-work",
+    "legal_ref": "Migration Regulations 1994, Schedule 2 clause 485.221(c)",
+    "effective_from": null,
+    "verified_on": "2026-12-07"
+  },
+  {
+    "rule_id": "485-pvew-skills-assessment-age",
+    "visa": "485",
+    "stream": "post-vocational-education-work",
+    "check": "skills_assessment_validity_years",
+    "operator": "<=",
+    "value": 3,
+    "unit": "years",
+    "exceptions": [],
+    "plain_text": "Your skills assessment must have been issued in the last 3 years, and must not have expired if it states a validity period.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-vocational-education-work",
+    "legal_ref": "Migration Regulations 1994, Schedule 2 clause 485.224(1) and (1A)",
+    "effective_from": null,
+    "verified_on": "2026-12-07",
+    "source_text_sha256": "f509301afca99ba492f9f2a37331efda4dfc90dace0fe2f898be264da09b1435"
+  },
+  {
+    "rule_id": "485-sphe-age",
+    "visa": "485",
+    "stream": "second-post-higher-education-work",
+    "check": "age",
+    "operator": "<=",
+    "value": 35,
+    "unit": "years",
+    "exceptions": [
+      {
+        "operator": "<",
+        "value": 50,
+        "applies_if_any": [
+          "holds a Hong Kong passport",
+          "holds a British National (Overseas) passport",
+          "completed a masters degree (research)",
+          "completed a doctoral degree"
+        ]
+      }
+    ],
+    "plain_text": "You must be 35 or under when you apply, or under 50 if an exception applies.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/second-post-higher-education-work",
+    "legal_ref": "Migration Regulations 1994, Schedule 1 item 1229(4)(b)",
+    "effective_from": null,
+    "verified_on": "2026-12-07",
+    "source_text_sha256": "b3dddf9c7fe89932c18a17484d8e7c6525e39d01c65eb34278b82b4b0141c121"
+  },
+  {
+    "rule_id": "485-sphe-regional-years",
+    "visa": "485",
+    "stream": "second-post-higher-education-work",
+    "check": "years_lived_in_designated_regional_area",
+    "operator": ">=",
+    "value": 2,
+    "unit": "years",
+    "exceptions": [],
+    "plain_text": "You must have lived in a designated regional area for at least 2 years immediately before applying.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/second-post-higher-education-work",
+    "legal_ref": "Migration Regulations 1994, Schedule 2 clauses 485.232(2) and 485.233(2)",
+    "effective_from": null,
+    "verified_on": "2026-12-07",
+    "source_text_sha256": "de51ba393ec4e962c579f053aae7db1405ef199a558a576f2a2d09b2391bbedd"
+  }
+]

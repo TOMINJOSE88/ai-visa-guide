@@ -1,0 +1,223 @@
+"""Check the gold rules against the newest silver data, and approve them.
+
+    python pipeline/gold.py                        # report only, changes nothing
+    python pipeline/gold.py --approve 485-phe-age  # approve one rule you have checked
+
+Rules for all three 485 streams are in gold/485_rules.json; each rule's "stream"
+says which silver page it is checked against.
+
+Statuses
+    unchanged   the page still gives the same values
+    CHANGED     the page gives different values, or its wording changed
+    NOT FOUND   the script could not read the value, so check the page yourself
+    manual      the value is not in the web pages (check the regulations)
+
+Only --approve writes to the rules file. The script never approves a rule itself.
+"""
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+from datetime import date, datetime
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+SKILLS = ["overall", "listening", "reading", "writing", "speaking"]
+HONG_KONG = ["holds a Hong Kong passport", "holds a British National (Overseas) passport"]
+COUNTRIES = {
+    "The United Kingdom": "United Kingdom",
+    "The United States of America": "United States",
+    "Canada": "Canadian",
+    "New Zealand": "New Zealand",
+    "The Republic of Ireland": "Republic of Ireland",
+}
+
+
+def section(sections: list, phrase: str) -> dict:
+    """The one section whose heading contains the phrase."""
+    found = [s for s in sections if phrase in s["heading"][-1]]
+    if len(found) != 1:
+        raise ValueError(f"expected 1 section called '{phrase}', found {len(found)}")
+    return found[0]
+
+
+def number(pattern: str, text: str) -> int:
+    match = re.search(pattern, text)
+    if not match:
+        raise ValueError(f"sentence not found: {pattern}")
+    return int(match.group(1))
+
+
+# Each extractor returns (values the page gives, page text they came from).
+
+def extract_age(sections):
+    text = section(sections, "Be this age")["text"]
+    keywords = {
+        "Hong Kong": HONG_KONG[0],
+        "British National Overseas": HONG_KONG[1],
+        "Masters (research)": "completed a masters degree (research)",
+        "Doctoral": "completed a doctoral degree",
+    }
+    return {
+        "operator": "<=",
+        "value": number(r"must be (\d+) years of age or under", text),
+        "exceptions": [{
+            "operator": "<",
+            "value": number(r"under (\d+) years of age when", text),
+            "applies_if_any": [label for word, label in keywords.items() if word in text],
+        }],
+    }, text
+
+
+def extract_timing(sections):
+    text = section(sections, "Meet the Temporary Graduate visa study requirement")["text"]
+    months = number(r"in the (\d+) months immediately before the day you apply", text)
+    return {"operator": "<=", "value": months, "exceptions": []}, text
+
+
+def ielts_scores(table: list) -> dict:
+    column = table[0].index("IELTS Academic")
+    scores = {row[0].lower(): float(row[column]) for row in table[1:]}
+    if sorted(scores) != sorted(SKILLS):
+        raise ValueError("IELTS table rows are not the expected ones")
+    return {skill: scores[skill] for skill in SKILLS}
+
+
+def extract_english(sections):
+    part = section(sections, "level of English language")
+    lines = part["text"].split("\n")
+
+    # The new tables: first for everyone, second for Hong Kong / BNO holders.
+    titles = [l for l in lines if l.startswith("Acceptable minimum scores") and "on or after" in l]
+    tables = [t for t in part["tables"] if t and "IELTS Academic" in t[0]]
+    if len(titles) != 2 or len(tables) != 2 or "Holders" in titles[0] or "Holders" not in titles[1]:
+        raise ValueError("English score tables are not laid out as expected")
+    since = re.search(r"on or after (\d+ \w+ \d{4})", titles[0])
+    if not since:
+        raise ValueError("test date not found in the table title")
+
+    start = next((i for i, l in enumerate(lines) if "following countries" in l), None)
+    end = next((i for i, l in enumerate(lines) if l.startswith("In the ")), None)
+    if start is None or end is None:
+        raise ValueError("exempt passport list not found")
+    countries = [l.rstrip(".") for l in lines[start + 1:end]]
+    unknown = [c for c in countries if c not in COUNTRIES]
+    if unknown or not countries:
+        raise ValueError(f"unexpected text in the passport list: {unknown}")
+
+    return {
+        "operator": ">=",
+        "value": ielts_scores(tables[0]),
+        "conditions": {
+            "test_taken_on_or_after": datetime.strptime(since.group(1), "%d %B %Y").date().isoformat(),
+            "test_taken_within_months_before_applying": number(
+                r"In the (\d+) months immediately before", part["text"]),
+        },
+        "exceptions": [
+            {"exempt": True,
+             "applies_if_any": [f"citizen with a valid {COUNTRIES[c]} passport" for c in countries]},
+            {"operator": ">=", "value": ielts_scores(tables[1]), "applies_if_any": HONG_KONG},
+        ],
+    }, part["text"]
+
+
+def extract_skills_validity(sections):
+    text = section(sections, "Have skills and qualifications that Australia needs")["text"]
+    years = number(r"valid for a maximum of (\d+) years", text)
+    return {"operator": "<=", "value": years, "exceptions": []}, text
+
+
+def extract_regional_years(sections):
+    text = section(sections, "Lived in a designated regional area")["text"]
+    years = number(r"at least (\d+) years immediately before applying", text)
+    return {"operator": ">=", "value": years, "exceptions": []}, text
+
+
+EXTRACTORS = {
+    "485-phe-age": extract_age,
+    "485-phe-completion-timing": extract_timing,
+    "485-phe-english-ielts-academic": extract_english,
+    "485-pvew-age": extract_age,
+    "485-pvew-completion-timing": extract_timing,
+    "485-pvew-english-ielts-academic": extract_english,
+    "485-pvew-skills-assessment-age": extract_skills_validity,
+    "485-sphe-age": extract_age,
+    "485-sphe-regional-years": extract_regional_years,
+}
+
+
+def load_sections(silver: Path, stream: str) -> list | None:
+    """Sections of the newest silver file for one stream, or None."""
+    files = sorted(silver.glob(f"*/{stream}/sections.json"))
+    if not files:
+        return None
+    return json.loads(files[-1].read_text(encoding="utf-8"))["sections"]
+
+
+def check(rule: dict, sections: list | None) -> tuple[str, list[str], dict, str | None]:
+    """Return (status, detail lines, new values, hash of the source text)."""
+    extractor = EXTRACTORS.get(rule["rule_id"])
+    if not extractor:
+        return "manual", [], {}, None
+    if sections is None:
+        return "NOT FOUND", [f"no silver data for {rule['stream']}"], {}, None
+    try:
+        new, text = extractor(sections)
+    except (ValueError, IndexError) as exc:
+        return "NOT FOUND", [str(exc)], {}, None
+
+    text_hash = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    details = [f"{key}: gold has {rule.get(key)}\n{' ' * len(key)}  page has {value}"
+               for key, value in new.items() if rule.get(key) != value]
+    # Catches new conditions that the extractor does not understand.
+    if rule.get("source_text_sha256") not in (None, text_hash):
+        details.append("the page wording changed since you approved this rule: read it again")
+    return ("CHANGED" if details else "unchanged"), details, new, text_hash
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Check and approve the 485 gold rules.")
+    parser.add_argument("--approve", metavar="RULE_ID", help="approve one rule you have checked")
+    parser.add_argument("--rules", type=Path, default=PROJECT_ROOT / "gold" / "485_rules.json")
+    parser.add_argument("--silver", type=Path, default=PROJECT_ROOT / "silver" / "homeaffairs" / "485")
+    args = parser.parse_args()
+
+    if not any(args.silver.glob("*/*/sections.json")):
+        print("No silver data. Run pipeline/parse.py first.", file=sys.stderr)
+        return 1
+    rules = json.loads(args.rules.read_text(encoding="utf-8"))
+
+    if args.approve:
+        rule = next((r for r in rules if r["rule_id"] == args.approve), None)
+        if rule is None:
+            print(f"No rule called {args.approve}", file=sys.stderr)
+            return 1
+        status, details, new, text_hash = check(rule, load_sections(args.silver, rule["stream"]))
+        if status == "NOT FOUND":
+            print(f"Not approved, the page could not be read: {details[0]}", file=sys.stderr)
+            return 1
+        for line in details:
+            print(line)
+        rule.update(new)
+        if text_hash:
+            rule["source_text_sha256"] = text_hash
+        rule["verified_on"] = date.today().isoformat()
+        args.rules.write_text(json.dumps(rules, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"approved {args.approve}")
+        return 0
+
+    needs_review = False
+    for rule in rules:
+        status, details, _, _ = check(rule, load_sections(args.silver, rule["stream"]))
+        approved = rule["verified_on"] or "NOT APPROVED"
+        print(f"{status:10} {rule['rule_id']:34} {approved}")
+        for line in details:
+            print(f"    {line}")
+        needs_review = needs_review or status in ("CHANGED", "NOT FOUND")
+    return 1 if needs_review else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

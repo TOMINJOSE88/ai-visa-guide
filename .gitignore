@@ -2,3 +2,5 @@
 .env
 __pycache__/
 bronze/
+silver/
+visa485_results.json

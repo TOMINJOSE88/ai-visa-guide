@@ -87,19 +87,27 @@ def check_skills_assessment(profile: Profile, rule: Rule) -> CheckResult:
 
 
 def check_english(profile: Profile, rule: Rule) -> CheckResult:
-    """IELTS Academic scores, with passport exemptions and the Hong Kong / BNO lower scores."""
+    """The person's English test against that test's minimum scores.
+
+    Passport exemptions and the Hong Kong / BNO lower scores come from the rule's exceptions.
+    """
     claimed = profile.exceptions_claimed
-    needed = rule.value
+    needed_by_test = rule.value
     for exception in rule.exceptions:
         matches = [label for label in exception["applies_if_any"] if label in claimed]
         if not matches:
             continue
         if exception.get("exempt"):
             return result(rule, True, f"No English test is needed: {matches[0]}.")
-        needed = exception["value"]
+        needed_by_test = exception["value"]
 
-    if profile.english_test != "IELTS Academic":
-        return result(rule, False, "Only IELTS Academic is checked so far. Other tests are not covered yet.")
+    test = profile.english_test
+    if test is None:
+        return result(rule, False, "We need your English test name and scores to check this.")
+    if test in rule.conditions["not_accepted_tests"]:
+        return result(rule, False, f"{test} is not accepted for this visa.")
+    if test not in needed_by_test:
+        return result(rule, False, f"'{test}' is not an accepted test. Accepted: {', '.join(needed_by_test)}.")
     if profile.english_test_date is None or profile.application_date is None:
         return result(rule, False, "The test date and application date are both needed.")
 
@@ -111,12 +119,12 @@ def check_english(profile: Profile, rule: Rule) -> CheckResult:
     if profile.english_test_date < earliest or profile.english_test_date > profile.application_date:
         return result(rule, False, f"The test must be taken in the {months} months before applying (on or after {earliest}).")
 
-    low = [f"{skill} {profile.english_scores.get(skill)} (needs {score})"
-           for skill, score in needed.items()
+    low = [f"{skill} {profile.english_scores.get(skill)} (needs {score:g})"
+           for skill, score in needed_by_test[test].items()
            if profile.english_scores.get(skill) is None or profile.english_scores[skill] < score]
     if low:
-        return result(rule, False, "Scores too low or missing: " + ", ".join(low) + ".")
-    return result(rule, True, "All IELTS Academic scores meet the minimum.")
+        return result(rule, False, f"{test} scores too low or missing: " + ", ".join(low) + ".")
+    return result(rule, True, f"All {test} scores meet the minimum.")
 
 
 CHECKS = {
@@ -124,7 +132,7 @@ CHECKS = {
     "months_since_course_completion": check_completion_timing,
     "study_calendar_months": check_study_months,
     "study_academic_years": check_study_years,
-    "english_ielts_academic": check_english,
+    "english_language_test": check_english,
     "skills_assessment_validity_years": check_skills_assessment,
     "years_lived_in_designated_regional_area": check_regional_years,
 }

@@ -99,7 +99,7 @@ def test_study_years(rules, years, expected):
 
 # English
 def english(rules, **changes):
-    return outcome(make_profile(**changes), PHE, rules)["485-phe-english-ielts-academic"]
+    return outcome(make_profile(**changes), PHE, rules)["485-phe-english"]
 
 
 def scores(**changes):
@@ -136,8 +136,40 @@ def test_english_test_date_rules(rules):
     assert english(rules, english_test_date=date(2025, 12, 6)) is False  # more than 12 months old
 
 
-def test_english_other_tests_are_not_covered(rules):
-    assert english(rules, english_test="PTE Academic") is False
+# (test, overall, listening, reading, writing, speaking) minimums for everyone
+MINIMUMS = [
+    ("CELPIP General", 8, 6, 6, 6, 6),
+    ("IELTS General Training", 6.5, 5.5, 5.5, 5.5, 5.5),
+    ("LANGUAGECERT Academic", 67, 49, 54, 56, 62),
+    ("MET", 58, 53, 51, 51, 43),
+    ("OET", 1310, 260, 280, 260, 310),
+    ("PTE Academic", 55, 40, 42, 41, 39),
+    ("TOEFL iBT", 81, 12, 12, 14, 17),
+]
+SKILL_NAMES = ["overall", "listening", "reading", "writing", "speaking"]
+
+
+@pytest.mark.parametrize("row", MINIMUMS, ids=[m[0] for m in MINIMUMS])
+def test_english_every_test_exact_minimum_passes_and_one_below_fails(rules, row):
+    name, exact = row[0], dict(zip(SKILL_NAMES, row[1:]))
+    assert english(rules, english_test=name, english_scores=exact) is True
+    for skill in SKILL_NAMES:
+        below = {**exact, skill: exact[skill] - 0.5}
+        assert english(rules, english_test=name, english_scores=below) is False, (name, skill)
+
+
+def test_english_hong_kong_uses_each_tests_lower_scores(rules):
+    pte_hk = dict(overall=47, listening=33, reading=36, writing=29, speaking=24)
+    assert english(rules, english_test="PTE Academic", english_scores=pte_hk) is False
+    assert english(rules, english_test="PTE Academic", english_scores=pte_hk, exceptions_claimed=[HK]) is True
+
+
+def test_english_c1_advanced_is_not_accepted(rules):
+    assert english(rules, english_test="C1 Advanced", english_scores=scores(overall=200)) is False
+
+
+def test_english_unknown_test_fails(rules):
+    assert english(rules, english_test="Made Up Test") is False
 
 
 # skills assessment and regional years

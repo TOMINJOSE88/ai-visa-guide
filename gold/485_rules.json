@@ -73,20 +73,74 @@
     "verified_on": "2026-12-07"
   },
   {
-    "rule_id": "485-phe-english-ielts-academic",
+    "rule_id": "485-phe-english",
     "visa": "485",
     "stream": "post-higher-education-work",
-    "check": "english_ielts_academic",
+    "check": "english_language_test",
     "operator": ">=",
     "value": {
-      "overall": 6.5,
-      "listening": 5.5,
-      "reading": 5.5,
-      "writing": 5.5,
-      "speaking": 5.5
+      "CELPIP General": {
+        "overall": 8.0,
+        "listening": 6.0,
+        "reading": 6.0,
+        "writing": 6.0,
+        "speaking": 6.0
+      },
+      "IELTS Academic": {
+        "overall": 6.5,
+        "listening": 5.5,
+        "reading": 5.5,
+        "writing": 5.5,
+        "speaking": 5.5
+      },
+      "IELTS General Training": {
+        "overall": 6.5,
+        "listening": 5.5,
+        "reading": 5.5,
+        "writing": 5.5,
+        "speaking": 5.5
+      },
+      "LANGUAGECERT Academic": {
+        "overall": 67.0,
+        "listening": 49.0,
+        "reading": 54.0,
+        "writing": 56.0,
+        "speaking": 62.0
+      },
+      "MET": {
+        "overall": 58.0,
+        "listening": 53.0,
+        "reading": 51.0,
+        "writing": 51.0,
+        "speaking": 43.0
+      },
+      "OET": {
+        "overall": 1310.0,
+        "listening": 260.0,
+        "reading": 280.0,
+        "writing": 260.0,
+        "speaking": 310.0
+      },
+      "PTE Academic": {
+        "overall": 55.0,
+        "listening": 40.0,
+        "reading": 42.0,
+        "writing": 41.0,
+        "speaking": 39.0
+      },
+      "TOEFL iBT": {
+        "overall": 81.0,
+        "listening": 12.0,
+        "reading": 12.0,
+        "writing": 14.0,
+        "speaking": 17.0
+      }
     },
-    "unit": "IELTS band",
+    "unit": "test score (each test uses its own scale)",
     "conditions": {
+      "not_accepted_tests": [
+        "C1 Advanced"
+      ],
       "test_taken_on_or_after": "2025-08-07",
       "test_taken_within_months_before_applying": 12
     },
@@ -104,11 +158,62 @@
       {
         "operator": ">=",
         "value": {
-          "overall": 6.0,
-          "listening": 5.0,
-          "reading": 5.0,
-          "writing": 5.0,
-          "speaking": 5.0
+          "CELPIP General": {
+            "overall": 7.0,
+            "listening": 5.0,
+            "reading": 5.0,
+            "writing": 5.0,
+            "speaking": 5.0
+          },
+          "IELTS Academic": {
+            "overall": 6.0,
+            "listening": 5.0,
+            "reading": 5.0,
+            "writing": 5.0,
+            "speaking": 5.0
+          },
+          "IELTS General Training": {
+            "overall": 6.0,
+            "listening": 5.0,
+            "reading": 5.0,
+            "writing": 5.0,
+            "speaking": 5.0
+          },
+          "LANGUAGECERT Academic": {
+            "overall": 61.0,
+            "listening": 41.0,
+            "reading": 44.0,
+            "writing": 45.0,
+            "speaking": 54.0
+          },
+          "MET": {
+            "overall": 53.0,
+            "listening": 49.0,
+            "reading": 47.0,
+            "writing": 45.0,
+            "speaking": 38.0
+          },
+          "OET": {
+            "overall": 1210.0,
+            "listening": 220.0,
+            "reading": 240.0,
+            "writing": 200.0,
+            "speaking": 270.0
+          },
+          "PTE Academic": {
+            "overall": 47.0,
+            "listening": 33.0,
+            "reading": 36.0,
+            "writing": 29.0,
+            "speaking": 24.0
+          },
+          "TOEFL iBT": {
+            "overall": 67.0,
+            "listening": 8.0,
+            "reading": 8.0,
+            "writing": 9.0,
+            "speaking": 14.0
+          }
         },
         "applies_if_any": [
           "holds a Hong Kong passport",
@@ -116,7 +221,7 @@
         ]
       }
     ],
-    "plain_text": "IELTS Academic: at least 6.5 overall and 5.5 in each skill, unless an exception applies. Other accepted tests and older test dates are not covered by this rule yet.",
+    "plain_text": "Pass one accepted English test taken on or after 7 August 2025 and within 12 months before applying, with at least the overall and per-skill scores for that test. Citizens of the UK, US, Canada, NZ and Ireland with a valid passport are exempt. Hong Kong and BNO passport holders have lower scores. C1 Advanced is not accepted.",
     "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-higher-education-work",
     "legal_ref": "Migration Regulations 1994, Schedule 2 clause 485.212; scores are set by a legislative instrument (not yet checked)",
     "effective_from": null,
@@ -165,20 +270,74 @@
     "source_text_sha256": "9ec438587281d48cfe638a479324e3230135ecd9d986f35d4ccccd8d6d4f1299"
   },
   {
-    "rule_id": "485-pvew-english-ielts-academic",
+    "rule_id": "485-pvew-english",
     "visa": "485",
     "stream": "post-vocational-education-work",
-    "check": "english_ielts_academic",
+    "check": "english_language_test",
     "operator": ">=",
     "value": {
-      "overall": 6.5,
-      "listening": 5.5,
-      "reading": 5.5,
-      "writing": 5.5,
-      "speaking": 5.5
+      "CELPIP General": {
+        "overall": 8.0,
+        "listening": 6.0,
+        "reading": 6.0,
+        "writing": 6.0,
+        "speaking": 6.0
+      },
+      "IELTS Academic": {
+        "overall": 6.5,
+        "listening": 5.5,
+        "reading": 5.5,
+        "writing": 5.5,
+        "speaking": 5.5
+      },
+      "IELTS General Training": {
+        "overall": 6.5,
+        "listening": 5.5,
+        "reading": 5.5,
+        "writing": 5.5,
+        "speaking": 5.5
+      },
+      "LANGUAGECERT Academic": {
+        "overall": 67.0,
+        "listening": 49.0,
+        "reading": 54.0,
+        "writing": 56.0,
+        "speaking": 62.0
+      },
+      "MET": {
+        "overall": 58.0,
+        "listening": 53.0,
+        "reading": 51.0,
+        "writing": 51.0,
+        "speaking": 43.0
+      },
+      "OET": {
+        "overall": 1310.0,
+        "listening": 260.0,
+        "reading": 280.0,
+        "writing": 260.0,
+        "speaking": 310.0
+      },
+      "PTE Academic": {
+        "overall": 55.0,
+        "listening": 40.0,
+        "reading": 42.0,
+        "writing": 41.0,
+        "speaking": 39.0
+      },
+      "TOEFL iBT": {
+        "overall": 81.0,
+        "listening": 12.0,
+        "reading": 12.0,
+        "writing": 14.0,
+        "speaking": 17.0
+      }
     },
-    "unit": "IELTS band",
+    "unit": "test score (each test uses its own scale)",
     "conditions": {
+      "not_accepted_tests": [
+        "C1 Advanced"
+      ],
       "test_taken_on_or_after": "2025-08-07",
       "test_taken_within_months_before_applying": 12
     },
@@ -196,11 +355,62 @@
       {
         "operator": ">=",
         "value": {
-          "overall": 6.0,
-          "listening": 5.0,
-          "reading": 5.0,
-          "writing": 5.0,
-          "speaking": 5.0
+          "CELPIP General": {
+            "overall": 7.0,
+            "listening": 5.0,
+            "reading": 5.0,
+            "writing": 5.0,
+            "speaking": 5.0
+          },
+          "IELTS Academic": {
+            "overall": 6.0,
+            "listening": 5.0,
+            "reading": 5.0,
+            "writing": 5.0,
+            "speaking": 5.0
+          },
+          "IELTS General Training": {
+            "overall": 6.0,
+            "listening": 5.0,
+            "reading": 5.0,
+            "writing": 5.0,
+            "speaking": 5.0
+          },
+          "LANGUAGECERT Academic": {
+            "overall": 61.0,
+            "listening": 41.0,
+            "reading": 44.0,
+            "writing": 45.0,
+            "speaking": 54.0
+          },
+          "MET": {
+            "overall": 53.0,
+            "listening": 49.0,
+            "reading": 47.0,
+            "writing": 45.0,
+            "speaking": 38.0
+          },
+          "OET": {
+            "overall": 1210.0,
+            "listening": 220.0,
+            "reading": 240.0,
+            "writing": 200.0,
+            "speaking": 270.0
+          },
+          "PTE Academic": {
+            "overall": 47.0,
+            "listening": 33.0,
+            "reading": 36.0,
+            "writing": 29.0,
+            "speaking": 24.0
+          },
+          "TOEFL iBT": {
+            "overall": 67.0,
+            "listening": 8.0,
+            "reading": 8.0,
+            "writing": 9.0,
+            "speaking": 14.0
+          }
         },
         "applies_if_any": [
           "holds a Hong Kong passport",
@@ -208,7 +418,7 @@
         ]
       }
     ],
-    "plain_text": "IELTS Academic: at least 6.5 overall and 5.5 in each skill, unless an exception applies. Other accepted tests and older test dates are not covered by this rule yet.",
+    "plain_text": "Pass one accepted English test taken on or after 7 August 2025 and within 12 months before applying, with at least the overall and per-skill scores for that test. Citizens of the UK, US, Canada, NZ and Ireland with a valid passport are exempt. Hong Kong and BNO passport holders have lower scores. C1 Advanced is not accepted.",
     "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-vocational-education-work",
     "legal_ref": "Migration Regulations 1994, Schedule 2 clause 485.212; scores are set by a legislative instrument (not yet checked)",
     "effective_from": null,

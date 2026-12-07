@@ -77,12 +77,23 @@ def extract_timing(sections):
     return {"operator": "<=", "value": months, "exceptions": []}, text
 
 
-def ielts_scores(table: list) -> dict:
-    column = table[0].index("IELTS Academic")
-    scores = {row[0].lower(): float(row[column]) for row in table[1:]}
-    if sorted(scores) != sorted(SKILLS):
-        raise ValueError("IELTS table rows are not the expected ones")
-    return {skill: scores[skill] for skill in SKILLS}
+def test_scores(table: list) -> tuple[dict, list]:
+    """Read a score table. Returns ({test: {skill: score}}, [tests not accepted])."""
+    rows = {row[0].lower(): row for row in table[1:]}
+    if sorted(rows) != sorted(SKILLS):
+        raise ValueError("English score table rows are not the expected ones")
+    scores, not_accepted = {}, []
+    for column, name in enumerate(table[0]):
+        if column == 0:
+            continue
+        name = name.rstrip("*").strip()
+        if rows["overall"][column] == "Not accepted":
+            not_accepted.append(name)
+            continue
+        scores[name] = {skill: float(rows[skill][column]) for skill in SKILLS}
+    if "IELTS Academic" not in scores:
+        raise ValueError("IELTS Academic column not found")
+    return scores, not_accepted
 
 
 def extract_english(sections):
@@ -107,10 +118,16 @@ def extract_english(sections):
     if unknown or not countries:
         raise ValueError(f"unexpected text in the passport list: {unknown}")
 
+    standard, not_accepted = test_scores(tables[0])
+    hong_kong, hong_kong_not_accepted = test_scores(tables[1])
+    if hong_kong_not_accepted != not_accepted:
+        raise ValueError("the two tables do not reject the same tests")
+
     return {
         "operator": ">=",
-        "value": ielts_scores(tables[0]),
+        "value": standard,
         "conditions": {
+            "not_accepted_tests": not_accepted,
             "test_taken_on_or_after": datetime.strptime(since.group(1), "%d %B %Y").date().isoformat(),
             "test_taken_within_months_before_applying": number(
                 r"In the (\d+) months immediately before", part["text"]),
@@ -118,7 +135,7 @@ def extract_english(sections):
         "exceptions": [
             {"exempt": True,
              "applies_if_any": [f"citizen with a valid {COUNTRIES[c]} passport" for c in countries]},
-            {"operator": ">=", "value": ielts_scores(tables[1]), "applies_if_any": HONG_KONG},
+            {"operator": ">=", "value": hong_kong, "applies_if_any": HONG_KONG},
         ],
     }, part["text"]
 
@@ -138,10 +155,10 @@ def extract_regional_years(sections):
 EXTRACTORS = {
     "485-phe-age": extract_age,
     "485-phe-completion-timing": extract_timing,
-    "485-phe-english-ielts-academic": extract_english,
+    "485-phe-english": extract_english,
     "485-pvew-age": extract_age,
     "485-pvew-completion-timing": extract_timing,
-    "485-pvew-english-ielts-academic": extract_english,
+    "485-pvew-english": extract_english,
     "485-pvew-skills-assessment-age": extract_skills_validity,
     "485-sphe-age": extract_age,
     "485-sphe-regional-years": extract_regional_years,

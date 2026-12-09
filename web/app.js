@@ -267,7 +267,7 @@ form.addEventListener("input", drawTimeline);
 function withCitations(text, sources) {
   const nodes = [];
   // The model sometimes adds markdown bold or headings. Show plain text instead.
-  const plain = text.replace(/\*\*|__/g, "").replace(/^#+\s*/gm, "");
+  const plain = text.replace(/\*\*/g, "").replace(/^#+\s*/gm, "");
   for (const part of plain.split(/(\[[^\[\]]+\])/)) {
     const id = part.slice(1, -1);
     if (part.startsWith("[") && sources[id]) {

@@ -86,3 +86,51 @@ def test_load_env_does_not_override_real_environment(tmp_path, monkeypatch):
     import os
     assert os.environ["A_TEST_KEY"] == "from-shell" and os.environ["B_TEST_KEY"] == "two"
     monkeypatch.delenv("B_TEST_KEY")
+
+
+# --- Groq adapter: rate limits ---
+
+import httpx
+import pytest
+
+from llm.adapter import GroqLLM, retry_delay
+
+
+def fake_response(status, headers=None, json=None):
+    request = httpx.Request("POST", "https://api.groq.com/x")
+    return httpx.Response(status, headers=headers or {}, json=json, request=request)
+
+
+OK = {"choices": [{"message": {"content": " hello "}}]}
+
+
+def test_groq_retries_once_after_429(monkeypatch):
+    replies = [fake_response(429, {"retry-after": "1"}), fake_response(200, json=OK)]
+    sleeps = []
+    monkeypatch.setattr("llm.adapter.httpx.post", lambda *a, **k: replies.pop(0))
+    monkeypatch.setattr("llm.adapter.time.sleep", sleeps.append)
+    assert GroqLLM("key").complete("s", "p") == "hello"
+    assert sleeps == [1.0]
+
+
+def test_groq_gives_up_after_second_429(monkeypatch):
+    calls = []
+    monkeypatch.setattr("llm.adapter.httpx.post", lambda *a, **k: calls.append(1) or fake_response(429))
+    monkeypatch.setattr("llm.adapter.time.sleep", lambda s: None)
+    with pytest.raises(LLMError):
+        GroqLLM("key").complete("s", "p")
+    assert len(calls) == 2
+
+
+def test_groq_does_not_retry_other_errors(monkeypatch):
+    calls = []
+    monkeypatch.setattr("llm.adapter.httpx.post", lambda *a, **k: calls.append(1) or fake_response(404))
+    with pytest.raises(LLMError):
+        GroqLLM("key").complete("s", "p")
+    assert len(calls) == 1
+
+
+def test_retry_delay_is_capped_and_safe():
+    assert retry_delay(fake_response(429, {"retry-after": "600"})) == 8.0
+    assert retry_delay(fake_response(429, {"retry-after": "soon"})) == 2.0
+    assert retry_delay(fake_response(429)) == 2.0

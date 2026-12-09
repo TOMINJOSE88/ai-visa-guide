@@ -8,6 +8,7 @@ The rest of the code only calls complete(). Which model answers is decided by .e
 """
 
 import os
+import time
 from pathlib import Path
 from typing import Protocol
 
@@ -42,19 +43,31 @@ class GroqLLM:
         self.api_key, self.model, self.timeout = api_key, model, timeout
 
     def complete(self, system: str, prompt: str) -> str:
+        body = {"model": self.model, "temperature": 0,
+                "messages": [{"role": "system", "content": system},
+                             {"role": "user", "content": prompt}]}
         try:
-            response = httpx.post(
-                GROQ_URL,
-                headers={"Authorization": f"Bearer {self.api_key}"},
-                json={"model": self.model, "temperature": 0,
-                      "messages": [{"role": "system", "content": system},
-                                   {"role": "user", "content": prompt}]},
-                timeout=self.timeout,
-            )
+            for attempt in range(2):
+                response = httpx.post(GROQ_URL, headers={"Authorization": f"Bearer {self.api_key}"},
+                                      json=body, timeout=self.timeout)
+                # Free tiers limit requests per minute. Wait once, then try again.
+                if response.status_code == 429 and attempt == 0:
+                    time.sleep(retry_delay(response))
+                    continue
+                break
             response.raise_for_status()
             return response.json()["choices"][0]["message"]["content"].strip()
         except (httpx.HTTPError, KeyError, IndexError, ValueError) as exc:
             raise LLMError(f"Groq request failed: {type(exc).__name__}") from exc
+
+
+def retry_delay(response: httpx.Response, longest: float = 8.0) -> float:
+    """Seconds to wait after a 429: the Retry-After header if it is a number, capped."""
+    try:
+        wait = float(response.headers.get("retry-after", "2"))
+    except ValueError:
+        wait = 2.0
+    return min(max(wait, 0.0), longest)
 
 
 class FakeLLM:

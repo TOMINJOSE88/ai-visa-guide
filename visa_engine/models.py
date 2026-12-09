@@ -10,8 +10,6 @@ class Profile(BaseModel):
     course_completion_date: date | None = None
     application_date: date | None = None
     study_months: int = Field(ge=0)
-    # Exception labels that apply to this person, copied from the rules,
-    # e.g. "holds a Hong Kong passport".
     study_academic_years: float | None = None
     english_test: str | None = None  # e.g. "IELTS Academic"
     english_test_date: date | None = None
@@ -19,6 +17,8 @@ class Profile(BaseModel):
     skills_assessment_date: date | None = None
     skills_assessment_expiry: date | None = None
     regional_years: float | None = None
+    # Exception labels that apply to this person, copied from the rules,
+    # e.g. "holds a Hong Kong passport".
     exceptions_claimed: list[str] = []
 
 
@@ -26,6 +26,17 @@ class CheckResult(BaseModel):
     rule_id: str
     passed: bool
     reason: str
+
+
+class VisaResult(BaseModel):
+    visa: str
+    stream: str
+    eligible: bool
+    results: list[CheckResult]
+
+    @property
+    def failed(self) -> list[CheckResult]:
+        return [r for r in self.results if not r.passed]
 
 
 class Rule(BaseModel):

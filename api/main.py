@@ -5,7 +5,10 @@
 Then open http://127.0.0.1:8000/docs to try it in the browser.
 """
 
+from pathlib import Path
+
 from fastapi import Depends, FastAPI
+from fastapi.staticfiles import StaticFiles
 
 from llm.adapter import LLM, LLMError, get_llm
 from llm.explain import Explanation, explain
@@ -53,3 +56,7 @@ def explain_profile(profile: Profile, llm: LLM = Depends(llm_dependency)) -> lis
     """Like /assess, plus a plain-words explanation per stream with rule citations."""
     approved = load_rules()
     return [explain(answer, approved, llm) for answer in assess(profile, approved)]
+
+
+# Last, so the API routes above win. Serves the web page at /.
+app.mount("/", StaticFiles(directory=Path(__file__).resolve().parent.parent / "web", html=True), name="web")

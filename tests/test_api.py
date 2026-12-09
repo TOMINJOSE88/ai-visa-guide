@@ -41,3 +41,10 @@ def test_assess_reports_why_a_stream_fails():
 def test_assess_rejects_bad_input():
     assert client.post("/assess", json={"age": -5}).status_code == 422
     assert client.post("/assess", json={"age": "abc", "passport_country": "India"}).status_code == 422
+
+
+def test_home_page_is_served_and_api_routes_still_win():
+    page = client.get("/")
+    assert page.status_code == 200 and "485" in page.text
+    assert client.get("/app.js").status_code == 200
+    assert client.get("/health").json()["status"] == "ok"

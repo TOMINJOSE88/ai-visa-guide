@@ -1,0 +1,17 @@
+# Keep secrets, data and clutter out of the image.
+.env
+.env.*
+!.env.example
+.venv/
+.git/
+__pycache__/
+*.pyc
+.pytest_cache/
+bronze/
+silver/
+visa485_results.json
+pipeline/
+tests/
+docs/
+eval/
+LEARNING_PLAN.md

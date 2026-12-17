@@ -228,7 +228,11 @@ async function post(path, profile) {
     const fields = detail.map((d) => String(d.loc?.slice(-1)[0] ?? "").replaceAll("_", " ")).filter(Boolean);
     throw new Error("Check these answers: " + [...new Set(fields)].join(", ") + ".");
   }
-  if (!response.ok) throw new Error("The checker returned an error. Try again in a moment.");
+  if (response.status === 429) {
+    const wait = response.headers.get("Retry-After");
+    throw new Error("You're checking too quickly." + (wait ? ` Try again in ${wait} seconds.` : " Please wait a moment."));
+  }
+    if (!response.ok) throw new Error("The checker returned an error. Try again in a moment.");
   return response.json();
 }
 

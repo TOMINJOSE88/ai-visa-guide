@@ -78,6 +78,7 @@ async function start() {
   document.getElementById("rules-note").textContent =
     `${rules.length} rules in use. The newest was approved on ${formatDate(newest)}.`;
   drawTimeline();
+  loadExamples();
 }
 
 function formatDate(text) {
@@ -104,6 +105,52 @@ function buildExceptions() {
   for (const label of labels) {
     const text = label.charAt(0).toUpperCase() + label.slice(1);
     box.append(el("label", {}, el("input", { type: "checkbox", name: "exception", value: label }), text));
+  }
+}
+
+// ---------- examples ----------
+
+function fillForm(profile) {
+  form.reset();
+  form.querySelectorAll('input[name="exception"]').forEach((box) => { box.checked = false; });
+  const plain = { ...profile };
+  const scores = plain.english_scores ?? {};
+  delete plain.english_scores;
+  const claimed = plain.exceptions_claimed ?? [];
+  delete plain.exceptions_claimed;
+  for (const [name, value] of Object.entries(plain)) {
+    const field = form.elements[name];
+    if (!field) continue;
+    if (field.type === "checkbox") field.checked = Boolean(value);
+    else field.value = value ?? "";
+  }
+  for (const skill of SKILLS) form.elements[`score_${skill}`].value = scores[skill] ?? "";
+  form.elements.english_test.dispatchEvent(new Event("change"));
+  form.querySelectorAll('input[name="exception"]').forEach((box) => { box.checked = claimed.includes(box.value); });
+  drawTimeline();
+}
+
+async function loadExamples() {
+  let list;
+  try {
+    const response = await fetch("/examples");
+    if (!response.ok) throw new Error(response.status);
+    list = await response.json();
+  } catch {
+    document.querySelector(".examples").hidden = true;  // the form still works without them
+    return;
+  }
+  const holder = document.getElementById("example-buttons");
+  const note = document.getElementById("example-note");
+  for (const example of list) {
+    const button = el("button", { type: "button", "aria-pressed": "false" }, example.title);
+    button.addEventListener("click", () => {
+      holder.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      fillForm(example.profile);
+      note.textContent = example.story + " You can change any answer and check again.";
+      form.requestSubmit();
+    });
+    holder.append(button);
   }
 }
 

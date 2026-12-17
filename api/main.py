@@ -14,6 +14,7 @@ from api.limits import Limits, client_ip
 from llm.adapter import LLM, LLMError, get_llm
 from llm.explain import Explanation, explain
 from visa_engine.assess import assess
+from visa_engine.examples import Example, examples
 from visa_engine.models import Profile, Rule, VisaResult
 from visa_engine.rules import load_rules
 
@@ -45,6 +46,12 @@ def rules(stream: str | None = None) -> list[Rule]:
     """The approved rules, with their source links. Optional filter: ?stream=..."""
     found = load_rules()
     return [r for r in found if stream is None or r.stream == stream]
+
+
+@app.get("/examples", response_model=list[Example])
+def sample_people() -> list[Example]:
+    """Sample profiles for the demo page. Dates are relative to today."""
+    return examples()
 
 
 @app.post("/assess", response_model=list[VisaResult])

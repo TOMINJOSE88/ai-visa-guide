@@ -49,6 +49,19 @@ h1 {
   font-size: .98rem;
 }
 
+/* ---------- examples ---------- */
+.examples { max-width: 1120px; margin: 0 auto; padding: 1rem 1.25rem 0; }
+.examples h2 { margin: 0 0 .8rem; font: 700 1.3rem var(--display); }
+.example-buttons { display: flex; flex-wrap: wrap; gap: .6rem; }
+.example-buttons button {
+  padding: .55rem .9rem; background: var(--paper); color: var(--ink);
+  border: 1.5px solid var(--ink-soft); border-left: 5px solid var(--ochre); border-radius: 6px;
+  font: 700 .98rem var(--body); text-align: left;
+}
+.example-buttons button:hover { background: var(--ochre-wash); }
+.example-buttons button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); border-left-color: var(--ochre); }
+.example-note { max-width: 70ch; min-height: 1.5rem; margin: .8rem 0 0; color: var(--ink-soft); }
+
 /* ---------- layout ---------- */
 .workspace {
   max-width: 1120px; margin: 0 auto; padding: 1rem 1.25rem 3rem;

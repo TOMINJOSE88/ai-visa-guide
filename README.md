@@ -1,5 +1,7 @@
 # AI Visa Guide
 
+[![tests](https://github.com/TOMINJOSE88/ai-visa-guide/actions/workflows/tests.yml/badge.svg)](https://github.com/TOMINJOSE88/ai-visa-guide/actions/workflows/tests.yml)
+
 Check which Australian Temporary Graduate (subclass 485) visa streams a person meets. Every result links
 back to the official page or regulation it comes from.
 
@@ -148,7 +150,8 @@ refuses (HTTP 403). It saves nothing unless every page succeeds.
 The tests cover the engine at the edges of every rule (exactly 35 and 36, exactly 6 months, exactly 3 years),
 all English tests at their minimum and one point below, exceptions, missing data, the API, the request limits,
 and the AI guard using a fake model, so they run offline and need no key. The sample people are checked on
-several dates, including a leap day. `pipeline/` is not covered by automated tests yet.
+several dates, including a leap day. GitHub Actions runs the tests, then builds and starts the Docker image,
+on every push. `pipeline/` is not covered by automated tests yet.
 
 ## Limits
 

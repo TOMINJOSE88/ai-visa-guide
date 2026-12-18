@@ -1,0 +1,36 @@
+name: tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+# The tests only need to read the code. They use a fake model, so no API key is needed.
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"   # the same version as the Dockerfile
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the image
+        run: docker build -t visa-guide .
+      - name: Start it and check it answers
+        run: |
+          docker run -d --name app -p 8000:8000 visa-guide
+          curl --fail --silent --retry 10 --retry-delay 2 --retry-all-errors http://127.0.0.1:8000/health || { docker logs app; exit 1; }

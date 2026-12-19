@@ -16,6 +16,9 @@ its input, and a guard throws its text away if it cites something it was not giv
 > visa decision. For advice on a real case, use a registered migration agent
 > ([OMARA register](https://www.mara.gov.au/search-the-register-of-migration-agents/)).
 
+**[Try it online](https://ai-visa-guide.onrender.com)**. It runs on a free host, so the first visit may take about
+a minute to wake it up.
+
 ## What it does
 
 - An **AI agent** screen that asks **one question at a time**, with a progress bar, buttons or number keys

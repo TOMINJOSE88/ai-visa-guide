@@ -3,135 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>485 visa check</title>
-  <meta name="description" content="Check which Temporary Graduate (485) visa streams you meet. Every result links to the rule it comes from.">
+  <title>AI agent for Australian visas</title>
+  <meta name="description" content="An AI agent that checks the Australian Temporary Graduate (485), Student (500) and Skilled Independent (189) visa rules, one question at a time.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312263A'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='%23EDB94F' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=skilled">
 </head>
 <body>
-  <a class="skip" href="#form">Skip to the questions</a>
+  <!-- The Southern Cross -->
+  <svg class="sky" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><path id="star" d="M0-10 2.2-3.6 8.7-5 4.6 .4 9.7 4.6 3 4.9 3.4 11.6 0 6-3.4 11.6-3 4.9-9.7 4.6-4.6 .4-8.7-5-2.2-3.6Z"/></defs>
+    <use href="#star" transform="translate(104 30) scale(1.1)"/>
+    <use href="#star" transform="translate(52 84)"/>
+    <use href="#star" transform="translate(152 68) scale(.85)"/>
+    <use href="#star" transform="translate(128 108) scale(.5)"/>
+    <use href="#star" transform="translate(96 170) scale(1.25)"/>
+  </svg>
 
-  <header class="hero">
-    <p class="brand">AI Visa Guide</p>
-    <h1>Finished your degree in Australia? See which 485 streams you meet.</h1>
-    <p class="lead">Answer a few questions. The result shows each rule we checked and links to the page it comes from.</p>
-    <p class="notice">This checks only the rules we have gathered. It is not migration advice and it is not a visa decision. Don't enter your name or passport number.</p>
+  <header class="top">
+    <p class="brand">AI Visa Guide <span>Australia</span></p>
+    <button type="button" id="restart" class="quiet">Start again</button>
   </header>
 
-  <section class="examples" aria-labelledby="examples-title">
-    <h2 id="examples-title">Not sure where to start? Try an example.</h2>
-    <div id="example-buttons" class="example-buttons"></div>
-    <p id="example-note" class="example-note" role="status"></p>
-  </section>
-
-  <main class="workspace">
-    <form id="form" novalidate>
-      <fieldset>
-        <legend>About you</legend>
-        <div class="row">
-          <label>Age
-            <input name="age" type="number" min="0" max="120" inputmode="numeric" required>
-          </label>
-          <label>Passport country
-            <input name="passport_country" type="text" autocomplete="off" required>
-          </label>
-        </div>
-        <label class="check"><input name="studied_in_australia" type="checkbox" checked> I studied in Australia</label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Your course</legend>
-        <div class="row">
-          <label>When will you apply?
-            <input name="application_date" type="date" required>
-          </label>
-          <label>When did your course finish?
-            <input name="course_completion_date" type="date">
-          </label>
-        </div>
-        <div class="row">
-          <label>Months of study
-            <input name="study_months" type="number" min="0" inputmode="numeric" required>
-            <span class="hint">Calendar months, all your courses together.</span>
-          </label>
-          <label>Academic years of study
-            <input name="study_academic_years" type="number" min="0" step="0.5" inputmode="decimal">
-          </label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>English test</legend>
-        <div class="row">
-          <label>Test
-            <select name="english_test"></select>
-          </label>
-          <label>Test date
-            <input name="english_test_date" type="date">
-          </label>
-        </div>
-        <p class="hint" id="english-hint">Pick a test to see its minimum scores.</p>
-        <div class="scores">
-          <label>Overall <input name="score_overall" type="number" step="any" inputmode="decimal"></label>
-          <label>Listening <input name="score_listening" type="number" step="any" inputmode="decimal"></label>
-          <label>Reading <input name="score_reading" type="number" step="any" inputmode="decimal"></label>
-          <label>Writing <input name="score_writing" type="number" step="any" inputmode="decimal"></label>
-          <label>Speaking <input name="score_speaking" type="number" step="any" inputmode="decimal"></label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>For the other streams</legend>
-        <p class="hint">Leave these empty if they don't apply to you.</p>
-        <div class="row">
-          <label>Skills assessment date
-            <input name="skills_assessment_date" type="date">
-            <span class="hint">Post-vocational stream.</span>
-          </label>
-          <label>Skills assessment expiry
-            <input name="skills_assessment_expiry" type="date">
-          </label>
-        </div>
-        <label>Years lived in a designated regional area
-          <input name="regional_years" type="number" min="0" step="0.5" inputmode="decimal">
-          <span class="hint">Second post-higher-education stream.</span>
-        </label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Does any of this apply to you?</legend>
-        <div id="exceptions" class="exceptions"></div>
-      </fieldset>
-
-      <button type="submit" id="submit">Check my eligibility</button>
-      <p id="form-error" class="error" role="alert" hidden></p>
-    </form>
-
-    <aside class="timeline" aria-labelledby="timeline-title">
-      <h2 id="timeline-title">Your dates against the rules</h2>
-      <p class="hint">Fill in the dates. Each bar is the window the rule allows, counted back from the day you apply.</p>
-      <div id="timeline-empty" class="empty">Choose the day you will apply and the lanes appear here.</div>
-      <div id="timeline" hidden>
-        <div class="chart" id="chart"></div>
-        <div id="lane-status" aria-live="polite"></div>
-      </div>
-    </aside>
+  <main>
+    <div id="agent" class="agent" aria-hidden="true"><span></span></div>
+    <div id="progress" class="progress" hidden>
+      <div class="bar"><i id="bar"></i></div>
+      <p id="step"></p>
+    </div>
+    <section id="stage" class="stage" aria-live="polite"></section>
+    <details id="trail" class="trail" hidden><summary></summary><ol></ol></details>
   </main>
 
-  <section id="results" class="results" aria-live="polite" hidden>
-    <h2>Your results</h2>
-    <div id="results-body"></div>
-  </section>
-
   <footer>
-    <p id="rules-note">Loading the rules…</p>
-    <p>For advice on your own case, use a registered migration agent. You can check one on the <a href="https://www.mara.gov.au/search-the-register-of-migration-agents/" target="_blank" rel="noopener">OMARA register of migration agents</a>.</p>
-    <p>An AI service writes the plain-English explanation from the check results, such as your age and scores. The checks themselves are plain comparisons against approved rules.</p>
+    <p>This checks only the rules we have gathered. It is not migration advice and it is not a visa decision. Don't enter your name or passport number.</p>
+    <p>An AI service writes the plain-English explanation from the check results, such as your age and scores. For advice on your own case, use a registered migration agent from the <a href="https://www.mara.gov.au/search-the-register-of-migration-agents/" target="_blank" rel="noopener">OMARA register</a>.</p>
+    <p id="rules-note"></p>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=skilled"></script>
 </body>
 </html>

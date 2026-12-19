@@ -2,10 +2,10 @@
 
 [![tests](https://github.com/TOMINJOSE88/ai-visa-guide/actions/workflows/tests.yml/badge.svg)](https://github.com/TOMINJOSE88/ai-visa-guide/actions/workflows/tests.yml)
 
-Check which Australian Temporary Graduate (subclass 485) visa streams a person meets. Every result links
+Check the rules for three Australian visas: Temporary Graduate (485), Student (500) and Skilled Independent (189). Every result links
 back to the official page or regulation it comes from.
 
-![The question form with example buttons](docs/screenshot-top.png)
+![The agent asking one question at a time](docs/screenshot-top.png)
 
 **The rule that shapes the whole project: Python decides, the AI only explains.**
 Eligibility is plain code comparing a person's answers with approved rules. A language model may rewrite the
@@ -18,20 +18,26 @@ its input, and a guard throws its text away if it cites something it was not giv
 
 ## What it does
 
-- Asks for age, passport, course dates, English test and scores, skills assessment and regional living.
-- Checks **three 485 streams**: Post-Higher Education Work, Post-Vocational Education Work and Second
+- An **AI agent** screen that asks **one question at a time**, with a progress bar, buttons or number keys
+  for choices, and a way to go back. Questions that cannot matter are skipped, for example the English test
+  for a UK passport holder.
+- **Skilled Independent (189)**: a points calculator that shows each line of your score, plus age, visa,
+  skills assessment, English and occupation rules. You tell it your English level and whether your
+  occupation is listed; it does not verify them.
+- **Student (500)**: enrolment, English, health cover, money, where you apply, family,
+  school age and welfare. What the Department judges, such as the Genuine Student requirement, is listed
+  but not checked.
+- **Temporary Graduate (485)**, three streams: Post-Higher Education Work, Post-Vocational Education Work and Second
   Post-Higher Education Work.
 - Shows each rule as pass or fail with the reason and a link to its source.
-- Draws a **timeline of the person's dates** against the rule windows (6 months for course completion,
-  12 months for the English test, 3 years for the skills assessment). Markers slide into place as you type.
-- Offers five **sample people** that show how exceptions work, for example a research doctorate raising the age
-  limit in some streams but not others.
+- For each stream you meet, shows a **checklist of documents** you may need, in Home Affairs' own wording.
+  A checklist appears only after a person has approved it (`python pipeline/documents.py --approve all`, adding `500` or `189` for those visas).
 - Explains each result in plain words, with clickable citations, when an AI key is set. Without a key the
-  page shows the rules engine's own text, so it works either way.
+  page shows the rule-by-rule list instead, so it works either way.
 
-| Results with citations | Timeline of dates |
-|---|---|
-| ![Results](docs/screenshot-results.png) | ![Timeline](docs/screenshot-timeline.png) |
+![Results, one stream at a time](docs/screenshot-results.png)
+
+![The 189 points calculator](docs/screenshot-points.png)
 
 ## How it works
 
@@ -46,7 +52,7 @@ Migration Regulations   raw       clean      approved   Python          FastAPI 
 |---|---|---|
 | **Bronze** | The pages exactly as fetched, with URL, time and hash | `pipeline/fetch.py` |
 | **Silver** | Clean sections and tables, one row per heading | `pipeline/parse.py` |
-| **Gold** | 13 rules with value, exceptions, source link, legal reference and the date a human approved them | `gold/485_rules.json`, `pipeline/gold.py` |
+| **Gold** | 27 rules (13 for 485, 8 for 500, 6 for 189) with value, exceptions, source link, legal reference and the date a human approved them | `gold/*.json`, `pipeline/gold.py` |
 | **Engine** | One small function per rule, and `assess()` over all streams | `visa_engine/` |
 | **API** | `POST /assess`, `POST /explain`, `GET /rules`, `GET /examples`, `GET /health` | `api/` |
 | **AI layer** | A model adapter (Groq today) and a citation guard | `llm/` |
@@ -140,6 +146,16 @@ The gold rules are already in the repository, so you do not need this to run the
 python pipeline/fetch.py
 python pipeline/parse.py
 python pipeline/gold.py
+
+# the student visa
+python pipeline/fetch.py 500
+python pipeline/parse.py 500
+python pipeline/gold.py 500
+
+# skilled independent
+python pipeline/fetch.py 189
+python pipeline/parse.py 189
+python pipeline/gold.py 189
 ```
 
 `fetch.py` reads four public pages, identifies itself honestly, waits between requests, and stops if the site
@@ -158,7 +174,8 @@ on every push. `pipeline/` is not covered by automated tests yet.
 - **Only some rules.** A "meets every rule we checked" result is not a visa decision. Health, character,
   registered-course and other criteria are not checked, and the Second stream's requirement to have held an
   earlier 485 visa is not asked about yet.
-- **Subclass 485 only.** 189 and 190 are not built.
+- **Subclasses 485, 500 and 189 only.** 190 is not built. The 500 and 189 rules come from the Home Affairs
+  pages alone and have not been checked against the legislation.
 - **Rules can go out of date.** Nothing yet warns when a regulation version changes. Run `pipeline/gold.py`
   after a fresh fetch to see changes to web-page values. Values taken from the regulations have no automatic check.
 - **The AI can still word things badly.** The guard checks citations and the verdict, not every number inside
@@ -180,5 +197,5 @@ docs/           screenshots
 
 ## Sources
 
-Rules come from the Department of Home Affairs 485 pages and the Migration Regulations 1994 (Schedule 1 item
+Rules come from the Department of Home Affairs visa pages (485, 500 and 189) and the Migration Regulations 1994 (Schedule 1 item
 1229 and Schedule 2 Subclass 485). This project is not affiliated with the Department.

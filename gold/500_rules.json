@@ -1,0 +1,326 @@
+[
+  {
+    "rule_id": "500-enrolment",
+    "visa": "500",
+    "stream": "student",
+    "check": "confirmation_of_enrolment",
+    "operator": "==",
+    "value": 1,
+    "unit": "yes/no",
+    "exceptions": [
+      {
+        "exempt": true,
+        "applies_if_any": [
+          "enrolled in a full-time course of study or training under a scholarship scheme approved by the Australian Minister for Foreign Affairs and Trade: provide a letter of support",
+          "sponsored by the Australian Department of Defence: provide a letter of support",
+          "a secondary exchange student: provide an Acceptance Advice of Secondary Exchange Student (AASES) form",
+          "a postgraduate research student who needs to stay in Australia while your thesis is marked: provide a letter from your education provider"
+        ]
+      }
+    ],
+    "conditions": {},
+    "plain_text": "You must have a Confirmation of Enrolment (CoE) for a full-time course when you apply, unless another kind of evidence applies to you.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+    "legal_ref": "Home Affairs student visa page (regulation not checked)",
+    "effective_from": null,
+    "verified_on": "2026-12-19",
+    "source_text_sha256": "1d0db2fd23b5c43108509606ccae655fc723bd8d52e9d319bb356f366b0b90de"
+  },
+  {
+    "rule_id": "500-english",
+    "visa": "500",
+    "stream": "student",
+    "check": "student_english",
+    "operator": ">=",
+    "value": {
+      "current": {
+        "C1 Advanced": {
+          "none": 161.0
+        },
+        "CELPIP General": {
+          "none": 7.0,
+          "elicos_10_weeks": 6.0,
+          "elicos_20_weeks": 5.0
+        },
+        "IELTS Academic": {
+          "none": 6.0,
+          "elicos_10_weeks": 5.5,
+          "elicos_20_weeks": 5.0
+        },
+        "IELTS General Training": {
+          "none": 6.0,
+          "elicos_10_weeks": 5.5,
+          "elicos_20_weeks": 5.0
+        },
+        "LANGUAGECERT Academic": {
+          "none": 61.0,
+          "elicos_10_weeks": 54.0,
+          "elicos_20_weeks": 46.0
+        },
+        "MET": {
+          "none": 53.0,
+          "elicos_10_weeks": 49.0,
+          "elicos_20_weeks": 44.0
+        },
+        "OET": {
+          "none": 1210.0,
+          "elicos_10_weeks": 1090.0,
+          "elicos_20_weeks": 1020.0
+        },
+        "PTE Academic": {
+          "none": 47.0,
+          "elicos_10_weeks": 39.0,
+          "elicos_20_weeks": 31.0
+        },
+        "TOEFL iBT": {
+          "none": 67.0,
+          "elicos_10_weeks": 51.0,
+          "elicos_20_weeks": 37.0
+        }
+      },
+      "earlier": {
+        "IELTS Academic": {
+          "none": 6.0,
+          "elicos_10_weeks": 5.5,
+          "elicos_20_weeks": 5.0
+        },
+        "IELTS General Training": {
+          "none": 6.0,
+          "elicos_10_weeks": 5.5,
+          "elicos_20_weeks": 5.0
+        },
+        "TOEFL iBT": {
+          "none": 64.0,
+          "elicos_10_weeks": 46.0,
+          "elicos_20_weeks": 35.0
+        },
+        "C1 Advanced": {
+          "none": 169.0,
+          "elicos_10_weeks": 162.0,
+          "elicos_20_weeks": 154.0
+        },
+        "PTE Academic": {
+          "none": 50.0,
+          "elicos_10_weeks": 42.0,
+          "elicos_20_weeks": 36.0
+        },
+        "OET": {}
+      }
+    },
+    "unit": "score",
+    "exceptions": [
+      {
+        "exempt": true,
+        "applies_if_any": [
+          "you are a citizen and hold a passport from UK, USA, Canada, NZ or Republic of Ireland",
+          "you are an applicant who is a Foreign Affairs or Defence sponsored student, or a Secondary Exchange student (AASES)",
+          "you are enrolled in a principal course of study that is a registered school course",
+          "you are enrolled in a principal course of study that is a standalone English Language Intensive Course for Overseas Students (ELICOS)",
+          "you are enrolled in a principal course of study registered and delivered in a language other than English",
+          "you are enrolled in a registered post-graduate research course",
+          "you have completed at least 5 years’ study in English in Australia, UK, USA, Canada, New Zealand, South Africa, or the Republic of Ireland",
+          "in the 2 years before applying for the Student visa you completed the Senior Secondary Certificate of Education in Australia in English while you held a Student visa",
+          "in the 2 years before applying for the Student visa you completed a substantial component of a course that would qualify you under the Australian Qualifications Framework at the Certificate IV or higher level, while you held a Student visa"
+        ]
+      }
+    ],
+    "conditions": {
+      "current_from": "2025-08-07",
+      "test_taken_within_months_before_applying": 24,
+      "online_tests_not_accepted": [
+        "IELTS Online",
+        "LANGUAGECERT Academic Online",
+        "OET@Home",
+        "CELPIP Online",
+        "MET Digital (taken at-home)",
+        "TOEFL iBT – Home Edition"
+      ]
+    },
+    "plain_text": "You must meet the minimum English score for your test, or be exempt. The minimum is lower if your course is packaged with enough ELICOS.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+    "legal_ref": "Home Affairs student visa page (regulation not checked)",
+    "effective_from": null,
+    "verified_on": "2026-12-19",
+    "source_text_sha256": "7c754c955cf9bcb373f33962724d4957747ce48ac5ffc38617467752d30d4ee6"
+  },
+  {
+    "rule_id": "500-health-cover",
+    "visa": "500",
+    "stream": "student",
+    "check": "student_health_cover",
+    "operator": "==",
+    "value": 1,
+    "unit": "yes/no",
+    "exceptions": [
+      {
+        "exempt": true,
+        "applies_if_any": [
+          "a Norwegian student covered by the Norwegian National Insurance Scheme",
+          "a Swedish student covered by Kammarkollegiet",
+          "a Belgian student covered under the Reciprocal Health Care Agreement with Australia"
+        ]
+      }
+    ],
+    "conditions": {},
+    "plain_text": "You must have Overseas Student Health Cover (OSHC), unless an exception applies.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+    "legal_ref": "Home Affairs student visa page (regulation not checked)",
+    "effective_from": null,
+    "verified_on": "2026-12-19",
+    "source_text_sha256": "4b852ba7b41fc3f48785e45c238b4e8dbd1ea5c84a765a3db9ba469ce285869e"
+  },
+  {
+    "rule_id": "500-money",
+    "visa": "500",
+    "stream": "student",
+    "check": "student_funds",
+    "operator": ">=",
+    "value": {
+      "living_student": 29710,
+      "living_partner": 10394,
+      "living_child": 4449,
+      "school_child": 13502,
+      "travel_east_or_southern_africa": 2500,
+      "travel_west_africa": 3000,
+      "travel_elsewhere": 2000,
+      "travel_in_australia": 1000,
+      "travel_returning_to_africa": 1500,
+      "income_alone": 87856,
+      "income_with_family": 102500
+    },
+    "unit": "AUD",
+    "exceptions": [
+      {
+        "exempt": true,
+        "applies_if_any": [
+          "secondary exchange student with an AASES form",
+          "Department of Foreign Affairs and Trade letter of support",
+          "Department of Defence letter of support"
+        ]
+      }
+    ],
+    "conditions": {},
+    "plain_text": "You must have enough money for travel, 12 months of course fees and living costs, and school fees, or show a high enough parent or partner income.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+    "legal_ref": "Home Affairs student visa page (regulation not checked)",
+    "effective_from": null,
+    "verified_on": "2026-12-19",
+    "source_text_sha256": "0031d5d838f3d114a93b35a3f1099ddc68fbf88205516363bd812d527f2c59dd"
+  },
+  {
+    "rule_id": "500-location",
+    "visa": "500",
+    "stream": "student",
+    "check": "student_apply_location",
+    "operator": "==",
+    "value": {
+      "blocked_visas": [
+        "400",
+        "403",
+        "407",
+        "408",
+        "417",
+        "457",
+        "462",
+        "482",
+        "485",
+        "600",
+        "601",
+        "602",
+        "651",
+        "771",
+        "988",
+        "995"
+      ]
+    },
+    "unit": "yes/no",
+    "exceptions": [
+      {
+        "applies_if_any": [
+          "Exemption 1 – you need up to 12 additional months to complete your studies (course completion).",
+          "Exemption 2 – you are sponsored by the Department of Foreign Affairs and Trade (DFAT) or Defence",
+          "Exemption 3 – you are applying to undertake a PhD Degree",
+          "Exemption 4 – you are applying to undertake primary or secondary school studies",
+          "Exemption 5 – you have completed your main course and are applying in Australia to undertake another course (course progression)",
+          "Exemption 6 – you cannot continue your course because your education provider has defaulted"
+        ]
+      }
+    ],
+    "conditions": {
+      "from": "2026-10-02"
+    },
+    "plain_text": "Most applications must be made outside Australia. In Australia you need an eligible visa and an exemption.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+    "legal_ref": "Home Affairs student visa page (regulation not checked)",
+    "effective_from": null,
+    "verified_on": "2026-12-19",
+    "source_text_sha256": "11607bb3fd70674117c22c467e9aedc268e0d604ecb2118764290cbcd59eb87b"
+  },
+  {
+    "rule_id": "500-family",
+    "visa": "500",
+    "stream": "student",
+    "check": "student_family",
+    "operator": "==",
+    "value": 1,
+    "unit": "yes/no",
+    "exceptions": [
+      {
+        "applies_if_any": [
+          "Exemption 1 – you are a Doctoral (PhD) student",
+          "Exemption 2 – you are a Department of Defence or Department of Foreign Affairs and Trade sponsored student",
+          "Exemption 3 – you are a foreign government scholarship recipient",
+          "Exemption 4 – Eligible national from Pacific Island or ASEAN countries",
+          "Exemption 5 – Other exemptions"
+        ]
+      }
+    ],
+    "conditions": {},
+    "plain_text": "You can include a partner or children only if an exemption applies.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+    "legal_ref": "Home Affairs student visa page (regulation not checked)",
+    "effective_from": null,
+    "verified_on": "2026-12-19",
+    "source_text_sha256": "3dfa67266db32222e47266045d1722758dd14eedef30d04a1a75e8f52dbfe65d"
+  },
+  {
+    "rule_id": "500-school-age",
+    "visa": "500",
+    "stream": "student",
+    "check": "student_school_age",
+    "operator": "<",
+    "value": {
+      "min_age": 6,
+      "year_9_under": 17,
+      "year_10_under": 18,
+      "year_11_under": 19,
+      "year_12_under": 20
+    },
+    "unit": "years",
+    "exceptions": [],
+    "conditions": {},
+    "plain_text": "School students must be at least 6, and under the age limit for their school year.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+    "legal_ref": "Home Affairs student visa page (regulation not checked)",
+    "effective_from": null,
+    "verified_on": "2026-12-19",
+    "source_text_sha256": "91f7add69b5558d87a184c9917fa7ea4d60b08feb8a52314d019b6193d62b0d3"
+  },
+  {
+    "rule_id": "500-welfare",
+    "visa": "500",
+    "stream": "student",
+    "check": "student_welfare",
+    "operator": ">=",
+    "value": 18,
+    "unit": "years",
+    "exceptions": [],
+    "conditions": {},
+    "plain_text": "If you are under 18 you must have welfare arrangements in place.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+    "legal_ref": "Home Affairs student visa page (regulation not checked)",
+    "effective_from": null,
+    "verified_on": "2026-12-19",
+    "source_text_sha256": "30e089b2b54e1920f37161a346d006eba176a3fd16533f281ba4678dac1b4f49"
+  }
+]

@@ -1,0 +1,1324 @@
+[
+  {
+    "stream": "post-higher-education-work",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-higher-education-work",
+    "copied_on": "2026-11-30",
+    "source_text_sha256": "a1c839acdf8de638652d83f5a4789200359a52958d079a873d486b319ff3e00c",
+    "verified_on": "2026-12-18",
+    "groups": [
+      {
+        "title": "Identity documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "Provide the pages of your current passport showing your photo, personal details, and passport issue and expiry dates."
+          },
+          {
+            "kind": "text",
+            "text": "Also provide:"
+          },
+          {
+            "kind": "item",
+            "text": "a national identity card, if you have one"
+          },
+          {
+            "kind": "item",
+            "text": "proof of change of name."
+          },
+          {
+            "kind": "text",
+            "text": "Documents that prove a change of name include:"
+          },
+          {
+            "kind": "item",
+            "text": "a marriage or divorce certificate"
+          },
+          {
+            "kind": "item",
+            "text": "change of name documents from an Australian Registry of Births, Deaths and Marriages, or the relevant overseas authority"
+          },
+          {
+            "kind": "item",
+            "text": "documents that show other names you have been known by."
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": "Study documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "The documents you need for your application are listed under ‘Evidence to attach to your application’ on Meeting the Temporary Graduate visa study requirement."
+          }
+        ],
+        "links": [
+          {
+            "label": "Temporary Graduate visa study requirement",
+            "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/meeting-the-temporary-graduate-visa-subclass-485-study-requirement"
+          }
+        ]
+      },
+      {
+        "title": "English language requirement documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "To prove your English level meets the requirements, show us evidence that you are a citizen of and hold a valid passport from one of the following countries:"
+          },
+          {
+            "kind": "item",
+            "text": "The United Kingdom"
+          },
+          {
+            "kind": "item",
+            "text": "The United States of America"
+          },
+          {
+            "kind": "item",
+            "text": "Canada"
+          },
+          {
+            "kind": "item",
+            "text": "New Zealand"
+          },
+          {
+            "kind": "item",
+            "text": "The Republic of Ireland."
+          },
+          {
+            "kind": "text",
+            "text": "In the 12 months immediately before the day you apply for your visa, you must have scored one of the specified results below."
+          },
+          {
+            "kind": "text",
+            "text": "For tests taken on or after 7 August 2025, note the following changes:"
+          },
+          {
+            "kind": "item",
+            "text": "OET does not currently provide overall test results on test score reports. Contact OET to obtain your overall score and include the required information in your application."
+          },
+          {
+            "kind": "item",
+            "text": "The department accepts IELTS test results that include One Skill Retake (OSR) for a Temporary Graduate visa. Any OSR must be completed prior to lodging your application."
+          },
+          {
+            "kind": "item",
+            "text": "The department accepts MET test results that include Single Section Retake (SSR) for a Temporary Graduate visa. Any SSR must be completed prior to lodging your application."
+          },
+          {
+            "kind": "text",
+            "text": "For further information, see English Language visa requirements."
+          },
+          {
+            "kind": "text",
+            "text": "Acceptable minimum scores – Test taken on or after 7 August 2025"
+          },
+          {
+            "kind": "text",
+            "text": "Acceptable minimum scores – Test taken on or before 6 August 2025"
+          },
+          {
+            "kind": "text",
+            "text": "Holders of British National (BNO) or Hong Kong passports must have scored one of the following in the 12 months immediately before the day they apply for their visa:"
+          },
+          {
+            "kind": "text",
+            "text": "Acceptable minimum scores – Test taken on or after 7 August 2025 – Holders of British National (BNO) or Hong Kong passports"
+          },
+          {
+            "kind": "text",
+            "text": "Acceptable minimum scores – Test taken on or before 6 August 2025 - Holders of British National (BNO) or Hong Kong passports"
+          }
+        ],
+        "links": [
+          {
+            "label": "overall test results",
+            "url": "https://oet.com/test/test-overview/results-and-scoring"
+          },
+          {
+            "label": "English Language visa requirements",
+            "url": "https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/english-language"
+          }
+        ]
+      },
+      {
+        "title": "Health insurance documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "You must prove that you have adequate health insurance in Australia. Provide:"
+          },
+          {
+            "kind": "item",
+            "text": "a signed letter from a health insurance provider"
+          },
+          {
+            "kind": "item",
+            "text": "a Medicare card or proof of your enrolment with Medicare"
+          },
+          {
+            "kind": "item",
+            "text": "evidence of health insurance."
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": "Character documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "You and any other applicants aged 16 years or over must provide evidence that you applied for an Australian Federal Police (AFP) check within the 12 month period ending the day before you submit your visa application."
+          },
+          {
+            "kind": "text",
+            "text": "This means:"
+          },
+          {
+            "kind": "item",
+            "text": "you must not apply for the AFP check on the same day as your visa application"
+          },
+          {
+            "kind": "item",
+            "text": "you must apply for the AFP check no earlier than 12 months before and no later than the day before your visa application date."
+          },
+          {
+            "kind": "text",
+            "text": "We only accept complete disclosure National Police Certificates (Immigration/Citizenship – Australia Name Check Only) issued by the Australian Federal Police."
+          },
+          {
+            "kind": "text",
+            "text": "We do not accept:"
+          },
+          {
+            "kind": "item",
+            "text": "standard disclosure certificates"
+          },
+          {
+            "kind": "item",
+            "text": "national police certificates issued by Australian state or territory police, or"
+          },
+          {
+            "kind": "item",
+            "text": "certificates from any other organisation"
+          },
+          {
+            "kind": "text",
+            "text": "Note: the AFP National Police Checks system may take up to 24 hours to generate a receipt following submission. The AFP application submission confirmation page can be saved and used as evidence of the date you applied for the AFP check."
+          },
+          {
+            "kind": "text",
+            "text": "You must complete and provide:"
+          },
+          {
+            "kind": "item",
+            "text": "Form 80 – Personal particulars for character assessment"
+          },
+          {
+            "kind": "item",
+            "text": "Form 1221 Additional personal particulars information"
+          },
+          {
+            "kind": "text",
+            "text": "If requested, you may also need to provide:"
+          },
+          {
+            "kind": "item",
+            "text": "an overseas police certificate from each country you have lived in for a total of 12 months or more in the last 10 years since turning 16, including your home country"
+          },
+          {
+            "kind": "item",
+            "text": "military service records or discharge papers if you served in the armed forces of any country."
+          },
+          {
+            "kind": "text",
+            "text": "For more information, see character requirements for visas."
+          }
+        ],
+        "links": [
+          {
+            "label": "Australian Federal Police",
+            "url": "https://www.afp.gov.au/what-we-do/services/criminal-records/national-police-checks"
+          },
+          {
+            "label": "Form 80 – Personal particulars for character assessment",
+            "url": "https://immi.homeaffairs.gov.au/form-listing/forms/80.pdf"
+          },
+          {
+            "label": "Form 1221 Additional personal particulars information",
+            "url": "https://immi.homeaffairs.gov.au/form-listing/forms/1221.pdf"
+          },
+          {
+            "label": "character requirements for visas",
+            "url": "https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/character"
+          }
+        ]
+      },
+      {
+        "title": "Partner documents",
+        "family": true,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "Provide your partner's:"
+          },
+          {
+            "kind": "item",
+            "text": "identity documents"
+          },
+          {
+            "kind": "item",
+            "text": "character documents"
+          },
+          {
+            "kind": "item",
+            "text": "documents about other family members, if applicable."
+          },
+          {
+            "kind": "text",
+            "text": "If you are married, provide your marriage certificate or other evidence that your marriage is valid in Australia."
+          },
+          {
+            "kind": "text",
+            "text": "If you are a de facto partner, provide proof of your de facto relationship."
+          },
+          {
+            "kind": "text",
+            "text": "Additional proof of a de facto relationships"
+          },
+          {
+            "kind": "text",
+            "text": "In addition to documents proving your relationship provide evidence that:"
+          },
+          {
+            "kind": "item",
+            "text": "you have been in your de facto relationship for at least 12 months before you applied for this visa, or"
+          },
+          {
+            "kind": "item",
+            "text": "if applicable, provide evidence that your relationship is registered by a participating Australian state or territory."
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": "Dependants under 18 documents",
+        "family": true,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "For every dependant 18 years old or younger who is applying with you, provide:"
+          },
+          {
+            "kind": "item",
+            "text": "copies of birth certificates or the family book showing the names of both parents of all your dependent children"
+          },
+          {
+            "kind": "item",
+            "text": "copies of the adoption paper, if applicable."
+          },
+          {
+            "kind": "text",
+            "text": "Parental responsibility documents"
+          },
+          {
+            "kind": "text",
+            "text": "You must get consent for any applicant under 18 years of age to migrate to Australia from anyone who:"
+          },
+          {
+            "kind": "item",
+            "text": "has a legal right to decide where the child lives and"
+          },
+          {
+            "kind": "item",
+            "text": "is not coming to Australia with the child."
+          },
+          {
+            "kind": "text",
+            "text": "They must complete either:"
+          },
+          {
+            "kind": "item",
+            "text": "Form 1229 Consent form to grant an Australian visa to a child under the age of 18 years"
+          },
+          {
+            "kind": "item",
+            "text": "a statutory declaration giving their consent for the child to visit Australia on this visa."
+          },
+          {
+            "kind": "text",
+            "text": "Alternatively, you can show us:"
+          },
+          {
+            "kind": "item",
+            "text": "an Australian court order that allows your child to migrate to Australia, or"
+          },
+          {
+            "kind": "item",
+            "text": "that the laws of your home country allow them to migrate."
+          },
+          {
+            "kind": "text",
+            "text": "Include:"
+          },
+          {
+            "kind": "item",
+            "text": "an identity document that shows the signature and photo of the person who completed the form or declaration, such as a passport or driver’s licence"
+          },
+          {
+            "kind": "item",
+            "text": "adoption papers or other court documents if applicable."
+          }
+        ],
+        "links": [
+          {
+            "label": "Form 1229 Consent form to grant an Australian visa to a child under the age of 18 years",
+            "url": "https://immi.homeaffairs.gov.au/form-listing/forms/1229.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Dependants over 18 documents",
+        "family": true,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "To include your child who is over 18 in your visa application, they must be:"
+          },
+          {
+            "kind": "item",
+            "text": "over 18 years of age but not yet turned 23, and dependent on you or your partner, or"
+          },
+          {
+            "kind": "item",
+            "text": "over 23 years of age and unable to earn a living to support themselves due to physical or cognitive limitations and dependent on you or your partner."
+          },
+          {
+            "kind": "text",
+            "text": "If your child is likely to turn 23 while your application is being processed, you will need to provide evidence they are dependent on you due to disability."
+          },
+          {
+            "kind": "text",
+            "text": "Provide:"
+          },
+          {
+            "kind": "item",
+            "text": "a copy of their birth certificate to prove their relationship to you"
+          },
+          {
+            "kind": "item",
+            "text": "documents about their other relationships, if applicable"
+          },
+          {
+            "kind": "item",
+            "text": "identity documents"
+          },
+          {
+            "kind": "item",
+            "text": "character documents."
+          },
+          {
+            "kind": "text",
+            "text": "You must also provide proof the child is dependent on you."
+          },
+          {
+            "kind": "item",
+            "text": "proof of your relationship with the dependant such as a birth certificate or adoption papers"
+          },
+          {
+            "kind": "item",
+            "text": "a completed Form 47a Details of a child or other dependent family member aged 18 years or over"
+          },
+          {
+            "kind": "item",
+            "text": "proof of financial dependency such as bank statements, money transfers and rent receipts"
+          },
+          {
+            "kind": "item",
+            "text": "if the child is aged 23 or is likely to turn 23 while your application is being processed, you must also provide a report from a qualified medical practitioner that states they are dependent on you or your partner due to the total or partial loss of their bodily or mental functions."
+          }
+        ],
+        "links": [
+          {
+            "label": "Form 47a Details of a child or other dependent family member aged 18 years or over",
+            "url": "https://immi.homeaffairs.gov.au/form-listing/forms/47a.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stream": "post-vocational-education-work",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-vocational-education-work",
+    "copied_on": "2026-11-30",
+    "source_text_sha256": "38efb57e939052f7c797110100722fbe90d19cb87ec469148ed742a7223450dd",
+    "verified_on": "2026-12-18",
+    "groups": [
+      {
+        "title": "Identity documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "Provide the pages of your current passport showing your photo, personal details, and passport issue and expiry dates."
+          },
+          {
+            "kind": "text",
+            "text": "Also provide:"
+          },
+          {
+            "kind": "item",
+            "text": "a national identity card, if you have one"
+          },
+          {
+            "kind": "item",
+            "text": "proof of change of name."
+          },
+          {
+            "kind": "text",
+            "text": "Documents that prove a change of name include:"
+          },
+          {
+            "kind": "item",
+            "text": "a marriage or divorce certificate"
+          },
+          {
+            "kind": "item",
+            "text": "change of name documents from an Australian Registry of Births, Deaths and Marriages, or the relevant overseas authority"
+          },
+          {
+            "kind": "item",
+            "text": "documents that show other names you have been known by."
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": "Study documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "The documents you need for your application are listed under ‘Evidence to attach to your application’ on Meeting the Temporary Graduate visa study requirement."
+          }
+        ],
+        "links": [
+          {
+            "label": "Temporary Graduate visa study requirement",
+            "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/meeting-the-temporary-graduate-visa-subclass-485-study-requirement"
+          }
+        ]
+      },
+      {
+        "title": "English language requirement documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "To prove your English level meets the requirements, show us evidence that you are a citizen of and hold a valid passport from one of the following countries:"
+          },
+          {
+            "kind": "item",
+            "text": "The United Kingdom"
+          },
+          {
+            "kind": "item",
+            "text": "The United States of America"
+          },
+          {
+            "kind": "item",
+            "text": "Canada"
+          },
+          {
+            "kind": "item",
+            "text": "New Zealand"
+          },
+          {
+            "kind": "item",
+            "text": "The Republic of Ireland."
+          },
+          {
+            "kind": "text",
+            "text": "In the 12 months immediately before the day you apply for your visa, you must have scored one of the specified results below."
+          },
+          {
+            "kind": "text",
+            "text": "For tests taken on or after 7 August 2025, note the following changes:"
+          },
+          {
+            "kind": "item",
+            "text": "OET does not currently provide overall test results on test score reports. Contact OET to obtain your overall score and include the required information in your application."
+          },
+          {
+            "kind": "item",
+            "text": "The department accepts IELTS test results that include One Skill Retake (OSR) for a Temporary Graduate visa. Any OSR must be completed prior to lodging your application."
+          },
+          {
+            "kind": "item",
+            "text": "The department accepts MET test results that include Single Section Retake (SSR) for a Temporary Graduate visa. Any SSR must be completed prior to lodging your application."
+          },
+          {
+            "kind": "text",
+            "text": "For further information, see English Language visa requirements."
+          },
+          {
+            "kind": "text",
+            "text": "Acceptable minimum scores – Test taken on or after 7 August 2025"
+          },
+          {
+            "kind": "text",
+            "text": "Acceptable minimum scores – Test taken on or before 6 August 2025"
+          },
+          {
+            "kind": "text",
+            "text": "Holders of British National (BNO) or Hong Kong passports must have scored one of the following in the 12 months immediately before the day they apply for their visa:"
+          },
+          {
+            "kind": "text",
+            "text": "Acceptable minimum scores – Test taken on or after 7 August 2025 – Holders of British National (BNO) or Hong Kong passports"
+          },
+          {
+            "kind": "text",
+            "text": "Acceptable minimum scores – Test taken on or before 6 August 2025 - Holders of British National (BNO) or Hong Kong passports"
+          }
+        ],
+        "links": [
+          {
+            "label": "overall test results",
+            "url": "https://oet.com/test/test-overview/results-and-scoring"
+          },
+          {
+            "label": "English Language visa requirements",
+            "url": "https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/english-language"
+          }
+        ]
+      },
+      {
+        "title": "Skills assessment documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "Provide evidence that the relevant assessment authority has assessed your skills as suitable for your nominated occupation."
+          },
+          {
+            "kind": "text",
+            "text": "Assessing authorities may require a higher level of study than what is required for the Post-Vocational Education Work (PVEW) stream. Ensure that your skills and qualifications match the requirements of your nominated occupation, as set by the relevant assessing authority."
+          },
+          {
+            "kind": "text",
+            "text": "If you have not received your skills assessment yet, you must provide evidence that you have applied to the relevant assessment authority to have your skills assessed."
+          },
+          {
+            "kind": "text",
+            "text": "You must attach the completed assessment in ImmiAccount ."
+          }
+        ],
+        "links": [
+          {
+            "label": "ImmiAccount",
+            "url": "https://online.immi.gov.au/lusc/login"
+          }
+        ]
+      },
+      {
+        "title": "Health insurance documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "You must prove that you have adequate health insurance in Australia. Provide:"
+          },
+          {
+            "kind": "item",
+            "text": "a signed letter from your health insurance provider(s)"
+          },
+          {
+            "kind": "item",
+            "text": "a Medicare card or proof of your enrolment with Medicare"
+          },
+          {
+            "kind": "item",
+            "text": "evidence of health insurance."
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": "Character documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "You and any other applicants aged 16 years or over must provide evidence that you applied for an Australian Federal Police (AFP) check within the 12 month period ending the day before you submit your visa application."
+          },
+          {
+            "kind": "text",
+            "text": "This means:"
+          },
+          {
+            "kind": "item",
+            "text": "you must not apply for the AFP check on the same day as your visa application"
+          },
+          {
+            "kind": "item",
+            "text": "you must apply for the AFP check no earlier than 12 months before and no later than the day before your visa application date."
+          },
+          {
+            "kind": "text",
+            "text": "We only accept complete disclosure National Police Certificates (Immigration/Citizenship – Australia Name Check Only) issued by the Australian Federal Police."
+          },
+          {
+            "kind": "text",
+            "text": "We do not accept:"
+          },
+          {
+            "kind": "item",
+            "text": "standard disclosure certificates"
+          },
+          {
+            "kind": "item",
+            "text": "national police certificates issued by Australian state or territory police, or"
+          },
+          {
+            "kind": "item",
+            "text": "certificates from any other organisation."
+          },
+          {
+            "kind": "text",
+            "text": "Note: the AFP National Police Checks system may take up to 24 hours to generate a receipt following submission. The AFP application submission confirmation page can be saved and used as evidence of the date you applied for the AFP check."
+          },
+          {
+            "kind": "text",
+            "text": "You must complete and provide:"
+          },
+          {
+            "kind": "item",
+            "text": "Form 80 Personal particulars for character assessment"
+          },
+          {
+            "kind": "item",
+            "text": "Form 1221 Additional personal particulars information"
+          },
+          {
+            "kind": "text",
+            "text": "If requested, you may also need to provide:"
+          },
+          {
+            "kind": "item",
+            "text": "an overseas police certificate from each country you have lived in for a total of 12 months or more in the last 10 years since turning 16, including your home country"
+          },
+          {
+            "kind": "item",
+            "text": "military service records or discharge papers if you served in the armed forces of any country"
+          },
+          {
+            "kind": "text",
+            "text": "For more information, see character requirements for visas."
+          }
+        ],
+        "links": [
+          {
+            "label": "Australian Federal Police",
+            "url": "https://www.afp.gov.au/what-we-do/services/criminal-records/national-police-checks"
+          },
+          {
+            "label": "Form 80 Personal particulars for character assessment",
+            "url": "https://immi.homeaffairs.gov.au/form-listing/forms/80.pdf"
+          },
+          {
+            "label": "Form 1221 Additional personal particulars information",
+            "url": "https://immi.homeaffairs.gov.au/form-listing/forms/1221.pdf"
+          },
+          {
+            "label": "character requirements for visas",
+            "url": "https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/character"
+          }
+        ]
+      },
+      {
+        "title": "Partner documents",
+        "family": true,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "Provide your partner's:"
+          },
+          {
+            "kind": "item",
+            "text": "identity documents"
+          },
+          {
+            "kind": "item",
+            "text": "character documents"
+          },
+          {
+            "kind": "item",
+            "text": "documents about other family members, if applicable."
+          },
+          {
+            "kind": "text",
+            "text": "If you are married, provide your marriage certificate or other evidence that your marriage is valid in Australia."
+          },
+          {
+            "kind": "text",
+            "text": "If you are a de facto partner, provide proof of your de facto relationship."
+          },
+          {
+            "kind": "text",
+            "text": "Additional proof of a de facto relationships"
+          },
+          {
+            "kind": "text",
+            "text": "In addition to documents proving your relationship, provide evidence that:"
+          },
+          {
+            "kind": "item",
+            "text": "you have been in your de facto relationship for at least 12 months before you applied for this visa, or"
+          },
+          {
+            "kind": "item",
+            "text": "if applicable, provide evidence that your relationship is registered by a participating Australian state or territory."
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": "Dependants under 18 documents",
+        "family": true,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "For every dependant 18 years old or younger who is applying with you, provide:"
+          },
+          {
+            "kind": "item",
+            "text": "copies of birth certificates or the family book showing the names of both parents of all your dependent children"
+          },
+          {
+            "kind": "item",
+            "text": "copies of the adoption paper, if applicable."
+          },
+          {
+            "kind": "text",
+            "text": "Parental responsibility documents"
+          },
+          {
+            "kind": "text",
+            "text": "You must get consent for any applicant under 18 years of age to migrate to Australia from anyone who:"
+          },
+          {
+            "kind": "item",
+            "text": "has a legal right to decide where the child lives and"
+          },
+          {
+            "kind": "item",
+            "text": "is not coming to Australia with the child."
+          },
+          {
+            "kind": "text",
+            "text": "They must complete either:"
+          },
+          {
+            "kind": "item",
+            "text": "Form 1229 Consent form to grant an Australian visa to a child under the age of 18 years"
+          },
+          {
+            "kind": "item",
+            "text": "a statutory declaration giving their consent for the child to visit Australia on this visa."
+          },
+          {
+            "kind": "text",
+            "text": "Alternatively, you can show us:"
+          },
+          {
+            "kind": "item",
+            "text": "an Australian court order that allows your child to migrate to Australia, or"
+          },
+          {
+            "kind": "item",
+            "text": "that the laws of your home country allow them to migrate."
+          },
+          {
+            "kind": "text",
+            "text": "Include:"
+          },
+          {
+            "kind": "item",
+            "text": "an identity document that shows the signature and photo of the person who completed the form or declaration, such as a passport or driver’s licence"
+          },
+          {
+            "kind": "item",
+            "text": "adoption papers or other court documents if applicable."
+          }
+        ],
+        "links": [
+          {
+            "label": "Form 1229 Consent form to grant an Australian visa to a child under the age of 18 years",
+            "url": "https://immi.homeaffairs.gov.au/form-listing/forms/1229.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Dependants over 18 documents",
+        "family": true,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "To include your child who is over 18 in your visa application, they must be:"
+          },
+          {
+            "kind": "item",
+            "text": "over 18 years of age but not yet turned 23, and dependent on you or your partner, or"
+          },
+          {
+            "kind": "item",
+            "text": "over 23 years of age and unable to earn a living to support themselves due to physical or cognitive limitations and dependent on you or your partner."
+          },
+          {
+            "kind": "text",
+            "text": "If your child is likely to turn 23 while your application is being processed, you will need to provide evidence they are dependent on you due to disability."
+          },
+          {
+            "kind": "text",
+            "text": "Provide:"
+          },
+          {
+            "kind": "item",
+            "text": "identity documents"
+          },
+          {
+            "kind": "item",
+            "text": "documents about their other relationships, if applicable"
+          },
+          {
+            "kind": "item",
+            "text": "character documents."
+          },
+          {
+            "kind": "text",
+            "text": "You must also provide proof the child is dependent on you."
+          },
+          {
+            "kind": "item",
+            "text": "proof of your relationship with the dependant such as a birth certificate or adoption papers"
+          },
+          {
+            "kind": "item",
+            "text": "a completed Form 47a Details of a child or other dependent family member aged 18 years or over"
+          },
+          {
+            "kind": "item",
+            "text": "proof of financial dependency such as bank statements, money transfers and rent receipts"
+          },
+          {
+            "kind": "item",
+            "text": "if the child is aged 23 or is likely to turn 23 while your application is being processed, you must also provide a report from a qualified medical practitioner that states they are dependent on you or your partner due to the total or partial loss of their bodily or mental functions."
+          }
+        ],
+        "links": [
+          {
+            "label": "Form 47a Details of a child or other dependent family member aged 18 years or over",
+            "url": "https://immi.homeaffairs.gov.au/form-listing/forms/47a.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stream": "second-post-higher-education-work",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/second-post-higher-education-work",
+    "copied_on": "2026-11-30",
+    "source_text_sha256": "8821e1552ed715a0f64cc118166a2f788ec29fb70474fd965371979b97d82543",
+    "verified_on": "2026-12-18",
+    "groups": [
+      {
+        "title": "Identity documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "Provide the pages of your current passport showing your photo, personal details, and passport issue and expiry dates."
+          },
+          {
+            "kind": "text",
+            "text": "Also provide:"
+          },
+          {
+            "kind": "item",
+            "text": "a national identity card, if you have one"
+          },
+          {
+            "kind": "item",
+            "text": "proof of change of name."
+          },
+          {
+            "kind": "text",
+            "text": "Documents that prove a change of name include:"
+          },
+          {
+            "kind": "item",
+            "text": "a marriage or divorce certificate"
+          },
+          {
+            "kind": "item",
+            "text": "change of name documents from an Australian Registry of Births, Deaths and Marriages, or the relevant overseas authority"
+          },
+          {
+            "kind": "item",
+            "text": "documents that show other names you have been known by."
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": "Residence documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "You need to show us that you have lived for at least 2 years in the period immediately before you lodge your application, in a designated regional area."
+          },
+          {
+            "kind": "text",
+            "text": "This evidence should show us:"
+          },
+          {
+            "kind": "item",
+            "text": "that you lived in a designated regional area for a period of at least 2 years before you lodge your application for the Second Post-Higher Education Work stream visa"
+          },
+          {
+            "kind": "item",
+            "text": "that you continued to live in the designated regional area throughout this 2 year period"
+          },
+          {
+            "kind": "item",
+            "text": "that you continue to live in a designated regional area."
+          },
+          {
+            "kind": "text",
+            "text": "Evidence of residence could include copies of documents in your name such as:"
+          },
+          {
+            "kind": "item",
+            "text": "driver’s licence"
+          },
+          {
+            "kind": "item",
+            "text": "utility bills"
+          },
+          {
+            "kind": "item",
+            "text": "mortgage documents or tenancy agreements"
+          },
+          {
+            "kind": "item",
+            "text": "bank statements"
+          },
+          {
+            "kind": "item",
+            "text": "documents relating to your children’s schooling."
+          }
+        ],
+        "links": [
+          {
+            "label": "designated regional area",
+            "url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/regional-migration/eligible-regional-areas"
+          }
+        ]
+      },
+      {
+        "title": "Work and study documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "If you have worked and/or studied while living in a designated regional area while you held your Temporary Graduate visa in the Post-Higher Education Work, Post-Study Work, or Replacement stream, you must provide evidence that the work and/or study was completed in the designated regional area."
+          }
+        ],
+        "links": [
+          {
+            "label": "designated regional area",
+            "url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/regional-migration/eligible-regional-areas"
+          }
+        ]
+      },
+      {
+        "title": "Health insurance documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "You must prove that you have adequate health insurance in Australia. Provide:"
+          },
+          {
+            "kind": "item",
+            "text": "a signed letter from a health insurance provider"
+          },
+          {
+            "kind": "item",
+            "text": "a Medicare card or proof of your enrolment with Medicare"
+          },
+          {
+            "kind": "item",
+            "text": "evidence of health insurance."
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": "Character documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "If requested complete and provide the following forms:"
+          },
+          {
+            "kind": "item",
+            "text": "Form 80 – Personal particulars for character assessment"
+          },
+          {
+            "kind": "item",
+            "text": "Form 1221 Additional personal particulars information"
+          },
+          {
+            "kind": "text",
+            "text": "You must provide an Australian Federal Police check to be granted this visa. We only accept complete disclosure National Police Certificates (Immigration/Citizenship – Australia Name Check Only) issued by the Australian Federal Police. We do not accept standard disclosure certificates, national police certificates issued by Australian state or territory police, or any other organisation."
+          },
+          {
+            "kind": "text",
+            "text": "You may be required to provide:"
+          },
+          {
+            "kind": "item",
+            "text": "an overseas police certificate from every country, including your home country, where you spent a total of 12 months or more in the last 10 years since you turned 16"
+          },
+          {
+            "kind": "item",
+            "text": "military service records or discharge papers if you served in the armed forces of any country."
+          },
+          {
+            "kind": "text",
+            "text": "For more details refer to character requirements for visas."
+          }
+        ],
+        "links": [
+          {
+            "label": "Form 80 – Personal particulars for character assessment",
+            "url": "https://immi.homeaffairs.gov.au/form-listing/forms/80.pdf"
+          },
+          {
+            "label": "Form 1221 Additional personal particulars information",
+            "url": "https://immi.homeaffairs.gov.au/form-listing/forms/1221.pdf"
+          },
+          {
+            "label": "Australian Federal Police",
+            "url": "https://www.afp.gov.au/what-we-do/services/criminal-records/national-police-checks"
+          },
+          {
+            "label": "character requirements for visas",
+            "url": "https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/character"
+          }
+        ]
+      },
+      {
+        "title": "Partner documents",
+        "family": true,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "Provide your partner's:"
+          },
+          {
+            "kind": "item",
+            "text": "identity documents"
+          },
+          {
+            "kind": "item",
+            "text": "character documents"
+          },
+          {
+            "kind": "item",
+            "text": "documents about other family members, if applicable."
+          },
+          {
+            "kind": "text",
+            "text": "If you are married, provide your marriage certificate or other evidence that your marriage is valid in Australia."
+          },
+          {
+            "kind": "text",
+            "text": "If you are a de facto partner, provide proof of your de facto relationship."
+          },
+          {
+            "kind": "text",
+            "text": "Additional proof of a de facto relationships"
+          },
+          {
+            "kind": "text",
+            "text": "In addition to documents proving your relationship provide evidence that:"
+          },
+          {
+            "kind": "item",
+            "text": "you have been in your de facto relationship for at least 12 months before you applied for this visa, or"
+          },
+          {
+            "kind": "item",
+            "text": "if applicable, provide evidence that your relationship is registered by a participating Australian state or territory."
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": "Dependants under 18 documents",
+        "family": true,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "For every dependant 18 years old or younger who is applying with you, provide:"
+          },
+          {
+            "kind": "item",
+            "text": "copies of birth certificates or the family book showing the names of both parents of all your dependent children"
+          },
+          {
+            "kind": "item",
+            "text": "copies of the adoption paper, if applicable."
+          },
+          {
+            "kind": "text",
+            "text": "Parental responsibility documents"
+          },
+          {
+            "kind": "text",
+            "text": "You must get consent for any applicant under 18 years of age to migrate to Australia from anyone who:"
+          },
+          {
+            "kind": "item",
+            "text": "has a legal right to decide where the child lives and"
+          },
+          {
+            "kind": "item",
+            "text": "is not coming to Australia with the child."
+          },
+          {
+            "kind": "text",
+            "text": "They must complete either:"
+          },
+          {
+            "kind": "item",
+            "text": "Form 1229 Consent form to grant an Australian visa to a child under the age of 18 years"
+          },
+          {
+            "kind": "item",
+            "text": "a statutory declaration giving their consent for the child to visit Australia on this visa."
+          },
+          {
+            "kind": "text",
+            "text": "Alternatively, you can show us:"
+          },
+          {
+            "kind": "item",
+            "text": "an Australian court order that allows your child to migrate to Australia, or"
+          },
+          {
+            "kind": "item",
+            "text": "that the laws of your home country allow them to migrate."
+          },
+          {
+            "kind": "text",
+            "text": "Include:"
+          },
+          {
+            "kind": "item",
+            "text": "an identity document that shows the signature and photo of the person who completed the form or declaration, such as a passport or driver’s licence"
+          },
+          {
+            "kind": "item",
+            "text": "adoption papers or other court documents if applicable."
+          }
+        ],
+        "links": [
+          {
+            "label": "Form 1229 Consent form to grant an Australian visa to a child under the age of 18 years",
+            "url": "https://immi.homeaffairs.gov.au/form-listing/forms/1229.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Dependants over 18 documents",
+        "family": true,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "To include your child who is over 18 in your visa application, they must be:"
+          },
+          {
+            "kind": "item",
+            "text": "over 18 years of age but not yet turned 23, and dependent on you or your partner, or"
+          },
+          {
+            "kind": "item",
+            "text": "over 23 years of age and unable to earn a living to support themselves due to physical or cognitive limitations and dependent on you or your partner."
+          },
+          {
+            "kind": "text",
+            "text": "If your child is likely to turn 23 while your application is being processed, you will need to provide evidence they are dependent on you due to disability."
+          },
+          {
+            "kind": "text",
+            "text": "Provide:"
+          },
+          {
+            "kind": "item",
+            "text": "a copy of their birth certificate to prove their relationship to you"
+          },
+          {
+            "kind": "item",
+            "text": "documents about their other relationships, if applicable"
+          },
+          {
+            "kind": "item",
+            "text": "identity documents"
+          },
+          {
+            "kind": "item",
+            "text": "character documents."
+          },
+          {
+            "kind": "text",
+            "text": "You must also provide proof the child is dependent on you:"
+          },
+          {
+            "kind": "item",
+            "text": "proof of your relationship with the dependant such as a birth certificate or adoption papers"
+          },
+          {
+            "kind": "item",
+            "text": "a completed Form 47a Details of a child or other dependent family member aged 18 years or over"
+          },
+          {
+            "kind": "item",
+            "text": "proof of financial dependency such as bank statements, money transfers and rent receipts"
+          },
+          {
+            "kind": "item",
+            "text": "if the child is aged 23 or is likely to turn 23 while your application is being processed, you must also provide a report from a qualified medical practitioner that states they are dependent on you or your partner due to the total or partial loss of their bodily or mental functions."
+          }
+        ],
+        "links": [
+          {
+            "label": "Form 47a Details of a child or other dependent family member aged 18 years or over",
+            "url": "https://immi.homeaffairs.gov.au/form-listing/forms/47a.pdf"
+          }
+        ]
+      }
+    ]
+  }
+]

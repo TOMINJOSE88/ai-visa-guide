@@ -2,6 +2,9 @@
 
     python pipeline/gold.py                        # report only, changes nothing
     python pipeline/gold.py --approve 485-phe-age  # approve one rule you have checked
+    python pipeline/gold.py 500                    # the same for the student visa
+    python pipeline/gold.py 500 --approve all      # after you have checked every rule
+    python pipeline/gold.py 189                    # skilled independent
 
 Rules for all three 485 streams are in gold/485_rules.json; each rule's "stream"
 says which silver page it is checked against.
@@ -24,6 +27,9 @@ from datetime import date, datetime
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PROJECT_ROOT))
+from pipeline import skilled_extractors, student_extractors  # noqa: E402
+
 SKILLS = ["overall", "listening", "reading", "writing", "speaking"]
 HONG_KONG = ["holds a Hong Kong passport", "holds a British National (Overseas) passport"]
 COUNTRIES = {
@@ -162,15 +168,21 @@ EXTRACTORS = {
     "485-pvew-skills-assessment-age": extract_skills_validity,
     "485-sphe-age": extract_age,
     "485-sphe-regional-years": extract_regional_years,
+    **student_extractors.EXTRACTORS,
+    **skilled_extractors.EXTRACTORS,
 }
 
 
 def load_sections(silver: Path, stream: str) -> list | None:
     """Sections of the newest silver file for one stream, or None."""
-    files = sorted(silver.glob(f"*/{stream}/sections.json"))
+    page = "overview" if stream == "student" else stream
+    files = sorted(silver.glob(f"*/{page}/sections.json"))
     if not files:
         return None
-    return json.loads(files[-1].read_text(encoding="utf-8"))["sections"]
+    found = json.loads(files[-1].read_text(encoding="utf-8"))["sections"]
+    if stream == "points-tested":  # the 189 points table is a page of its own
+        found += load_sections(silver, "points-table") or []
+    return found
 
 
 def check(rule: dict, sections: list | None) -> tuple[str, list[str], dict, str | None]:
@@ -195,35 +207,41 @@ def check(rule: dict, sections: list | None) -> tuple[str, list[str], dict, str 
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Check and approve the 485 gold rules.")
-    parser.add_argument("--approve", metavar="RULE_ID", help="approve one rule you have checked")
-    parser.add_argument("--rules", type=Path, default=PROJECT_ROOT / "gold" / "485_rules.json")
-    parser.add_argument("--silver", type=Path, default=PROJECT_ROOT / "silver" / "homeaffairs" / "485")
+    parser = argparse.ArgumentParser(description="Check and approve the gold rules.")
+    parser.add_argument("visa", nargs="?", default="485", choices=["485", "500", "189"])
+    parser.add_argument("--approve", metavar="RULE_ID", help="approve one rule you have checked, or 'all'")
+    parser.add_argument("--rules", type=Path, help="default: gold/<visa>_rules.json")
+    parser.add_argument("--silver", type=Path, help="default: silver/homeaffairs/<visa>")
     args = parser.parse_args()
+    args.rules = args.rules or PROJECT_ROOT / "gold" / f"{args.visa}_rules.json"
+    args.silver = args.silver or PROJECT_ROOT / "silver" / "homeaffairs" / args.visa
 
     if not any(args.silver.glob("*/*/sections.json")):
-        print("No silver data. Run pipeline/parse.py first.", file=sys.stderr)
+        print(f"No silver data. Run pipeline/parse.py {args.visa} first.", file=sys.stderr)
         return 1
     rules = json.loads(args.rules.read_text(encoding="utf-8"))
 
     if args.approve:
-        rule = next((r for r in rules if r["rule_id"] == args.approve), None)
-        if rule is None:
+        chosen = [r for r in rules if args.approve in (r["rule_id"], "all")]
+        if not chosen:
             print(f"No rule called {args.approve}", file=sys.stderr)
             return 1
-        status, details, new, text_hash = check(rule, load_sections(args.silver, rule["stream"]))
-        if status == "NOT FOUND":
-            print(f"Not approved, the page could not be read: {details[0]}", file=sys.stderr)
-            return 1
-        for line in details:
-            print(line)
-        rule.update(new)
-        if text_hash:
-            rule["source_text_sha256"] = text_hash
-        rule["verified_on"] = date.today().isoformat()
+        failed = False
+        for rule in chosen:
+            status, details, new, text_hash = check(rule, load_sections(args.silver, rule["stream"]))
+            if status == "NOT FOUND":
+                print(f"Not approved {rule['rule_id']}, the page could not be read: {details[0]}", file=sys.stderr)
+                failed = True
+                continue
+            for line in details:
+                print(line)
+            rule.update(new)
+            if text_hash:
+                rule["source_text_sha256"] = text_hash
+            rule["verified_on"] = date.today().isoformat()
+            print(f"approved {rule['rule_id']}")
         args.rules.write_text(json.dumps(rules, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(f"approved {args.approve}")
-        return 0
+        return 1 if failed else 0
 
     needs_review = False
     for rule in rules:

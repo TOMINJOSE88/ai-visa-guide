@@ -1,0 +1,790 @@
+[
+  {
+    "stream": "student",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+    "copied_on": "2026-12-19",
+    "source_text_sha256": "0077a222b532d520b8de395b5546628452384c32efba3fc046dfc37defb6fa52",
+    "verified_on": "2026-12-19",
+    "groups": [
+      {
+        "title": "Identity documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "We need proof of your identity. If you cannot prove your identity:"
+          },
+          {
+            "kind": "item",
+            "text": "we will refuse your visa application"
+          },
+          {
+            "kind": "item",
+            "text": "we might not grant you another visa for 10 years"
+          },
+          {
+            "kind": "item",
+            "text": "we might not grant any family members you listed on your application a visa for 10 years"
+          },
+          {
+            "kind": "text",
+            "text": "Provide the pages of your current passport showing your photo, personal details, and passport issue and expiry dates."
+          },
+          {
+            "kind": "text",
+            "text": "Also provide:"
+          },
+          {
+            "kind": "item",
+            "text": "a national identity card, if you have one"
+          },
+          {
+            "kind": "item",
+            "text": "proof of change of name"
+          },
+          {
+            "kind": "text",
+            "text": "Documents that prove a change of name include:"
+          },
+          {
+            "kind": "item",
+            "text": "a marriage or divorce certificate"
+          },
+          {
+            "kind": "item",
+            "text": "change of name documents from an Australian Registry of Births, Deaths and Marriages, or the relevant overseas authority"
+          },
+          {
+            "kind": "item",
+            "text": "documents that show other names you have been known by"
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": "Confirmation of enrolment, letters of support and acceptance forms",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "Attach the required documents according to your situation."
+          },
+          {
+            "kind": "text",
+            "text": "Confirmation of Enrolment"
+          },
+          {
+            "kind": "text",
+            "text": "Provide a Confirmation of Enrolment (CoE) in a full time course registered on the Commonwealth Register of Institutions and courses for Overseas Students (CRICOS) for all intended courses."
+          },
+          {
+            "kind": "text",
+            "text": "Your CoE must be valid at time of lodgement and when we decide your visa application. A CoE is no longer valid if it is cancelled or the course is complete. A new CoE will need to be attached to ImmiAccount to remain eligible for a student visa."
+          },
+          {
+            "kind": "text",
+            "text": "Australian Department of Foreign Affairs and Trade or Australian Department of Defence sponsored"
+          },
+          {
+            "kind": "text",
+            "text": "Provide a letter of support"
+          },
+          {
+            "kind": "text",
+            "text": "If your letter of support does not say it will meet the living costs and expenses of each secondary applicant, then evidence of sufficient funds is also required."
+          },
+          {
+            "kind": "text",
+            "text": "Secondary exchange student"
+          },
+          {
+            "kind": "text",
+            "text": "Provide an Acceptance Advice of Secondary Exchange Student form"
+          },
+          {
+            "kind": "text",
+            "text": "Postgraduate research student required to remain in Australia for marking of your thesis"
+          },
+          {
+            "kind": "text",
+            "text": "Provide a letter from your education provider."
+          }
+        ],
+        "links": [
+          {
+            "label": "Commonwealth Register of Institutions and courses for Overseas Students (CRICOS)",
+            "url": "https://cricos.education.gov.au/"
+          }
+        ]
+      },
+      {
+        "title": "If you meet an exemption to apply for a Student visa in Australia",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "If you meet the course progression exemption, see Meet an exemption to apply for a further student visa in Australia in the Eligibility tab, you must provide evidence you have completed your course."
+          },
+          {
+            "kind": "text",
+            "text": "When you submit your application, you must provide documents such as:"
+          },
+          {
+            "kind": "item",
+            "text": "evidence of course completion via academic transcripts, or"
+          },
+          {
+            "kind": "item",
+            "text": "a letter from your provider confirming you have completed your course, or"
+          },
+          {
+            "kind": "item",
+            "text": "a course completion certificate from your provider."
+          }
+        ],
+        "links": [
+          {
+            "label": "Eligibility tab",
+            "url": "https://immi.homeaffairs.gov.au/Visa-subsite/Pages/student/500-student.aspx#Eligibility"
+          }
+        ]
+      },
+      {
+        "title": "Genuine Student documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "We will ask you to provide a response, in English, to a set of questions in your online application. Each question has a 150 word limit addressing the genuine student criteria. There is an additional question if you:"
+          },
+          {
+            "kind": "item",
+            "text": "have previously held a Student visa or"
+          },
+          {
+            "kind": "item",
+            "text": "are lodging an application in Australia from a non-student visa."
+          },
+          {
+            "kind": "text",
+            "text": "You will also need to attach supporting documents to your application in your ImmiAccount."
+          },
+          {
+            "kind": "text",
+            "text": "See how to provide evidence to address the Genuine Student criteria."
+          }
+        ],
+        "links": [
+          {
+            "label": "ImmiAccount",
+            "url": "https://online.immi.gov.au/lusc/login"
+          },
+          {
+            "label": "Genuine Student criteria",
+            "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500/genuine-temporary-entrant"
+          }
+        ]
+      },
+      {
+        "title": "Student visa English language requirements",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "If required, provide evidence that you have either:"
+          },
+          {
+            "kind": "item",
+            "text": "obtained a minimum test score in an English language test approved by us, or"
+          },
+          {
+            "kind": "item",
+            "text": "met the requirements of an exemption category."
+          },
+          {
+            "kind": "text",
+            "text": "The table below shows the English language test providers and test scores taken on or before 6 August 2025. It includes information on English Language Intensive Courses for Overseas Students (ELICOS). It also states the minimum overall band scores you must achieve to meet the Student visa English language requirement."
+          },
+          {
+            "kind": "text",
+            "text": "English language test scores (Test taken on or before 6 August 2025)"
+          },
+          {
+            "kind": "text",
+            "text": "​"
+          },
+          {
+            "kind": "text",
+            "text": "*For a list of eligible Pathway programs, see Migration (English Language Tests and Evidence Exemptions for Subclass 500 (Student) Visas) Instrument 2025 - Federal Register of Legislation."
+          },
+          {
+            "kind": "text",
+            "text": "Note: For packaged courses i.e. ELICOS and a Bachelor course, 10 weeks and 20 weeks of ELICOS is a ‘minimum’ requirement to meet the IELTS threshold. For example, an applicant who has enrolled in at least 10 weeks of ELICOS packaged with a principal course must have achieved the required IELTS (or equivalent) test score of 5.5. If enrolled in at least 20 weeks of ELICOS packaged with a principal course, the applicant must have achieved IELTS (or equivalent) test score of 5.0."
+          },
+          {
+            "kind": "text",
+            "text": "The table below shows the English language test providers and test scores taken on or after 7 August 2025. It includes information on English Language Intensive Courses for Overseas Students (ELICOS). It also states the minimum overall band scores you must achieve to meet the Student visa English language requirement."
+          },
+          {
+            "kind": "text",
+            "text": "English language test scores (Test taken on or after 7 August 2025)"
+          },
+          {
+            "kind": "text",
+            "text": "​"
+          },
+          {
+            "kind": "text",
+            "text": "* C1 Advanced test does not accept any test scores below IELTS 6."
+          },
+          {
+            "kind": "text",
+            "text": "** From 21 January 2026, applicants must select 'Taking TOEFL for Australia’ during registration to ensure the test is valid for Australian visa purposes."
+          },
+          {
+            "kind": "text",
+            "text": "^For a list of eligible Pathway programs, see Migration (English Language Tests and Evidence Exemptions for Subclass 500 (Student) Visas) Instrument 2025 - Federal Register of Legislation."
+          },
+          {
+            "kind": "text",
+            "text": "Note: For packaged courses i.e. ELICOS and a Bachelor course, 10 weeks and 20 weeks of ELICOS is a ‘minimum’ requirement to meet the IELTS threshold. For example, an applicant who has enrolled in at least 10 weeks of ELICOS packaged with a principal course must have achieved the required IELTS (or equivalent) test score of 5.5. If enrolled in at least 20 weeks of ELICOS packaged with a principal course, the applicant must have achieved IELTS (or equivalent) test score of 5.0."
+          },
+          {
+            "kind": "text",
+            "text": "You can find more information on Exemption categories and the English Language tests at Eligibility, Meet English language requirements."
+          }
+        ],
+        "links": [
+          {
+            "label": "Migration (English Language Tests and Evidence Exemptions for Subclass 500 (Student) Visas) Instrument 2025 - Federal Register of Legislation",
+            "url": "https://www.legislation.gov.au/F2025L00906/asmade/text"
+          },
+          {
+            "label": "Migration (English Language Tests and Evidence Exemptions for Subclass 500 (Student) Visas) Instrument 2025 - Federal Register of Legislation",
+            "url": "https://www.legislation.gov.au/F2025L00906/asmade/text"
+          },
+          {
+            "label": "Eligibility, Meet English language requirements",
+            "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500#Eligibility"
+          }
+        ]
+      },
+      {
+        "title": "Evidence you have enough money for your stay",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "If the document checklist requires you to give evidence of your financial capacity, you must attach evidence with your visa application."
+          },
+          {
+            "kind": "text",
+            "text": "If you are required to attach evidence of your financial capacity to your ImmiAccount when you submit your application, you must do so. If you don’t give this evidence, we may refuse your application without asking you for more information."
+          },
+          {
+            "kind": "text",
+            "text": "The document checklist may not indicate that you require evidence of your financial capacity, and you may not need to attach it when you submit your application. We may however still ask for this evidence while processing your application."
+          },
+          {
+            "kind": "text",
+            "text": "All subsequent entrants (family members who apply after we have granted you a visa) must attach evidence of financial capacity with their visa application. The document checklist is not relevant for subsequent entrants."
+          },
+          {
+            "kind": "text",
+            "text": "The living costs and expenses we ask you to declare for your visa application is the minimum amount of money you need for visa. Actual living costs vary across Australia. They may be much higher than what you need for the visa. We recommend you research the area you intend to live in, including the cost of living there."
+          },
+          {
+            "kind": "text",
+            "text": "For more information on evidence of financial capacity that satisfies the requirements specified in the Legislative Instrument, see the Federal Register of Legislation - Migration (LIN 19/198: Evidence of financial capacity—Subclass 500 Visa and Subclass 590 Visa) Instrument 2019."
+          },
+          {
+            "kind": "text",
+            "text": "Evidence that you have enough money for your stay can include:"
+          },
+          {
+            "kind": "item",
+            "text": "deposits of money from a financial institution"
+          },
+          {
+            "kind": "item",
+            "text": "a government loan or loans from a financial institution"
+          },
+          {
+            "kind": "item",
+            "text": "scholarships or similar financial support."
+          },
+          {
+            "kind": "text",
+            "text": "Annual income"
+          },
+          {
+            "kind": "text",
+            "text": "Alternatively, you can give evidence that your parents or your partner had a personal annual income of at least AUD87,856 in the 12 months before you apply. If you bring family members, your parents’ or partner’s income must be at least AUD102,500 in the 12 months before you apply."
+          },
+          {
+            "kind": "text",
+            "text": "If both your parents are working, we can consider their combined income. Give evidence of your parents’ or partner’s income in the form of official government documents such as tax assessments less than 12 months old. We won’t accept bank statements or direct evidence from an employer."
+          },
+          {
+            "kind": "text",
+            "text": "Work out how much money you need for the visa"
+          },
+          {
+            "kind": "text",
+            "text": "At a minimum, you must have enough money to pay for:"
+          },
+          {
+            "kind": "item",
+            "text": "your travel"
+          },
+          {
+            "kind": "item",
+            "text": "12 months of your course fees (or pro rata fees, if your course is less than 12 months)"
+          },
+          {
+            "kind": "item",
+            "text": "12 months of living costs for you and any family members who come with you to Australia (or pro rata fees, if you are staying less than 12 months)"
+          },
+          {
+            "kind": "item",
+            "text": "school fees for any school-age children who accompany you (or pro rata fees, if the child will be at school for less than 12 months)."
+          },
+          {
+            "kind": "text",
+            "text": "Use the following information to work out how much money you need for the visa. To calculate pro rata costs, divide the annual cost by 365. Then multiply the result by the number of days you intend to stay in Australia."
+          },
+          {
+            "kind": "text",
+            "text": "Living costs"
+          },
+          {
+            "kind": "text",
+            "text": "12-month living costs are for:"
+          },
+          {
+            "kind": "item",
+            "text": "students - AUD29,710"
+          },
+          {
+            "kind": "item",
+            "text": "partners coming with you - AUD10,394"
+          },
+          {
+            "kind": "item",
+            "text": "a child coming with you - AUD4,449."
+          },
+          {
+            "kind": "text",
+            "text": "Course fees"
+          },
+          {
+            "kind": "text",
+            "text": "Use the first 12 months of your course fees. If your course is 12 months or less, use the total cost. Deduct any costs you have already paid –you must provide evidence you have paid them, such as a receipt or Confirmation of Enrolment."
+          },
+          {
+            "kind": "text",
+            "text": "If you are in Australia and your course has already started, calculate the course fee for 12 months starting on the date you lodge your application."
+          },
+          {
+            "kind": "item",
+            "text": "Example 1: your course fee is AUD50,000 for 3 years. The fee for 12 months is the total course cost divided by the number of years you will be studying. AUD50,000 divided by 3 years = AUD16,666, less any amount you have already paid if relevant."
+          },
+          {
+            "kind": "item",
+            "text": "Example 2: your course fee is AUD15,000 for 10 months and you have already paid AUD5,000. Deduct the amount you have already paid from the total amount. AUD15,000 - AUD5,000 = AUD10,000."
+          },
+          {
+            "kind": "item",
+            "text": "Example 3: your course fee is AUD20,000 for 18 months. The fee for 12 months is the total divided by the total number of months, then multiplied by 12. (AUD20,000/18) x 12 = AUD13,333. Deduct any costs you have already paid."
+          },
+          {
+            "kind": "text",
+            "text": "Schooling costs"
+          },
+          {
+            "kind": "text",
+            "text": "If you are including any school-age children in your application, add schooling costs of at least AUD13,502 per year for each child. Costs vary between states, territories and schools in Australia. You are responsible for finding out how much the child’s schooling will cost."
+          },
+          {
+            "kind": "text",
+            "text": "You don’t have to give evidence of schooling costs if you:"
+          },
+          {
+            "kind": "item",
+            "text": "are a PhD student and have enrolled your child in an Australian government school where the fees have been waived, or"
+          },
+          {
+            "kind": "item",
+            "text": "have received an Australian Commonwealth Government scholarship, including Foreign Affairs and Defence sponsored students, and have enrolled your child in an Australian government school where the fees have been waived."
+          },
+          {
+            "kind": "text",
+            "text": "You must give evidence the child is enrolled."
+          },
+          {
+            "kind": "text",
+            "text": "Travel costs"
+          },
+          {
+            "kind": "text",
+            "text": "As a guide, when you calculate how much money you need, include:"
+          },
+          {
+            "kind": "item",
+            "text": "AUD2,500 for travel costs if you are applying from East or Southern Africa"
+          },
+          {
+            "kind": "item",
+            "text": "AUD3,000 for travel costs if you are applying from West Africa"
+          },
+          {
+            "kind": "item",
+            "text": "AUD2,000 for travel costs if you are applying from anywhere else outside Australia"
+          },
+          {
+            "kind": "item",
+            "text": "AUD1,000 for travel costs if you are applying in Australia. If you will be returning to Africa include AUD1,500."
+          },
+          {
+            "kind": "text",
+            "text": "For combined applications"
+          },
+          {
+            "kind": "text",
+            "text": "Include the costs and expenses of the primary applicant. For family members also applying for the visa, include:"
+          },
+          {
+            "kind": "item",
+            "text": "12 months living costs (or pro rata)"
+          },
+          {
+            "kind": "item",
+            "text": "any school fees"
+          },
+          {
+            "kind": "item",
+            "text": "travel expenses."
+          },
+          {
+            "kind": "text",
+            "text": "Other options"
+          },
+          {
+            "kind": "text",
+            "text": "Secondary exchange students can prove they have enough money for their stay by providing a completed Acceptance Advice of Secondary Exchange Students (AASES) form."
+          },
+          {
+            "kind": "text",
+            "text": "Department of Foreign Affairs and Trade (DFAT) students can prove they have enough money for their stay by providing a letter of support from DFAT. They must also provide proof of the financial capacity of any family members travelling with them."
+          },
+          {
+            "kind": "text",
+            "text": "Department of Defence students can prove they have enough money for their stay by providing a letter of support from the Department of Defence. They must also provide proof of the financial capacity of any family members travelling with them."
+          },
+          {
+            "kind": "text",
+            "text": "Evidence you have genuine access to the money"
+          },
+          {
+            "kind": "text",
+            "text": "If we ask you to give evidence of financial capacity, you must also prove you have access to it."
+          },
+          {
+            "kind": "text",
+            "text": "If someone else is providing you funds, give us:"
+          },
+          {
+            "kind": "item",
+            "text": "evidence of your relationship with them"
+          },
+          {
+            "kind": "item",
+            "text": "their identity documents"
+          },
+          {
+            "kind": "item",
+            "text": "evidence of any financial support they have given you or another Student visa holder in the past."
+          },
+          {
+            "kind": "text",
+            "text": "If you receive financial support through a business, show us proof the business is operating."
+          },
+          {
+            "kind": "text",
+            "text": "If you give evidence of deposits of money, explain their source to show how the funds were accumulated."
+          },
+          {
+            "kind": "text",
+            "text": "This could include supporting financial evidence, for example:"
+          },
+          {
+            "kind": "item",
+            "text": "recent bank transaction statements showing the history of funds"
+          },
+          {
+            "kind": "item",
+            "text": "any regular payments or growth patterns, such as from salary income."
+          },
+          {
+            "kind": "text",
+            "text": "Providing a bank balance certificate across a single day does not show us how you increased your funds."
+          },
+          {
+            "kind": "text",
+            "text": "Any education loan to cover your tuition or living costs should be paid out according to the agreement between you, the bank and the education provider. If you receive any payments before we make a decision on your application, give us evidence including the terms of the loan and the full amount you will be paid."
+          },
+          {
+            "kind": "text",
+            "text": "If you are relying on another kind of loan, provide:"
+          },
+          {
+            "kind": "item",
+            "text": "evidence of the security you used"
+          },
+          {
+            "kind": "item",
+            "text": "the terms of the loan"
+          },
+          {
+            "kind": "item",
+            "text": "evidence you can cover ongoing costs."
+          },
+          {
+            "kind": "text",
+            "text": "The best evidence you can provide of genuine access to funds if you are relying on a loan is evidence of disbursement."
+          },
+          {
+            "kind": "text",
+            "text": "Let your provider know of any conditions on your education loan. Some loans offer deferred repayment against your future earnings. These loans can be conditional on you studying only a specified course with a certain provider."
+          }
+        ],
+        "links": [
+          {
+            "label": "Federal Register of Legislation - Migration (LIN 19/198: Evidence of financial capacity—Subclass 500 Visa and Subclass 590 Visa) Instrument 2019",
+            "url": "https://www.legislation.gov.au/F2019L01366/latest/text"
+          }
+        ]
+      },
+      {
+        "title": "Evidence you are exempt from paying a visa application charge (VAC):",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "The following Student visa applicants are not required to pay a visa application charge (VAC):"
+          },
+          {
+            "kind": "item",
+            "text": "Students awarded a scholarship funded by the Commonwealth Government of Australia"
+          },
+          {
+            "kind": "item",
+            "text": "Students and family members supported by the Department of Foreign Affairs and Trade"
+          },
+          {
+            "kind": "item",
+            "text": "Student and family members supported by the Department of Defence"
+          },
+          {
+            "kind": "item",
+            "text": "Secondary exchange students"
+          },
+          {
+            "kind": "item",
+            "text": "Students affected by education provider default and lodge a new Student visa application within 12 months of the provider default day"
+          },
+          {
+            "kind": "item",
+            "text": "Family members of students enrolled in a postgraduate research course."
+          },
+          {
+            "kind": "text",
+            "text": "If you are exempt from paying a VAC and you apply in Australia, you are also exempt from paying the new Onshore Application Charge."
+          },
+          {
+            "kind": "text",
+            "text": "If you are not sure, you should not claim an exemption in ImmiAccount. We will not accept your application if you are not eligible. This may have consequences if you are in Australia. An invalid application outcome could affect your visa status and you may not be eligible if your visa has already expired to apply for a further visa."
+          },
+          {
+            "kind": "text",
+            "text": "Note:"
+          },
+          {
+            "kind": "item",
+            "text": "You are not Commonwealth sponsored if you are sponsored by the government in your home country or your government has provided you with a loan. Most Commonwealth sponsored students are enrolled in post graduate research courses."
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": "Overseas Student Health Cover",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "You must include proof of paid adequate health insurance for the proposed duration of your visa see Student visa grant periods."
+          },
+          {
+            "kind": "text",
+            "text": "Health insurance must be Overseas Student Health Cover (OSHC) covering everyone included in your application."
+          },
+          {
+            "kind": "text",
+            "text": "If you don’t provide your OSHC in your application form, we will refuse your visa application."
+          },
+          {
+            "kind": "text",
+            "text": "If you or your agent have organised OSHC, and included this information on your CoE, you will need to include the name of your health insurance provider, the dates your policy starts and finishes and the policy number in your application form."
+          },
+          {
+            "kind": "text",
+            "text": "If your education provider arranged your OSHC, you will need to include the name of your health insurance provider and the dates your policy starts and finishes in your application. You do not need to include the policy number in your application."
+          },
+          {
+            "kind": "text",
+            "text": "Make sure there is no gap in your coverage if you are studying with more than one education provider and both providers arrange OSHC for you. The second policy must begin as soon as the first expires."
+          },
+          {
+            "kind": "text",
+            "text": "Note: If you are from Norway, Sweden or Belgium, you might not have to obtain OSHC. See information on exceptions in the 'Have adequate health insurance' section on the Eligibility page."
+          }
+        ],
+        "links": [
+          {
+            "label": "Student visa grant periods",
+            "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500/length-of-stay"
+          },
+          {
+            "label": "Eligibility",
+            "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500#Eligibility"
+          }
+        ]
+      },
+      {
+        "title": "Polio vaccination certificate",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "If you are applying from outside Australia and you are travelling from, or spent time in, a country considered at risk of polio, you need to give us a polio vaccination certificate."
+          },
+          {
+            "kind": "text",
+            "text": "See Threats to public health for the current countries of risk."
+          }
+        ],
+        "links": [
+          {
+            "label": "Threats to public health",
+            "url": "https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/health/threats-to-public-health#content-index-5"
+          }
+        ]
+      },
+      {
+        "title": "Welfare arrangements and consent to grant a visa for students under 18",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "If you are applying for a Student visa and you are under 18 years old, you must have appropriate welfare arrangements in place. This must cover your period of stay or until you turn 18 years, whichever is first. You must also have consent from your parent(s) or guardian(s) to travel to and reside in Australia as an under 18 student."
+          },
+          {
+            "kind": "text",
+            "text": "If your nominated guardian is applying for a Subclass 590 Student Guardian visa, both applications should be made at the same time."
+          }
+        ],
+        "links": [
+          {
+            "label": "Subclass 590 Student Guardian visa",
+            "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-590"
+          }
+        ]
+      },
+      {
+        "title": "Partner documents",
+        "family": true,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "If you are eligible to include your partner in your application, provide your partner's:"
+          },
+          {
+            "kind": "item",
+            "text": "identity documents"
+          },
+          {
+            "kind": "item",
+            "text": "character documents"
+          },
+          {
+            "kind": "item",
+            "text": "documents about other family members, if applicable"
+          },
+          {
+            "kind": "text",
+            "text": "If you are married, provide your marriage certificate or other evidence that your marriage is valid in Australia."
+          },
+          {
+            "kind": "text",
+            "text": "If you are a de facto partner, provide documents that show you are in a de facto relationship."
+          },
+          {
+            "kind": "text",
+            "text": "Additional proof of a de facto relationship"
+          },
+          {
+            "kind": "text",
+            "text": "In addition to documents proving your relationship provide evidence that:"
+          },
+          {
+            "kind": "item",
+            "text": "you have been in your de facto relationship for at least 12 months before you applied for this visa, or"
+          },
+          {
+            "kind": "item",
+            "text": "if applicable, provide evidence that your relationship is registered by a participating Australian state or territory"
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": "Dependants under 18",
+        "family": true,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "If you are eligible to include dependents in your application, for every dependant child under the age of 18 years who is applying with you, provide:"
+          },
+          {
+            "kind": "item",
+            "text": "copies of birth certificates or the family book showing the names of both parents of all your dependent children"
+          },
+          {
+            "kind": "item",
+            "text": "copies of the adoption paper, if applicable."
+          },
+          {
+            "kind": "text",
+            "text": "If somebody other than your biological parents has legal guardianship over you (for example, adoptive parents or a court-appointed guardian), you must provide proof of their legal guardianship. This can be adoption papers or parental court orders, if applicable."
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": "Children 18 years and over",
+        "family": true,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "Only unmarried children under the age of 18 can be included as a dependant in your application."
+          },
+          {
+            "kind": "text",
+            "text": "If you have a child 18 or over, or a child who will turn 18 years before your Student visa is granted they will need to apply for their own visa."
+          }
+        ],
+        "links": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,546 @@
+[
+  {
+    "stream": "points-tested",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189/points-tested",
+    "copied_on": "2026-12-19",
+    "source_text_sha256": "aed3bf7a0f646104f4ba7ed0c0944bc6f16ea479a896c8e7a2a1478d7af5b462",
+    "verified_on": "2026-12-19",
+    "groups": [
+      {
+        "title": "Identity documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "Provide the pages of your current passport showing your photo, personal details, and passport issue and expiry dates."
+          },
+          {
+            "kind": "text",
+            "text": "Also provide:"
+          },
+          {
+            "kind": "item",
+            "text": "a national identity card, if you have one"
+          },
+          {
+            "kind": "item",
+            "text": "proof of change of name"
+          },
+          {
+            "kind": "text",
+            "text": "Documents that prove a change of name include:"
+          },
+          {
+            "kind": "item",
+            "text": "a marriage or divorce certificate"
+          },
+          {
+            "kind": "item",
+            "text": "change of name documents from an Australian Registry of Births, Deaths and Marriages, or the relevant overseas authority"
+          },
+          {
+            "kind": "item",
+            "text": "documents that show other names you have been known by"
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": "Relationship documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "If you are or have been married, widowed, divorced or permanently separated, provide proof such as marriage certificates, divorce documents, death certificates, separation documents or statutory declarations."
+          },
+          {
+            "kind": "text",
+            "text": "If your partner or dependent children are not included in this application, tell us the reason why (for example, they already hold Australian citizenship or are a permanent resident)."
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": "Character documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "Provide an Australian police certificate if you have spent a total of 12 months or more in Australia in the last 10 years since you turned 16."
+          },
+          {
+            "kind": "text",
+            "text": "We only accept complete disclosure National Police Certificates issued by the Australian Federal Police. We do not accept standard disclosure certificates or national police certificates issued by Australian state or territory police."
+          },
+          {
+            "kind": "text",
+            "text": "For immigration purposes, Australian police certificates are valid for 12 months from the date of issue."
+          },
+          {
+            "kind": "text",
+            "text": "Also provide:"
+          },
+          {
+            "kind": "item",
+            "text": "an overseas police certificate from every country, including your home country, where you spent a total of 12 months or more in the last 10 years since you turned 16"
+          },
+          {
+            "kind": "item",
+            "text": "military service records or discharge papers if you served in the armed forces of any country"
+          },
+          {
+            "kind": "text",
+            "text": "Complete and provide the following forms:"
+          },
+          {
+            "kind": "item",
+            "text": "Form 80 Personal particulars for assessment including character assessment"
+          },
+          {
+            "kind": "item",
+            "text": "Form 1221 Additional personal particulars information"
+          }
+        ],
+        "links": [
+          {
+            "label": "Australian Federal Police",
+            "url": "https://www.afp.gov.au/what-we-do/services/criminal-records/national-police-checks"
+          },
+          {
+            "label": "country",
+            "url": "https://immi.homeaffairs.gov.au/help-support/contact-us/offices-and-locations/offices-outside-australia"
+          },
+          {
+            "label": "Form 80 Personal particulars for assessment including character assessment",
+            "url": "https://immi.homeaffairs.gov.au/form-listing/forms/80.pdf"
+          },
+          {
+            "label": "Form 1221 Additional personal particulars information",
+            "url": "https://immi.homeaffairs.gov.au/form-listing/forms/1221.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Competent English documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "Provide proof you have at least competent English at time of invitation for this visa."
+          }
+        ],
+        "links": [
+          {
+            "label": "competent English",
+            "url": "https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/english-language/competent-english"
+          }
+        ]
+      },
+      {
+        "title": "Partner documents",
+        "family": true,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "We need to see evidence of your partner's identity and relationship with you."
+          },
+          {
+            "kind": "text",
+            "text": "Provide:"
+          },
+          {
+            "kind": "item",
+            "text": "identity documents and photos"
+          },
+          {
+            "kind": "item",
+            "text": "character documents"
+          },
+          {
+            "kind": "item",
+            "text": "marriage certificate, if applicable"
+          },
+          {
+            "kind": "item",
+            "text": "documents about other relationships, if applicable"
+          },
+          {
+            "kind": "text",
+            "text": "For de facto relationship provide either:"
+          },
+          {
+            "kind": "item",
+            "text": "evidence that your relationship is registered by an Australian State or Territory"
+          },
+          {
+            "kind": "item",
+            "text": "enough documents to prove you have been in a de facto relationship with your partner for at least 12 months before you apply"
+          },
+          {
+            "kind": "text",
+            "text": "For both married and de facto applicants you must provide evidence that you are in a genuine and continuing relationship. Evidence can include but is not limited to:"
+          },
+          {
+            "kind": "item",
+            "text": "joint bank account statements"
+          },
+          {
+            "kind": "item",
+            "text": "billing accounts in joint names"
+          },
+          {
+            "kind": "item",
+            "text": "joint leases or mortgages"
+          },
+          {
+            "kind": "item",
+            "text": "documents that show your partner has lived at the same address as you"
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": "Dependants under 18 documents",
+        "family": true,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "For every dependant 18 years old or younger who is applying with you, provide:"
+          },
+          {
+            "kind": "item",
+            "text": "copies of birth certificates or the family book showing the names of both parents of all your dependent children"
+          },
+          {
+            "kind": "item",
+            "text": "copies of the adoption paper, if applicable."
+          },
+          {
+            "kind": "text",
+            "text": "Parental responsibility documents"
+          },
+          {
+            "kind": "text",
+            "text": "You must get consent for any applicant under 18 years of age to migrate to Australia from anyone who:"
+          },
+          {
+            "kind": "item",
+            "text": "has a legal right to decide where the child lives and"
+          },
+          {
+            "kind": "item",
+            "text": "is not coming to Australia with the child"
+          },
+          {
+            "kind": "text",
+            "text": "They must complete either:"
+          },
+          {
+            "kind": "item",
+            "text": "Form 1229 Consent form to grant an Australian visa to a child under the age of 18 years"
+          },
+          {
+            "kind": "item",
+            "text": "statutory declaration giving their consent for the child to migrate to Australia on this visa"
+          },
+          {
+            "kind": "text",
+            "text": "Alternatively, you can show us:"
+          },
+          {
+            "kind": "item",
+            "text": "an Australian court order that allows your child to migrate to Australia, or"
+          },
+          {
+            "kind": "item",
+            "text": "that the laws of your home country allow them to migrate"
+          },
+          {
+            "kind": "text",
+            "text": "Include:"
+          },
+          {
+            "kind": "item",
+            "text": "an identity document that shows the signature and photo of the person who completed the form or declaration, such as a passport or driver’s licence"
+          },
+          {
+            "kind": "item",
+            "text": "adoption papers or other court documents if applicable"
+          },
+          {
+            "kind": "text",
+            "text": "You don't have to prove that your dependant under 18 years of age has functional English."
+          },
+          {
+            "kind": "text",
+            "text": "Note: If your child is likely to turn 18 while your application is being processed, you will need to provide evidence they are dependent on you. See the section 'Dependants over 18 documents' below for further information. A child who turns 18 while your application is being processed and who is not dependent on you cannot satisfy the criteria for this visa."
+          }
+        ],
+        "links": [
+          {
+            "label": "Form 1229 Consent form to grant an Australian visa to a child under the age of 18 years",
+            "url": "https://immi.homeaffairs.gov.au/form-listing/forms/1229.pdf"
+          },
+          {
+            "label": "statutory declaration",
+            "url": "https://www.ag.gov.au/Publications/Statutory-declarations/Pages/default.aspx"
+          }
+        ]
+      },
+      {
+        "title": "Dependants over 18 documents",
+        "family": true,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "To include your child who is over 18 in your visa application, they must be:"
+          },
+          {
+            "kind": "item",
+            "text": "over 18 years of age but not yet turned 23, and dependent on you or your partner, or"
+          },
+          {
+            "kind": "item",
+            "text": "over 23 years of age and unable to earn a living to support themselves due to physical or cognitive limitations and dependent on you or your partner"
+          },
+          {
+            "kind": "text",
+            "text": "If your child is likely to turn 23 while your application is being processed, you will need to provide evidence they are dependent on you due to disability."
+          },
+          {
+            "kind": "text",
+            "text": "Provide:"
+          },
+          {
+            "kind": "item",
+            "text": "identity documents"
+          },
+          {
+            "kind": "item",
+            "text": "documents about their other relationships, if applicable"
+          },
+          {
+            "kind": "text",
+            "text": "You must also provide proof the child is dependent on you."
+          },
+          {
+            "kind": "item",
+            "text": "proof of your relationship with the dependant such as a birth certificate or adoption papers"
+          },
+          {
+            "kind": "item",
+            "text": "a completed Form 47a Details of a child or other dependent family member aged 18 years or over"
+          },
+          {
+            "kind": "item",
+            "text": "proof of financial dependency such as bank statements, money transfers and rent receipts"
+          },
+          {
+            "kind": "item",
+            "text": "if the child is aged 23 or is likely to turn 23 while your application is being processed, you must also provide a report from a qualified medical practitioner that states they are dependent on you or your partner due to the total or partial loss of their bodily or mental functions"
+          },
+          {
+            "kind": "text",
+            "text": "Note: A child who turns 23 while your application is being processed and who does not meet these requirements cannot satisfy the criteria for this visa."
+          }
+        ],
+        "links": [
+          {
+            "label": "Form 47a Details of a child or other dependent family member aged 18 years or over",
+            "url": "https://immi.homeaffairs.gov.au/form-listing/forms/47a.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Skills assessment documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "You must provide documents that support the claims you made in your EOI. Use the points table to check the documents you need. Depending on your claims this could include evidence of your:"
+          },
+          {
+            "kind": "item",
+            "text": "Skills assessment"
+          },
+          {
+            "kind": "item",
+            "text": "English language skills"
+          },
+          {
+            "kind": "item",
+            "text": "Australian and/or overseas skilled employment"
+          },
+          {
+            "kind": "item",
+            "text": "Educational qualifications"
+          },
+          {
+            "kind": "item",
+            "text": "Satisfying the Australian study requirement"
+          },
+          {
+            "kind": "item",
+            "text": "Specialist education"
+          },
+          {
+            "kind": "item",
+            "text": "Accredited community language"
+          },
+          {
+            "kind": "item",
+            "text": "Study in regional Australia"
+          },
+          {
+            "kind": "item",
+            "text": "Partner skills"
+          },
+          {
+            "kind": "item",
+            "text": "Professional Year in Australia"
+          },
+          {
+            "kind": "text",
+            "text": "Delegates of the Minister will now accept a suitable skills assessment for an applicant’s nominated skilled occupation which has been obtained within the 60 day invitation period."
+          },
+          {
+            "kind": "text",
+            "text": "This change of approach is made as a result of the decision of Thapa v Minister for Immigration, Citizenship, Migrant Services and Multicultural Affairs [2021] FCCA 686 (Thapa). The Minister will administer the Migration Regulations 1994 in accordance with the decision in Thapa, but the Minister reserves the right to make submissions in a Court that Thapa was wrongly decided."
+          },
+          {
+            "kind": "text",
+            "text": "Medical practitioners"
+          },
+          {
+            "kind": "text",
+            "text": "One of these certificates issued by the Australian Health Practitioner Regulation Agency:"
+          },
+          {
+            "kind": "item",
+            "text": "unconditional or general medical registration"
+          },
+          {
+            "kind": "item",
+            "text": "conditional specialist registration – which allows you to practice only in your speciality with no further training or supervision requirements"
+          },
+          {
+            "kind": "text",
+            "text": "You must be registered at the time we invite you to apply."
+          },
+          {
+            "kind": "text",
+            "text": "Barristers and Solicitors"
+          },
+          {
+            "kind": "text",
+            "text": "Proof of admission to practice as a lawyer in the relevant state or territory. This could be your Australian legal Admission Certificate or Practising Certificate from the relevant legal admission authority for your State/Territory. You must be admitted to practice at the time we invite you to apply."
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": "Expression of Interest (EOI) documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "You must provide documents to support all of the claims made in your EOI. Use the points table to check the documents you need."
+          }
+        ],
+        "links": [
+          {
+            "label": "points table",
+            "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189/points-table"
+          }
+        ]
+      },
+      {
+        "title": "Employment Documents",
+        "family": false,
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "To claim points for skilled employment experience, you must provide evidence of the employment period you are claiming. The evidence must relate to employment before the date of invitation."
+          },
+          {
+            "kind": "text",
+            "text": "Evidence can include:"
+          },
+          {
+            "kind": "item",
+            "text": "employment references"
+          },
+          {
+            "kind": "item",
+            "text": "employment contracts"
+          },
+          {
+            "kind": "item",
+            "text": "payslips"
+          },
+          {
+            "kind": "item",
+            "text": "tax statements"
+          },
+          {
+            "kind": "item",
+            "text": "group certificates or payment summaries"
+          },
+          {
+            "kind": "item",
+            "text": "superannuation information."
+          },
+          {
+            "kind": "text",
+            "text": "Employment references must:"
+          },
+          {
+            "kind": "item",
+            "text": "be issued on the organisation’s official letterhead"
+          },
+          {
+            "kind": "item",
+            "text": "include the organisation’s full street address, not a PO Box"
+          },
+          {
+            "kind": "item",
+            "text": "include the organisation’s phone number, email address and website, where available"
+          },
+          {
+            "kind": "item",
+            "text": "show the exact period of employment"
+          },
+          {
+            "kind": "item",
+            "text": "state each position held"
+          },
+          {
+            "kind": "item",
+            "text": "state whether the employment was permanent or temporary, and full time or part time"
+          },
+          {
+            "kind": "item",
+            "text": "describe main duties"
+          },
+          {
+            "kind": "item",
+            "text": "state the salary earned"
+          },
+          {
+            "kind": "item",
+            "text": "include the typed or stamped name and position of the person authorised to sign the reference below their signature"
+          },
+          {
+            "kind": "item",
+            "text": "include the direct contact number of the person writing the reference."
+          },
+          {
+            "kind": "text",
+            "text": "We will not accept a reference that only includes an illegible signature."
+          }
+        ],
+        "links": []
+      }
+    ]
+  }
+]

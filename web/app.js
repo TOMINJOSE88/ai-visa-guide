@@ -342,14 +342,59 @@ function headline(text) {
 const show = (...nodes) => stage.replaceChildren(...nodes);
 
 function welcome() {
+  const question = el("button", { type: "button", class: "quiet" }, "Or ask a question instead");
+  question.addEventListener("click", askScreen);
   const begin = el("button", { type: "button", class: "big" }, "Let's begin");
   begin.addEventListener("click", () => { started = true; render(); });
   const points = el("ul", { class: "points" }, el("li", {}, "Every rule has a source"), el("li", {}, "About 2 minutes"));
   show(el("div", { class: "card intro" },
     headline("G'day, I'm your guide to Australian visas."),
     el("p", {}, "I can check three visas: Temporary Graduate (485), Student (500) and Skilled Independent (189)."),
-    points, begin));
+    points, begin, el("p", {}, question)));
   begin.focus({ preventScroll: true });
+}
+
+// ---------- ask a question ----------
+
+/** A box for one question, answered from the official pages with links. */
+function askScreen() {
+  run++;
+  const visa = el("select", { "aria-label": "Which visa is it about?" },
+    ...[["", "Any of the three visas"], ["485", "Temporary Graduate (485)"], ["500", "Student (500)"],
+      ["189", "Skilled Independent (189)"]].map(([value, label]) => el("option", { value }, label)));
+  const input = el("input", { type: "text", maxlength: "300", autocomplete: "off",
+    "aria-label": "Your question", placeholder: "Can I bring my partner?" });
+  const out = el("div", { "aria-live": "polite" });
+  const send = el("button", { type: "submit" }, "Ask");
+  const form = el("form", { class: "ask", novalidate: "" }, visa, input, send);
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const text = input.value.trim();
+    if (text.length < 3) return out.replaceChildren(el("p", { class: "error", role: "alert" }, "Type your question first."));
+    const mine = ++run;
+    send.disabled = true;
+    agent.classList.add("thinking");
+    out.replaceChildren(el("p", { class: "hint" }, "Reading the official pages…"));
+    try {
+      const answer = await post("/ask", { question: text, visa: visa.value || null });
+      if (mine !== run) return;
+      const links = answer.sources.map((s) => el("li", {},
+        el("a", { href: s.url, target: "_blank", rel: "noopener" }, `${s.visa}: ${s.title}`)));
+      out.replaceChildren(el("p", { class: "reply" }, answer.text),
+        ...(links.length ? [el("p", { class: "by" }, "Sources on the Home Affairs website:"),
+          el("ul", { class: "by" }, ...links)] : []),
+        el("p", { class: "by" }, "Check the source before relying on this. It is not migration advice."));
+    } catch (error) {
+      if (mine !== run) return;
+      out.replaceChildren(el("p", { class: "error", role: "alert" },
+        error.message === "Failed to fetch" ? "I couldn't reach the app. Please try again." : error.message));
+    }
+    send.disabled = false;
+    agent.classList.remove("thinking");
+  });
+  const title = headline("Ask me about a visa.");
+  show(el("div", { class: "card" }, title, el("p", { class: "hint" }, "Don't include your name or passport number."), form, out));
+  input.focus({ preventScroll: true });
 }
 
 // Which part of the check a question belongs to. The bar follows the place in the full list,

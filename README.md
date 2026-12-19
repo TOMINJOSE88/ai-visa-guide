@@ -32,6 +32,9 @@ a minute to wake it up.
   but not checked.
 - **Temporary Graduate (485)**, three streams: Post-Higher Education Work, Post-Vocational Education Work and Second
   Post-Higher Education Work.
+- **Ask a question** in your own words. It searches the saved official pages, and the AI answers from those
+  passages only, with links. An answer whose citations or numbers don't match the passages is not shown.
+  If the pages don't say, it tells you.
 - Shows each rule as pass or fail with the reason and a link to its source.
 - For each stream you meet, shows a **checklist of documents** you may need, in Home Affairs' own wording.
   A checklist appears only after a person has approved it (`python pipeline/documents.py --approve all`, adding `500` or `189` for those visas).
@@ -159,6 +162,9 @@ python pipeline/gold.py 500
 python pipeline/fetch.py 189
 python pipeline/parse.py 189
 python pipeline/gold.py 189
+
+# the text the question box searches (run after any fetch and parse)
+python pipeline/qa_index.py
 ```
 
 `fetch.py` reads four public pages, identifies itself honestly, waits between requests, and stops if the site

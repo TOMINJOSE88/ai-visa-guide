@@ -10,9 +10,11 @@ from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict, Field
 
 from api.limits import Limits, client_ip
 from llm.adapter import LLM, LLMError, get_llm
+from llm.ask import Answer, ask
 from llm.explain import Explanation, explain
 from visa_engine.assess import assess
 from visa_engine.documents import Checklist, load_checklists
@@ -126,6 +128,22 @@ def assess_skilled_profile(profile: SkilledProfile, visitor: str = Depends(enfor
     return SkilledResult(**assess_skilled(profile, approved).model_dump(),
                          points=points_breakdown(profile, points_rule) if points_rule else {},
                          pass_mark=points_rule.value["pass_mark"] if points_rule else None)
+
+
+class Question(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    question: str = Field(min_length=3, max_length=300)
+    visa: Literal["485", "500", "189"] | None = None
+
+
+@app.post("/ask", response_model=Answer)
+def ask_question(asked: Question, visitor: str = Depends(enforce_rate_limit),
+                 llm: LLM = Depends(llm_dependency)) -> Answer:
+    """A typed question, answered from the official pages with links. It never decides eligibility."""
+    if not app.state.limits.ai_allowed(visitor):
+        llm = NoLLM()
+    return ask(asked.question, llm, asked.visa)
 
 
 class FreshStaticFiles(StaticFiles):

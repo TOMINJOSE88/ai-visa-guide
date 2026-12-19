@@ -43,7 +43,8 @@ def enforce_rate_limit(request: Request) -> str:
 
 @app.get("/health")
 def health() -> dict:
-    return {"status": "ok", "approved_rules": len(load_rules())}
+    found = [load_rules(), load_rules(STUDENT_RULES), load_rules(SKILLED_RULES)]
+    return {"status": "ok", "approved_rules": sum(map(len, found))}
 
 
 @app.get("/rules", response_model=list[Rule])

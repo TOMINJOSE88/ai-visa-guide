@@ -33,11 +33,11 @@ def test_points_add_up():
 
 def test_age_bands_change_at_the_boundaries():
     ages = [17, 18, 24, 25, 32, 33, 39, 40, 44, 45]
-    assert [points_breakdown(person(age=a), POINTS)["Age"] for a in ages] == [0, 25, 25, 30, 30, 25, 25, 15, 15, 0]
+    assert [points_breakdown(person(age=a, overseas_years=0), POINTS)["Age"] for a in ages] == [0, 25, 25, 30, 30, 25, 25, 15, 15, 0]
 
 
 def test_work_points_are_capped_at_twenty():
-    assert points_breakdown(person(overseas_years=8, australian_years=8), POINTS)["Skilled work"] == 20
+    assert points_breakdown(person(overseas_years=5, australian_years=5), POINTS)["Skilled work"] == 20
 
 
 def test_one_point_below_the_pass_mark_fails():

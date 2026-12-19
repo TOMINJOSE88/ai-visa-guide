@@ -5,7 +5,7 @@
 Check the rules for three Australian visas: Temporary Graduate (485), Student (500) and Skilled Independent (189). Every result links
 back to the official page or regulation it comes from.
 
-![The agent asking one question at a time](docs/screenshot-top.png)
+![The guide asking one question at a time](docs/screenshot-top.png)
 
 **The rule that shapes the whole project: Python decides, the AI only explains.**
 Eligibility is plain code comparing a person's answers with approved rules. A language model may rewrite the
@@ -21,7 +21,7 @@ a minute to wake it up.
 
 ## What it does
 
-- An **AI agent** screen that asks **one question at a time**, with a progress bar, buttons or number keys
+- A screen that asks **one question at a time**, with a progress bar, buttons or number keys
   for choices, and a way to go back. Questions that cannot matter are skipped, for example the English test
   for a UK passport holder.
 - **Skilled Independent (189)**: a points calculator that shows each line of your score, plus age, visa,

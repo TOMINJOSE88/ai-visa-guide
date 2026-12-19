@@ -7,7 +7,7 @@ from datetime import date
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from visa_engine.checks import months_before, result
 from visa_engine.models import CheckResult, Rule, VisaResult
@@ -21,7 +21,7 @@ NOT_CHECKED = ["Whether you will be invited: people are ranked, and 65 points do
 
 
 class SkilledProfile(BaseModel):
-    age: int = Field(ge=0)
+    age: int = Field(ge=16, le=100)
     invitation_date: date  # the date to assess at; today for someone not yet invited
     in_australia: bool
     visa_held: Literal["substantive", "bridging_abc", "other"] | None = None  # only when in Australia
@@ -32,8 +32,8 @@ class SkilledProfile(BaseModel):
     skills_assessment_expiry: date | None = None
     occupation_on_list: bool = False
     english_level: Literal["below", "competent", "proficient", "superior"]
-    overseas_years: float = Field(0, ge=0)  # skilled work in the last 10 years
-    australian_years: float = Field(0, ge=0)
+    overseas_years: float = Field(0, ge=0, le=10)  # skilled work in the last 10 years
+    australian_years: float = Field(0, ge=0, le=10)
     qualification: Literal["doctorate", "bachelor", "diploma", "recognised"] | None = None  # the highest one
     specialist_education: bool = False
     australian_study: bool = False
@@ -41,6 +41,13 @@ class SkilledProfile(BaseModel):
     community_language: bool = False
     regional_study: bool = False
     partner: Literal["single_or_citizen", "skilled", "competent_english", "neither"]
+
+    @model_validator(mode="after")
+    def work_years_are_possible(self):
+        most = min(10, self.age - 15)
+        if self.overseas_years + self.australian_years > most:
+            raise ValueError(f"At age {self.age}, work in and outside Australia cannot add up to more than {most} years.")
+        return self
 
 
 def in_band(amount: float, bands: list) -> int:

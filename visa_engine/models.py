@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 
 
 class Profile(BaseModel):
-    age: int = Field(ge=0)
+    age: int = Field(ge=15, le=100)
     passport_country: str
     studied_in_australia: bool
     course_completion_date: date | None = None

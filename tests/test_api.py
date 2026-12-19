@@ -8,7 +8,7 @@ client = TestClient(app)
 
 def test_health():
     body = client.get("/health").json()
-    assert body["status"] == "ok" and body["approved_rules"] == 13
+    assert body["status"] == "ok" and body["approved_rules"] == 27
 
 
 def test_rules_lists_only_approved_rules_with_sources():

@@ -108,9 +108,9 @@ function questions() {
   return [visa, ...branch()];
 }
 
-function passportQuestions() {
+function passportQuestions(youngest) {
   return [
-    { id: "age", ask: "How old are you?", type: "number", min: 5, max: 100, whole: true },
+    { id: "age", ask: "How old are you?", type: "number", min: youngest, max: 100, whole: true },
     { id: "passport", ask: "Which passport do you hold?", type: "choice",
       options: [...PASSPORTS.map((p) => ({ label: p.label, value: p.label })), { label: "Another country", value: "other" }] },
     { id: "country", ask: "Which country is your passport from?", type: "text", when: () => answers.passport === "other" },
@@ -120,7 +120,7 @@ function passportQuestions() {
 function graduateQuestions() {
   const tests = Object.keys(ruleByCheck("english_language_test").value);
   return [
-    ...passportQuestions(),
+    ...passportQuestions(15),
     { id: "degree", ask: "You're over 35, so an exception may matter. Have you completed a research masters or a doctorate?", type: "choice",
       options: DEGREES, when: () => answers.age > 35 && answers.age < 50 && !passport()?.claim?.startsWith("holds a") },
     { id: "studied_in_australia", ask: "Did you study in Australia?", type: "choice", options: YES_NO },
@@ -155,6 +155,9 @@ function skilledQuestions() {
   const assessed = () => answers.k_assessment;
   const work = "Count only paid work of 20 hours a week or more, in your nominated or a closely related occupation, in the last 10 years.";
   const yesNo = (id, ask, more = {}) => ({ id, ask, type: "choice", options: YES_NO, ...more });
+  // Work counts from the last 10 years only, and nobody has more years than their age allows.
+  const mostWork = () => Math.min(10, answers.age - 15);
+  const mostInAustralia = () => Math.max(mostWork() - (answers.k_overseas ?? 0), 0);
   return [
     { id: "age", ask: "How old are you?", type: "number", min: 16, max: 100, whole: true },
     yesNo("k_in_australia", "Are you in Australia now?"),
@@ -174,9 +177,9 @@ function skilledQuestions() {
         { label: "Below competent", value: "below" }, { label: "Competent", value: "competent" },
         { label: "Proficient", value: "proficient" }, { label: "Superior", value: "superior" }] },
     { id: "k_overseas", ask: "How many years of skilled work have you done outside Australia?", type: "number",
-      min: 0, max: 50, skip: "None", hint: () => work },
+      min: 0, max: mostWork(), skip: "None", hint: () => work },
     { id: "k_australian", ask: "How many years of skilled work have you done in Australia?", type: "number",
-      min: 0, max: 50, skip: "None", hint: () => work },
+      min: 0, max: mostInAustralia(), skip: "None", hint: () => work, when: () => mostInAustralia() > 0 },
     { id: "k_qualification", ask: "What is your highest qualification?", type: "choice", options: [
       { label: "Doctorate (PhD)", value: "doctorate" }, { label: "Bachelor degree or Masters", value: "bachelor" },
       { label: "Australian diploma or trade qualification", value: "diploma" },
@@ -242,7 +245,7 @@ function studentQuestions() {
   const family = () => answers.s_partner || answers.s_children > 0;
   const tests = Object.keys(ruleByCheck("student_english").value.current);
   return [
-    ...passportQuestions(),
+    ...passportQuestions(5),
     { id: "s_from", ask: "Where will you apply from?", type: "choice",
       options: [{ label: "Outside Australia", value: "outside" }, { label: "In Australia", value: "australia" }] },
     { id: "s_visa", ask: "Which visa do you hold now?", type: "choice", when: inAustralia, options: [
@@ -343,7 +346,7 @@ function welcome() {
   begin.addEventListener("click", () => { started = true; render(); });
   const points = el("ul", { class: "points" }, el("li", {}, "Every rule has a source"), el("li", {}, "About 2 minutes"));
   show(el("div", { class: "card intro" },
-    headline("G'day, I'm your AI agent for Australian visas."),
+    headline("G'day, I'm your guide to Australian visas."),
     el("p", {}, "I can check three visas: Temporary Graduate (485), Student (500) and Skilled Independent (189)."),
     points, begin));
   begin.focus({ preventScroll: true });

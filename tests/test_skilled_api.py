@@ -24,3 +24,14 @@ def test_the_page_lists_the_same_things_the_department_judges():
     page = (Path(__file__).resolve().parent.parent / "web" / "app.js").read_text(encoding="utf-8")
     listed = re.search(r"const SKILLED_NOT_CHECKED = (\[.*?\]);", page, re.S).group(1)
     assert json.loads(listed) == NOT_CHECKED
+
+
+def test_impossible_answers_are_rejected():
+    for changes in ({"age": 5}, {"overseas_years": 40}, {"overseas_years": 6, "australian_years": 6},
+                    {"age": 18, "overseas_years": 5}):
+        assert client.post("/assess/skilled", json=SKILLED | changes).status_code == 422, changes
+
+
+def test_health_counts_the_rules_of_every_visa():
+    counted = sum(len(client.get(f"/rules?visa={visa}").json()) for visa in ("485", "500", "189"))
+    assert client.get("/health").json()["approved_rules"] == counted == 27

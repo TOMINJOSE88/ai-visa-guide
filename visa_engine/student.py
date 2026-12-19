@@ -20,7 +20,7 @@ NOT_CHECKED = ["Genuine Student requirement", "Character requirement", "Health r
 
 
 class StudentProfile(BaseModel):
-    age: int = Field(ge=0)
+    age: int = Field(ge=5, le=100)
     passport_country: str
     application_date: date
     applying_from: Literal["outside", "australia"]

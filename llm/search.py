@@ -13,7 +13,7 @@ is it its may me much my need needed of on or our should so than that the their 
 visa visas was we what when where which who why will with would you your australia australian""".split())
 
 # Words people use, and the word the official pages use for the same thing.
-SAME = {"spouse": "partner", "wife": "partner", "husband": "partner", "kid": "child", "children": "child",
+SAME = {"add": "include", "join": "include", "spouse": "partner", "wife": "partner", "husband": "partner", "kid": "child", "children": "child",
         "dependant": "child", "dependent": "child", "fee": "cost", "price": "cost", "money": "fund",
         "saving": "fund", "job": "work", "employment": "work", "ielts": "english", "pte": "english",
         "paperwork": "document", "bring": "include", "old": "age", "insurance": "health", "oshc": "health"}

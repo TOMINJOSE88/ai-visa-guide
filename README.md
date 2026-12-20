@@ -59,6 +59,11 @@ answer. It checks each answer for the key fact.
 This is a small test and one run each. The fixes were made after seeing the first results, so it does not mean
 the chat is always right. Five questions were held out from tuning, and they passed both times.
 
+Real use then found a mistake the test had missed: "can I add my partner in 500 visa?" was answered "Yes",
+from the list of partner documents, although most student visa applicants can no longer include family. Family
+questions now always see the rule on who is allowed, a plain "Yes" to them is not shown, and four such
+questions were added to the test. The full test has not been run again since.
+
 ```
 python eval/run.py --search-only   # free: does the search find the right text?
 python eval/run.py                 # asks the model every question

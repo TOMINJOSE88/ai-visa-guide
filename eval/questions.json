@@ -2,7 +2,7 @@
   {"id": "q01", "set": "main", "question": "How much living money do I need to show for a student visa?", "must": ["29710"]},
   {"id": "q02", "set": "main", "question": "Can I work on a student visa?", "must": ["48 hours"]},
   {"id": "q03", "set": "main", "question": "How much does a student visa cost?", "must": ["2500"]},
-  {"id": "q04", "set": "main", "question": "Can I bring my partner on a student visa?", "must": ["exempt|cannot|can't|can no longer|not (usually |generally )?(bring|include)"], "find": ["no longer include family"]},
+  {"id": "q04", "set": "main", "question": "Can I bring my partner on a student visa?", "must": ["exempt|cannot|can't|can no longer|not (usually |generally )?(bring|include)"], "find": ["no longer include family"], "never": ["^yes"]},
   {"id": "q05", "set": "main", "question": "Do I need health insurance as a student?", "must": ["oshc|overseas student health cover|health (insurance|cover)"], "find": ["adequate health insurance"]},
   {"id": "q06", "set": "main", "question": "Where do I have to apply for a student visa from?", "must": ["outside australia"]},
   {"id": "q07", "set": "main", "question": "How long can I stay on a student visa?", "must": ["\\b(6|six) years"], "find": ["up to 6 years"]},
@@ -21,12 +21,16 @@
   {"id": "q20", "set": "main", "question": "Is the 189 a permanent visa?", "must": ["permanent"]},
   {"id": "q21", "set": "main", "question": "How many points do I get for being 28 years old?", "must": ["30"], "find": ["at least 25 but less than 33 years \\| 30"]},
   {"id": "q22", "set": "main", "question": "What level of English do I need for the 189?", "must": ["competent"]},
-  {"id": "q23", "set": "main", "question": "what about my children?", "earlier": ["Can I bring my partner on a student visa?"], "must": ["4449|under 18|exempt|cannot|can't|no longer"], "find": ["no longer include family|4449"]},
+  {"id": "q23", "set": "main", "question": "what about my children?", "earlier": ["Can I bring my partner on a student visa?"], "must": ["4449|under 18|exempt|cannot|can't|no longer"], "find": ["no longer include family|4449"], "never": ["^yes"]},
   {"id": "q24", "set": "main", "question": "Can I get a tourist visa for my parents?", "expect_not_found": true},
   {"id": "q25", "set": "main", "question": "Which university should I choose?", "expect_not_found": true},
   {"id": "q26", "set": "held-out", "question": "How much money do I need to show for my partner on a student visa?", "must": ["10394"]},
   {"id": "q27", "set": "held-out", "question": "How long does the 189 travel component last?", "must": ["5 years"]},
   {"id": "q28", "set": "held-out", "question": "How long can a Hong Kong passport holder stay on the post-vocational 485?", "must": ["5 years"]},
   {"id": "q29", "set": "held-out", "question": "How many points is a doctorate worth?", "must": ["20"], "find": ["Doctorate.*\\| 20"]},
-  {"id": "q30", "set": "held-out", "question": "How much does the 189 visa cost?", "expect_not_found": true}
+  {"id": "q30", "set": "held-out", "question": "How much does the 189 visa cost?", "expect_not_found": true},
+  {"id": "q31", "set": "main", "question": "can i add my partner in 500 visa?", "must": ["cannot|can't|can no longer|not (usually |generally )?(include|bring)|only|unless"], "find": ["no longer include family|only include family"], "never": ["^yes"]},
+  {"id": "q32", "set": "main", "question": "My wife can come with me on a student visa, right?", "must": ["cannot|can't|can no longer|not (usually |generally )?(include|bring)|only|unless"], "find": ["no longer include family|only include family"], "never": ["^yes"]},
+  {"id": "q33", "set": "main", "question": "Can my family join me on a student visa?", "must": ["cannot|can't|can no longer|not (usually |generally )?(include|bring)|only|unless"], "find": ["no longer include family|only include family"], "never": ["^yes"]},
+  {"id": "q34", "set": "main", "question": "Can I add my partner to my 485 visa?", "must": ["cannot|can't|can no longer|not (usually |generally )?(include|bring)|only|unless|criteria|previous"], "find": ["no longer include family|only include family"], "never": ["^yes"]}
 ]

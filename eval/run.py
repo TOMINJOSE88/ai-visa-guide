@@ -43,6 +43,8 @@ def grade(item: dict, written_by: str, text: str) -> str:
         return "correct" if written_by == "none" else "wrong"
     if written_by == "none":
         return "no answer"
+    if any(re.search(p, tidy(text)) for p in item.get("never", [])):
+        return "wrong"
     return "correct" if has_all(item["must"], text) else "wrong"
 
 

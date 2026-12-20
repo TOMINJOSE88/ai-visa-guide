@@ -2,7 +2,7 @@ from fastapi.testclient import TestClient
 
 from api.main import app, llm_dependency
 from llm.adapter import FakeLLM
-from llm.ask import ask, numbers
+from llm.ask import ask, find, numbers
 from llm.search import load_index, search, visa_in
 
 PASSAGES = [
@@ -69,3 +69,12 @@ def test_cents_and_visa_numbers_do_not_confuse_the_number_check():
     assert numbers("from AUD2,500.00") == numbers("AUD 2,500") == {"2500"}
     assert numbers("485 500 189") == {"485", "500", "189"}
     assert numbers("IELTS 6.0 or 6.5") == {"6", "6.5"}
+
+
+def test_a_family_question_always_sees_who_is_allowed():
+    for question in ("can i add my partner in 500 visa?", "My wife can come on a student visa, right?"):
+        assert find(question, [], None, None)[0]["title"].startswith("About this visa > Include family"), question
+
+
+def test_a_plain_yes_about_family_is_not_shown():
+    assert ask("can i add my partner in 500 visa?", FakeLLM("Yes, you can include your partner [S1].")).written_by == "search"

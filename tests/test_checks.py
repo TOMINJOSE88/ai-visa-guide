@@ -28,6 +28,7 @@ def make_profile(**changes) -> Profile:
         english_test="IELTS Academic", english_test_date=date(2026, 9, 1),
         english_scores=dict(overall=7, listening=6, reading=6, writing=6, speaking=6),
         skills_assessment_date=date(2025, 6, 1), regional_years=2.5,
+        holds_first_485=True, first_485_campus_regional=True,
     )
     data.update(changes)
     return Profile(**data)
@@ -198,3 +199,30 @@ def test_unapproved_rules_are_not_loaded(tmp_path):
     path.write_text(json.dumps([draft]), encoding="utf-8")
     assert load_rules(path) == []
     assert len(load_rules(path, only_approved=False)) == 1
+
+
+# Study in Australia and the first 485. Uses every rule, so it holds before and after approval.
+def every_rule():
+    return load_rules(only_approved=False)
+
+
+def test_study_outside_australia_fails_every_stream():
+    for stream in (PHE, PVEW, SPHE):
+        results = run_checks(make_profile(studied_in_australia=False), stream, every_rule())
+        assert not all(r.passed for r in results), stream
+
+
+@pytest.mark.parametrize("held", [False, None])
+def test_second_stream_needs_a_first_485(held):
+    assert outcome(make_profile(holds_first_485=held), SPHE, every_rule())["485-sphe-first-485"] is False
+
+
+@pytest.mark.parametrize("regional", [False, None])
+def test_second_stream_needs_regional_study(regional):
+    got = outcome(make_profile(first_485_campus_regional=regional), SPHE, every_rule())
+    assert got["485-sphe-regional-study"] is False
+
+
+def test_a_good_profile_still_passes_with_every_rule():
+    for stream in (PHE, PVEW, SPHE):
+        assert all(r.passed for r in run_checks(make_profile(), stream, every_rule())), stream

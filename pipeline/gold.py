@@ -158,7 +158,25 @@ def extract_regional_years(sections):
     return {"operator": ">=", "value": years, "exceptions": []}, text
 
 
+def yes_rule(heading: str, sentence: str):
+    """A yes/no requirement: the page must still say the sentence."""
+
+    def extract(sections):
+        text = section(sections, heading)["text"]
+        if sentence not in text:
+            raise ValueError(f"sentence not found: {sentence}")
+        return {"operator": "==", "value": 1, "exceptions": []}, text
+
+    return extract
+
+
 EXTRACTORS = {
+    "485-phe-australian-study": yes_rule("Have studied with an Australian education provider", "registered on CRICOS"),
+    "485-pvew-australian-study": yes_rule("Meet the Temporary Graduate visa study requirement",
+                                          "meet the Temporary Graduate visa study requirement"),
+    "485-sphe-first-485": yes_rule("Have this visa", "were granted your first Temporary Graduate visa"),
+    "485-sphe-regional-study": yes_rule("Australian education provider in a designated regional area",
+                                        "must have been based in a designated regional area"),
     "485-phe-age": extract_age,
     "485-phe-completion-timing": extract_timing,
     "485-phe-english": extract_english,

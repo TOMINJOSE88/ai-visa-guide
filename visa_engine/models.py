@@ -17,6 +17,8 @@ class Profile(BaseModel):
     skills_assessment_date: date | None = None
     skills_assessment_expiry: date | None = None
     regional_years: float | None = None
+    holds_first_485: bool | None = None  # a first 485 from a stream that allows a second one
+    first_485_campus_regional: bool | None = None
     # Exception labels that apply to this person, copied from the rules,
     # e.g. "holds a Hong Kong passport".
     exceptions_claimed: list[str] = []

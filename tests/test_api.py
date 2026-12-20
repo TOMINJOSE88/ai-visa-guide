@@ -8,18 +8,19 @@ client = TestClient(app)
 
 def test_health():
     body = client.get("/health").json()
-    assert body["status"] == "ok" and body["approved_rules"] == 27
+    assert body["status"] == "ok" and body["approved_rules"] == 31
 
 
 def test_rules_lists_only_approved_rules_with_sources():
     rules = client.get("/rules").json()
-    assert len(rules) == 13
+    assert len(rules) == 17
     assert all(r["verified_on"] and r["source_url"] for r in rules)
 
 
 def test_rules_can_be_filtered_by_stream():
     rules = client.get("/rules", params={"stream": "second-post-higher-education-work"}).json()
-    assert {r["rule_id"] for r in rules} == {"485-sphe-age", "485-sphe-regional-years"}
+    assert {"485-sphe-age", "485-sphe-regional-years"} <= {r["rule_id"] for r in rules}
+    assert all(r["stream"] == "second-post-higher-education-work" for r in rules)
 
 
 def test_assess_good_profile():

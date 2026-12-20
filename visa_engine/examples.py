@@ -35,6 +35,7 @@ def examples(today: date | None = None) -> list[Example]:
             english_test="PTE Academic", english_test_date=months_before(today, 3),
             english_scores=dict(overall=60, listening=45, reading=45, writing=45, speaking=45),
             skills_assessment_date=months_before(today, 12), regional_years=2.5,
+            holds_first_485=True, first_485_campus_regional=True,
         )
         data.update(changes)
         return Profile(**data)

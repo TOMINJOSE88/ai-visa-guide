@@ -229,6 +229,22 @@
     "source_text_sha256": "3739395668f2bdad234dc14e09730f505b64937a19bb3001e6c67236bd21d1d5"
   },
   {
+    "rule_id": "485-phe-australian-study",
+    "visa": "485",
+    "stream": "post-higher-education-work",
+    "check": "studied_in_australia",
+    "operator": "==",
+    "value": 1,
+    "unit": "yes/no",
+    "exceptions": [],
+    "plain_text": "Your course must have been with an Australian education provider that is registered on CRICOS and offers degree-level programs.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-higher-education-work",
+    "legal_ref": "Home Affairs page; not yet checked against the regulations",
+    "effective_from": null,
+    "verified_on": "2026-12-21",
+    "source_text_sha256": "a0ad73167b75acbe29a4b25d64adc4ab9b4fff4760854e4f77a62224a1a685ce"
+  },
+  {
     "rule_id": "485-pvew-age",
     "visa": "485",
     "stream": "post-vocational-education-work",
@@ -472,6 +488,22 @@
     "source_text_sha256": "f509301afca99ba492f9f2a37331efda4dfc90dace0fe2f898be264da09b1435"
   },
   {
+    "rule_id": "485-pvew-australian-study",
+    "visa": "485",
+    "stream": "post-vocational-education-work",
+    "check": "studied_in_australia",
+    "operator": "==",
+    "value": 1,
+    "unit": "yes/no",
+    "exceptions": [],
+    "plain_text": "You must have a recent qualification from a CRICOS-registered course in Australia and meet the study requirement.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485",
+    "legal_ref": "Home Affairs page; not yet checked against the regulations",
+    "effective_from": null,
+    "verified_on": "2026-12-21",
+    "source_text_sha256": "9ec438587281d48cfe638a479324e3230135ecd9d986f35d4ccccd8d6d4f1299"
+  },
+  {
     "rule_id": "485-sphe-age",
     "visa": "485",
     "stream": "second-post-higher-education-work",
@@ -513,5 +545,37 @@
     "effective_from": null,
     "verified_on": "2026-12-07",
     "source_text_sha256": "de51ba393ec4e962c579f053aae7db1405ef199a558a576f2a2d09b2391bbedd"
+  },
+  {
+    "rule_id": "485-sphe-first-485",
+    "visa": "485",
+    "stream": "second-post-higher-education-work",
+    "check": "holds_first_485",
+    "operator": "==",
+    "value": 1,
+    "unit": "yes/no",
+    "exceptions": [],
+    "plain_text": "You must hold your first 485, granted in the Post-Higher Education Work or Post-Study Work stream (or the Replacement stream based on it).",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/second-post-higher-education-work",
+    "legal_ref": "Home Affairs page; not yet checked against the regulations",
+    "effective_from": null,
+    "verified_on": "2026-12-21",
+    "source_text_sha256": "9820c93e2732e706b7541112edadea758ae5852073d72054eb66479aa5b7d785"
+  },
+  {
+    "rule_id": "485-sphe-regional-study",
+    "visa": "485",
+    "stream": "second-post-higher-education-work",
+    "check": "first_485_study_was_regional",
+    "operator": "==",
+    "value": 1,
+    "unit": "yes/no",
+    "exceptions": [],
+    "plain_text": "The qualification for your first 485 must be from a CRICOS-registered provider, at a campus in a designated regional area.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/second-post-higher-education-work",
+    "legal_ref": "Home Affairs page; not yet checked against the regulations",
+    "effective_from": null,
+    "verified_on": "2026-12-21",
+    "source_text_sha256": "fe49c788eff0d2a4b950bd89471395474a1347c7298eee4cf96066f5b6b8550f"
   }
 ]

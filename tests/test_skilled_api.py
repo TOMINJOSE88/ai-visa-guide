@@ -34,4 +34,4 @@ def test_impossible_answers_are_rejected():
 
 def test_health_counts_the_rules_of_every_visa():
     counted = sum(len(client.get(f"/rules?visa={visa}").json()) for visa in ("485", "500", "189"))
-    assert client.get("/health").json()["approved_rules"] == counted == 27
+    assert client.get("/health").json()["approved_rules"] == counted == 31

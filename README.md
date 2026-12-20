@@ -93,7 +93,7 @@ Migration Regulations   raw       clean      approved   Python          FastAPI 
 |---|---|---|
 | **Bronze** | The pages exactly as fetched, with URL, time and hash | `pipeline/fetch.py` |
 | **Silver** | Clean sections and tables, one row per heading | `pipeline/parse.py` |
-| **Gold** | 27 rules (13 for 485, 8 for 500, 6 for 189) with value, exceptions, source link, legal reference and the date a human approved them | `gold/*.json`, `pipeline/gold.py` |
+| **Gold** | 31 rules (17 for 485, 8 for 500, 6 for 189) with value, exceptions, source link, legal reference and the date a human approved them | `gold/*.json`, `pipeline/gold.py` |
 | **Engine** | One small function per rule, and `assess()` over all streams | `visa_engine/` |
 | **API** | `POST /assess`, `POST /explain`, `POST /ask`, `GET /rules`, `GET /examples`, `GET /health` | `api/` |
 | **AI layer** | A model adapter (Groq today), keyword search for the chat, fixed replies, and guards | `llm/` |
@@ -216,8 +216,8 @@ on every push. The parser and the change detection in `gold.py` are tested on sm
 ## Limits
 
 - **Only some rules.** A "meets every rule we checked" result is not a visa decision. Health, character,
-  registered-course and other criteria are not checked, and the Second stream's requirement to have held an
-  earlier 485 visa is not asked about yet.
+  and other criteria are not checked. For the 485, the level of your qualification, your current or recent
+  Student visa, and earlier visas that block the Second stream are not asked about.
 - **Subclasses 485, 500 and 189 only.** 190 is not built. The 500 and 189 rules come from the Home Affairs
   pages alone and have not been checked against the legislation.
 - **Rules can go out of date.** Nothing yet warns when a regulation version changes. Run `pipeline/gold.py`

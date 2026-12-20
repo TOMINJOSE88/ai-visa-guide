@@ -16,6 +16,9 @@ const CHECK_NAMES = {
   english_language_test: "English",
   skills_assessment_validity_years: "skills assessment",
   years_lived_in_designated_regional_area: "regional years",
+  studied_in_australia: "study in Australia",
+  holds_first_485: "first 485",
+  first_485_study_was_regional: "regional study",
   confirmation_of_enrolment: "enrolment",
   student_english: "English",
   student_health_cover: "health cover",
@@ -123,7 +126,8 @@ function graduateQuestions() {
     ...passportQuestions(15),
     { id: "degree", ask: "You're over 35, so an exception may matter. Have you completed a research masters or a doctorate?", type: "choice",
       options: DEGREES, when: () => answers.age > 35 && answers.age < 50 && !passport()?.claim?.startsWith("holds a") },
-    { id: "studied_in_australia", ask: "Did you study in Australia?", type: "choice", options: YES_NO },
+    { id: "studied_in_australia", ask: "Did you study in Australia?", type: "choice", options: YES_NO,
+      hint: () => "Answer yes if your course was with a provider registered on CRICOS." },
     { id: "application_date", ask: "When will you apply for the visa?", type: "date", shortcut: { label: "Today", value: today() } },
     { id: "course_completion_date", ask: "When did your course finish?", type: "date", skip: "I don't know yet" },
     { id: "study_months", ask: "How many calendar months did you study, all courses together?", type: "number", min: 0, max: 600, whole: true },
@@ -142,6 +146,11 @@ function graduateQuestions() {
     { id: "skills_assessment_expiry", ask: "When does it expire?", type: "date", skip: "No expiry date", when: () => answers.has_skills },
     { id: "regional_years", ask: "How many years have you lived in a designated regional area?", type: "number", min: 0, max: 50,
       skip: "None, or not sure", hint: () => "This matters for the second post-higher-education stream." },
+    { id: "holds_first_485", type: "choice", options: YES_NO, when: () => answers.studied_in_australia,
+      ask: "Do you now hold your first 485, from the Post-Higher Education Work or Post-Study Work stream?",
+      hint: () => "A Replacement visa based on a Post-Study Work 485 also counts." },
+    { id: "first_485_campus_regional", type: "choice", options: YES_NO, when: () => answers.holds_first_485 === true,
+      ask: "Was the campus for that qualification in a designated regional area?" },
   ];
 }
 
@@ -367,7 +376,7 @@ function section(id) {
   if (["s_months", "s_fees", "s_funds", "s_income", "s_travel", "s_return_africa"].includes(id)) return "Your money";
   if (["age", "passport", "country", "degree"].includes(id)) return "About you";
   if (id.startsWith("english") || id.startsWith("score_")) return "Your English";
-  if (id.startsWith("has_skills") || id.startsWith("skills_") || id === "regional_years") return "Work and location";
+  if (id.startsWith("has_skills") || id.startsWith("skills_") || id === "regional_years" || id.includes("first_485")) return "Work and location";
   return "Your study";
 }
 
@@ -514,6 +523,8 @@ function buildProfile() {
     skills_assessment_date: answers.has_skills ? answers.skills_assessment_date : null,
     skills_assessment_expiry: answers.has_skills ? answers.skills_assessment_expiry : null,
     regional_years: answers.regional_years,
+    holds_first_485: answers.studied_in_australia ? answers.holds_first_485 : null,
+    first_485_campus_regional: answers.holds_first_485 ? answers.first_485_campus_regional : null,
     exceptions_claimed: claimed,
   };
 }

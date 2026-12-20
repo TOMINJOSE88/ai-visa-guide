@@ -86,6 +86,31 @@ def check_skills_assessment(profile: Profile, rule: Rule) -> CheckResult:
     return result(rule, True, f"The assessment was issued on {issued}, within {rule.value} years of {applied}, and has not expired.")
 
 
+def make_yes_check(field: str, yes: str, no: str):
+    """Build a check: the person must have answered yes. No answer does not pass."""
+
+    def check(profile: Profile, rule: Rule) -> CheckResult:
+        passed = getattr(profile, field) is True
+        return result(rule, passed, yes if passed else no)
+
+    return check
+
+
+check_australian_study = make_yes_check(
+    "studied_in_australia", "You studied in Australia.",
+    "Your qualification must be from a CRICOS-registered course in Australia.")
+check_first_485 = make_yes_check(
+    "holds_first_485", "You hold a first 485 that allows a second one.",
+    "You must hold your first 485, granted in the Post-Higher Education Work or Post-Study Work stream.")
+
+
+def check_regional_study(profile: Profile, rule: Rule) -> CheckResult:
+    """The study behind the first 485 was at a regional campus in Australia."""
+    passed = profile.studied_in_australia and profile.first_485_campus_regional is True
+    return result(rule, passed, "You studied at a campus in a designated regional area." if passed else
+                  "The study for your first 485 must be at an Australian campus in a designated regional area.")
+
+
 def check_english(profile: Profile, rule: Rule) -> CheckResult:
     """The person's English test against that test's minimum scores.
 
@@ -135,6 +160,9 @@ CHECKS = {
     "english_language_test": check_english,
     "skills_assessment_validity_years": check_skills_assessment,
     "years_lived_in_designated_regional_area": check_regional_years,
+    "studied_in_australia": check_australian_study,
+    "holds_first_485": check_first_485,
+    "first_485_study_was_regional": check_regional_study,
 }
 
 

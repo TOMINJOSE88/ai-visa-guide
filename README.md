@@ -46,6 +46,24 @@ a minute to wake it up.
 
 ![The 189 points calculator](docs/screenshot-points.png)
 
+## How accurate is the chat?
+
+A test of 30 questions with known answers from the official pages, including some it should not be able to
+answer. It checks each answer for the key fact.
+
+| Run (20 December 2026) | Correct |
+|---|---|
+| First run | 24 of 30 ([report](eval/report-before.md)) |
+| After fixing the search, the number check and one mistake in the test | 30 of 30 ([report](eval/report.md)) |
+
+This is a small test and one run each. The fixes were made after seeing the first results, so it does not mean
+the chat is always right. Five questions were held out from tuning, and they passed both times.
+
+```
+python eval/run.py --search-only   # free: does the search find the right text?
+python eval/run.py                 # asks the model every question
+```
+
 ## How it works
 
 ```

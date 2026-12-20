@@ -181,3 +181,17 @@ def test_basic_questions_about_a_visa_are_answered_from_approved_text():
 def test_a_narrow_document_question_still_goes_to_the_search():
     for question in ("what documents prove my english for 189?", "what is the 485 visa fee?"):
         assert overview_reply(question, "189", None) is None, question
+
+
+def test_typos_in_key_words_are_corrected():
+    for typed, meant in (("485 grand time?", "485 grant time?"), ("procesing time for 189", "processing time for 189"),
+                         ("studnet visa documnets", "student visa documents"), ("am i eligble", "am i eligible"),
+                         ("my visa was refussed", "my visa was refused"), ("can i bring my partnr", "can i bring my partner")):
+        assert tidy_question(typed) == meant, typed
+    assert ask("485 grand time?", FakeLLM("x")).written_by == "saved"
+
+
+def test_real_words_are_not_changed():
+    for question in ("great", "can i bring my grandparents and my aunt?", "what's the weather today?",
+                     "can i include my brother in law?", "which university should i choose?", "my friend has a dog"):
+        assert tidy_question(question) == question, question

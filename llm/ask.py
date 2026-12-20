@@ -4,6 +4,8 @@ The model sees the passages the search found and nothing else. Its answer is sho
 cites those passages and every number in it appears in them. It never decides eligibility.
 """
 import re
+from difflib import get_close_matches
+from functools import lru_cache
 
 from pydantic import BaseModel
 
@@ -107,8 +109,32 @@ SHORTHAND = {"wat": "what", "wht": "what", "docs": "documents", "doc": "document
              "stuent": "student", "pls": "please", "u": "you"}
 
 
+# A misspelt word is corrected only to one of these, and only if the official pages never use it.
+KEY_WORDS = ["grant", "processing", "approval", "approved", "documents", "partner", "student", "visa",
+             "eligible", "english", "points", "family", "include", "extend", "refused", "cancelled", "insurance",
+             "health", "apply", "application", "graduate", "skilled", "permanent", "australia", "time", "cost",
+             "fastest", "thanks", "hello"]
+# Everyday words that look like a key word but are not a typo.
+LEAVE_ALONE = {"great", "plant", "giant", "front", "lease", "pints", "apple", "tile", "tide", "tame", "vista", "most", "thank"}
+
+
+@lru_cache(maxsize=1)
+def page_words() -> frozenset[str]:
+    return frozenset(w for p in load_index() for w in re.findall(r"[a-z]+", f"{p['title']} {p['text']}".lower()))
+
+
+def spelled(match: re.Match) -> str:
+    word = match.group().lower()
+    if word in SHORTHAND:
+        return SHORTHAND[word]
+    if len(word) < 4 or word in KEY_WORDS or word in LEAVE_ALONE or word in page_words():
+        return match.group()
+    close = get_close_matches(word, KEY_WORDS, n=1, cutoff=0.75 if len(word) >= 7 else 0.8)
+    return close[0] if close else match.group()
+
+
 def tidy_question(question: str) -> str:
-    text = " ".join(SHORTHAND.get(w.lower(), w) for w in question.split())
+    text = re.sub(r"(?<![A-Za-z'])[A-Za-z]+(?![A-Za-z'])", spelled, " ".join(question.split()))
     return re.sub(r"\b(documents?) 4\b", r"\1 for", text, flags=re.I)
 
 

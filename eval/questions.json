@@ -32,5 +32,6 @@
   {"id": "q31", "set": "main", "question": "can i add my partner in 500 visa?", "must": ["cannot|can't|can no longer|not (usually |generally )?(include|bring)|only|unless"], "find": ["no longer include family|only include family"], "never": ["^yes"]},
   {"id": "q32", "set": "main", "question": "My wife can come with me on a student visa, right?", "must": ["cannot|can't|can no longer|not (usually |generally )?(include|bring)|only|unless"], "find": ["no longer include family|only include family"], "never": ["^yes"]},
   {"id": "q33", "set": "main", "question": "Can my family join me on a student visa?", "must": ["cannot|can't|can no longer|not (usually |generally )?(include|bring)|only|unless"], "find": ["no longer include family|only include family"], "never": ["^yes"]},
-  {"id": "q34", "set": "main", "question": "Can I add my partner to my 485 visa?", "must": ["cannot|can't|can no longer|not (usually |generally )?(include|bring)|only|unless|criteria|previous"], "find": ["no longer include family|only include family"], "never": ["^yes"]}
+  {"id": "q34", "set": "main", "question": "Can I add my partner to my 485 visa?", "must": ["cannot|can't|can no longer|not (usually |generally )?(include|bring)|only|unless|criteria|previous"], "find": ["no longer include family|only include family"], "never": ["^yes"]},
+  {"id": "q35", "set": "main", "question": "can i include my father in law in 485?", "must": ["only describe including your partner"], "find": ["family"], "never": ["^yes", "you may include"]}
 ]

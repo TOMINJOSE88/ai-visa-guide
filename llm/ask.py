@@ -57,6 +57,25 @@ POINTERS = [
 ]
 
 
+class Source(BaseModel):
+    visa: str
+    title: str
+    url: str
+
+
+class Answer(BaseModel):
+    text: str
+    sources: list[Source]
+    written_by: str  # "ai", "saved" (a dated table), "search" (links only) or "none" (nothing found)
+
+
+def numbers(text: str) -> set[str]:
+    # 29,710 is 29710. An ordinary space is left alone: "485 500" is two numbers.
+    text = re.sub(r"(?<=\d)[,\u00a0\u2009\u202f](?=\d{3}\b)", "", text)
+    # 2,500.00 on the page is the same as 2,500 in an answer.
+    return {n.rstrip("0").rstrip(".") if "." in n else n for n in re.findall(r"\d+(?:\.\d+)?", text)}
+
+
 # Small talk gets a friendly reply without the AI. The whole message must be small talk,
 # so "hi, can I bring my partner?" is still treated as a question.
 HELLO = r"(hey|hi|hello|g'?day|yo|good (morning|afternoon|evening))( there| mate)?"
@@ -76,25 +95,6 @@ def small_talk(message: str) -> Answer | None:
         if re.fullmatch(pattern, plain):
             return Answer(text=text, sources=[], written_by="saved")
     return None
-
-
-class Source(BaseModel):
-    visa: str
-    title: str
-    url: str
-
-
-class Answer(BaseModel):
-    text: str
-    sources: list[Source]
-    written_by: str  # "ai", "saved" (a dated table), "search" (links only) or "none" (nothing found)
-
-
-def numbers(text: str) -> set[str]:
-    # 29,710 is 29710. An ordinary space is left alone: "485 500" is two numbers.
-    text = re.sub(r"(?<=\d)[,\u00a0\u2009\u202f](?=\d{3}\b)", "", text)
-    # 2,500.00 on the page is the same as 2,500 in an answer.
-    return {n.rstrip("0").rstrip(".") if "." in n else n for n in re.findall(r"\d+(?:\.\d+)?", text)}
 
 
 def not_found(question: str) -> Answer:

@@ -67,7 +67,7 @@ def search(question: str, visa: str | None = None, passages=None, limit: int = 6
     found, per_title = [], Counter()
     for points, i in ranked:
         # One long section must not crowd out everything else.
-        if points <= 0 or len(found) == limit or per_title[pool[i]["title"]] == 2:
+        if points <= 0 or len(found) == limit or per_title[pool[i]["title"]] == 4:
             continue
         per_title[pool[i]["title"]] += 1
         found.append(pool[i])

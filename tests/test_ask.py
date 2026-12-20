@@ -2,7 +2,7 @@ from fastapi.testclient import TestClient
 
 from api.main import app, llm_dependency
 from llm.adapter import FakeLLM
-from llm.ask import ask
+from llm.ask import ask, numbers
 from llm.search import load_index, search, visa_in
 
 PASSAGES = [
@@ -63,3 +63,9 @@ def test_only_a_few_short_earlier_questions_are_accepted():
     client = TestClient(app)
     for earlier in (["a"] * 4, ["x" * 301]):
         assert client.post("/ask", json={"question": "Can I work?", "earlier": earlier}).status_code == 422
+
+
+def test_cents_and_visa_numbers_do_not_confuse_the_number_check():
+    assert numbers("from AUD2,500.00") == numbers("AUD 2,500") == {"2500"}
+    assert numbers("485 500 189") == {"485", "500", "189"}
+    assert numbers("IELTS 6.0 or 6.5") == {"6", "6.5"}

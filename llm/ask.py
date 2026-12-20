@@ -38,8 +38,10 @@ class Answer(BaseModel):
 
 
 def numbers(text: str) -> set[str]:
-    text = re.sub(r"(?<=\d)[,\u00a0\u202f ](?=\d{3}\b)", "", text)  # 29,710 and 29 710 are 29710
-    return set(re.findall(r"\d+(?:\.\d+)?", text))
+    # 29,710 is 29710. An ordinary space is left alone: "485 500" is two numbers.
+    text = re.sub(r"(?<=\d)[,\u00a0\u2009\u202f](?=\d{3}\b)", "", text)
+    # 2,500.00 on the page is the same as 2,500 in an answer.
+    return {n.rstrip("0").rstrip(".") if "." in n else n for n in re.findall(r"\d+(?:\.\d+)?", text)}
 
 
 def as_sources(passages: list[dict]) -> list[Source]:

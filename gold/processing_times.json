@@ -1,0 +1,17 @@
+{
+  "as_at": "2026-12-20",
+  "page_updated": "2026-11-27",
+  "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times",
+  "attribution": "Australian Government Department of Home Affairs, CC BY 3.0 AU",
+  "note": "Read by hand from the processing time tool, with 20 December 2026 as the application date.",
+  "times": [
+    {"visa": "189", "stream": "Points-tested", "half": "3 months", "most": "10 months"},
+    {"visa": "485", "stream": "Post-Higher Education Work", "half": "20 days", "most": "3 months"},
+    {"visa": "485", "stream": "Post-Vocational Education Work", "half": "64 days", "most": "4 months"},
+    {"visa": "500", "stream": "Higher Education", "half": "27 days", "most": "7 months"},
+    {"visa": "500", "stream": "Vocational Education and Training", "half": "7 months", "most": "8 months"},
+    {"visa": "500", "stream": "Schools", "half": "18 days", "most": "7 months"},
+    {"visa": "500", "stream": "English courses (ELICOS)", "half": "16 days", "most": "57 days"},
+    {"visa": "500", "stream": "Postgraduate Research", "half": "32 days", "most": "3 months"}
+  ]
+}

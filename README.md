@@ -46,6 +46,10 @@ a minute to wake it up.
 
 ![The 189 points calculator](docs/screenshot-points.png)
 
+Processing times come from `gold/processing_times.json`, read by hand from the Home Affairs tool on
+20 December 2026 (Australian Government Department of Home Affairs, CC BY 3.0 AU). The chat shows the date
+with them and stops repeating them after 45 days.
+
 ## How accurate is the chat?
 
 A test of 30 questions with known answers from the official pages, including some it should not be able to

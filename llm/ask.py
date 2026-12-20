@@ -8,6 +8,7 @@ import re
 from pydantic import BaseModel
 
 from llm.adapter import LLM, LLMError
+from llm.processing import processing_answer
 from llm.search import load_index, search, visa_in, words
 
 SYSTEM = (
@@ -65,7 +66,7 @@ class Source(BaseModel):
 class Answer(BaseModel):
     text: str
     sources: list[Source]
-    written_by: str  # "ai", "search" (links only) or "none" (nothing found)
+    written_by: str  # "ai", "saved" (a dated table), "search" (links only) or "none" (nothing found)
 
 
 def numbers(text: str) -> set[str]:
@@ -121,6 +122,12 @@ def find(question: str, earlier: list[str], visa: str | None, passages) -> list[
 def ask(question: str, llm: LLM, visa: str | None = None, passages=None, earlier: list[str] | None = None) -> Answer:
     """earlier: the person's previous questions, oldest first. Answers are never fed back in."""
     earlier = list(earlier or [])
+    named = (visa_in(q) for q in [question, *reversed(earlier)])
+    timed = processing_answer(question, visa or next((v for v in named if v), None))
+    if timed:
+        text, url = timed
+        source = Source(visa="Home Affairs", title="Visa processing time guide", url=url)
+        return Answer(text=text, sources=[source], written_by="saved")
     found = find(question, earlier, visa, passages)
     if not found:
         return not_found(question)

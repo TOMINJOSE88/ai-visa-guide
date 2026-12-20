@@ -1,8 +1,11 @@
+from datetime import date
+
 from fastapi.testclient import TestClient
 
 from api.main import app, llm_dependency
 from llm.adapter import FakeLLM
 from llm.ask import ask, find, numbers
+from llm.processing import processing_answer
 from llm.search import load_index, search, visa_in
 
 PASSAGES = [
@@ -80,10 +83,20 @@ def test_a_plain_yes_about_family_is_not_shown():
     assert ask("can i add my partner in 500 visa?", FakeLLM("Yes, you can include your partner [S1].")).written_by == "search"
 
 
-def test_missing_times_and_fees_point_to_the_official_tool():
-    for question, title in (("which visa has fastest approval?", "Visa processing time guide"),
-                            ("How long does a 189 take to process?", "Visa processing time guide"),
-                            ("How much does the 189 visa cost?", "Visa Pricing Estimator")):
-        answer = ask(question, FakeLLM("NOT_FOUND"))
-        assert answer.written_by == "none" and [s.title for s in answer.sources] == [title], question
+def test_a_missing_fee_points_to_the_pricing_tool():
+    answer = ask("How much does the 189 visa cost?", FakeLLM("NOT_FOUND"))
+    assert answer.written_by == "none" and [s.title for s in answer.sources] == ["Visa Pricing Estimator"]
     assert ask("How long can I stay?", FakeLLM("NOT_FOUND")).sources == []
+
+
+def test_processing_times_come_from_the_dated_table_without_the_model():
+    text, _ = processing_answer("how long does a 189 take?", "189", today=date(2026, 12, 25))
+    assert "as at 20 December 2026" in text and "90% within 10 months" in text and "485" not in text
+    assert len(processing_answer("which visa has fastest approval?", None, today=date(2026, 12, 25))[0].splitlines()) == 10
+
+
+def test_old_times_are_not_repeated_and_other_questions_are_left_alone():
+    assert processing_answer("processing time?", None, today=date(2027, 3, 1)) is None
+    for question in ("How long can I stay on the 485?", "Which approved insurer do I need?",
+                     "How long does the 189 travel component last?"):
+        assert processing_answer(question, None, today=date(2026, 12, 25)) is None, question

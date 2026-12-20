@@ -111,3 +111,16 @@ def test_greetings_and_thanks_get_a_friendly_reply():
 def test_a_question_that_starts_with_hello_is_still_answered_as_a_question():
     assert small_talk("hi, can I bring my partner on a student visa?") is None
     assert small_talk("thanks, what documents do I need?") is None
+
+
+def test_other_ways_of_asking_how_long_a_visa_takes():
+    for question in ("485 grant time?", "what is the approval time for a 500", "how long to get my 485 granted?",
+                     "when will my 189 be approved?", "485 turnaround", "how long does it take to get a 189"):
+        assert processing_answer(question, None, today=date(2026, 12, 25)), question
+
+
+def test_questions_that_only_sound_like_processing_time():
+    for question in ("how long is the 485 granted for?", "will I get approved with IELTS 6?",
+                     "what is the application processing fee?", "how long does a skills assessment take?",
+                     "do I need approval from my sponsor?"):
+        assert processing_answer(question, None, today=date(2026, 12, 25)) is None, question

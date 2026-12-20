@@ -128,13 +128,13 @@ function graduateQuestions() {
       options: DEGREES, when: () => answers.age > 35 && answers.age < 50 && !passport()?.claim?.startsWith("holds a") },
     { id: "studied_in_australia", ask: "Did you study in Australia?", type: "choice", options: YES_NO,
       hint: () => "Answer yes if your course was with a provider registered on CRICOS." },
-    { id: "application_date", ask: "When will you apply for the visa?", type: "date", shortcut: { label: "Today", value: today() } },
+    { id: "application_date", ask: "When will you apply for the visa?", type: "date", min: today(), shortcut: { label: "Today", value: today() } },
     { id: "course_completion_date", ask: "When did your course finish?", type: "date", skip: "I don't know yet" },
     { id: "study_months", ask: "How many calendar months did you study, all courses together?", type: "number", min: 0, max: 600, whole: true },
     { id: "study_academic_years", ask: "How many academic years of study is that?", type: "number", min: 0, max: 30, skip: "Not sure" },
     { id: "english_test", ask: "Which English test did you take?", type: "choice", when: englishNeeded,
       options: [...tests.map((t) => ({ label: t, value: t })), { label: "I haven't taken one", value: null }] },
-    { id: "english_test_date", ask: "When did you take that test?", type: "date", when: () => englishNeeded() && !!answers.english_test },
+    { id: "english_test_date", ask: "When did you take that test?", type: "date", max: today(), when: () => englishNeeded() && !!answers.english_test },
     ...SKILLS.map((skill) => ({
       id: "score_" + skill, ask: `What was your ${skill} score?`, type: "number", min: 0, max: 3000,
       hint: () => (minimumScore(skill) === undefined ? "" : `The minimum for ${answers.english_test} is ${minimumScore(skill)}.`),
@@ -142,7 +142,7 @@ function graduateQuestions() {
     })),
     { id: "has_skills", ask: "Do you have a skills assessment for your occupation?", type: "choice", options: YES_NO,
       hint: () => "This matters for the post-vocational stream." },
-    { id: "skills_assessment_date", ask: "When was the skills assessment issued?", type: "date", when: () => answers.has_skills },
+    { id: "skills_assessment_date", ask: "When was the skills assessment issued?", type: "date", max: today(), when: () => answers.has_skills },
     { id: "skills_assessment_expiry", ask: "When does it expire?", type: "date", skip: "No expiry date", when: () => answers.has_skills },
     { id: "regional_years", ask: "How many years have you lived in a designated regional area?", type: "number", min: 0, max: 50,
       skip: "None, or not sure", hint: () => "This matters for the second post-higher-education stream." },
@@ -179,7 +179,7 @@ function skilledQuestions() {
     yesNo("k_occupation", "Is your occupation on the eligible skilled occupation list for the 189?", {
       link: { label: "Open the occupation list", url: OCCUPATION_LIST } }),
     yesNo("k_assessment", "Do you have a suitable skills assessment for that occupation?"),
-    { id: "k_assessment_date", ask: "When was the skills assessment issued?", type: "date", when: assessed },
+    { id: "k_assessment_date", ask: "When was the skills assessment issued?", type: "date", max: today(), when: assessed },
     { id: "k_assessment_expiry", ask: "When does it expire?", type: "date", skip: "No expiry date", when: assessed },
     { id: "k_english", ask: "What is your level of English?", type: "choice",
       hint: () => "Home Affairs sets test scores for each level. Check yours if you're not sure.", options: [
@@ -265,7 +265,7 @@ function studentQuestions() {
       when: () => inAustralia() && answers.s_visa === "other" },
     which("s_location_exemption", "To apply in Australia you need an exemption. Which applies to you?",
       "student_apply_location", () => inAustralia() && !blocked()),
-    { id: "application_date", ask: "When will you apply for the visa?", type: "date", shortcut: { label: "Today", value: today() } },
+    { id: "application_date", ask: "When will you apply for the visa?", type: "date", min: today(), shortcut: { label: "Today", value: today() } },
     { id: "s_school", ask: "Are you coming to study at a school (up to Year 12)?", type: "choice", options: YES_NO },
     { id: "s_year", ask: "Which school year will you begin?", type: "number", min: 1, max: 12, whole: true, when: () => answers.s_school },
     { id: "s_welfare", ask: "You're under 18. Do you have welfare arrangements in place?", type: "choice", options: YES_NO,
@@ -277,16 +277,16 @@ function studentQuestions() {
       () => !passport()?.exempt, 1),
     { id: "english_test", ask: "Which English test did you take?", type: "choice", when: englishAsked,
       options: [...tests.map((t) => ({ label: t, value: t })), { label: "I haven't taken one", value: null }] },
-    { id: "english_test_date", ask: "When did you take that test?", type: "date", when: tested },
+    { id: "english_test_date", ask: "When did you take that test?", type: "date", max: today(), when: tested },
     { id: "s_online", ask: "Did you take the whole test online or at home?", type: "choice", options: YES_NO, when: tested },
     { id: "s_overall", ask: "What was your overall score?", type: "number", min: 0, max: 3000, when: tested },
     { id: "s_elicos", ask: "How many weeks of English course (ELICOS) are packaged with your main course?", type: "number",
       min: 0, max: 200, whole: true, skip: "None", when: tested },
     { id: "s_oshc", ask: "Do you have Overseas Student Health Cover (OSHC)?", type: "choice", options: YES_NO },
     which("s_oshc_other", "A few students don't need OSHC. Which of these are you?", "student_health_cover", () => answers.s_oshc === false),
-    { id: "s_partner", ask: "Is a partner coming with you?", type: "choice", options: YES_NO },
-    { id: "s_children", ask: "How many children are coming with you?", type: "number", min: 0, max: 12, whole: true, skip: "None" },
-    { id: "s_school_children", ask: "How many of those children are school age?", type: "number", min: 0, max: 12, whole: true,
+    { id: "s_partner", ask: "Is a partner coming with you?", type: "choice", options: YES_NO, when: () => answers.age >= 18 },
+    { id: "s_children", ask: "How many children are coming with you?", type: "number", min: 0, max: 12, whole: true, skip: "None", when: () => answers.age >= 18 },
+    { id: "s_school_children", ask: "How many of those children are school age?", type: "number", min: 0, max: answers.s_children, whole: true,
       skip: "None", when: () => answers.s_children > 0 },
     which("s_family_exemption", "You can only include family with an exemption. Which applies?", "student_family", family),
     { id: "s_months", ask: "How many months will you stay to study?", type: "number", min: 1, max: 120, whole: true },
@@ -324,7 +324,7 @@ function buildStudentProfile() {
     english_overall: tested ? answers.s_overall : null,
     elicos_weeks: tested ? answers.s_elicos ?? 0 : 0,
     has_oshc: answers.s_oshc,
-    has_partner: answers.s_partner,
+    has_partner: !!answers.s_partner,
     children: answers.s_children ?? 0,
     school_age_children: answers.s_school_children ?? 0,
     stay_months: answers.s_months,
@@ -461,6 +461,10 @@ function drawAnswerBox(card, question, hint) {
 
   const error = el("p", { class: "error", role: "alert" });
   const input = el("input", { type: question.type, "aria-label": question.ask, autocomplete: "off" });
+  if (question.type === "date") {
+    if (question.min) input.setAttribute("min", question.min);
+    if (question.max) input.setAttribute("max", question.max);
+  }
   if (question.type === "number") {
     input.setAttribute("step", question.whole ? "1" : "any");
     input.setAttribute("inputmode", question.whole ? "numeric" : "decimal");
@@ -486,6 +490,8 @@ function drawAnswerBox(card, question, hint) {
         error.textContent = "Pick a full date: day, month and year.";
         return;
       }
+      if (question.min && text < question.min) { error.textContent = `Pick ${niceDate(question.min)} or later.`; return; }
+      if (question.max && text > question.max) { error.textContent = `Pick ${niceDate(question.max)} or earlier.`; return; }
       reply(question, hint, text, niceDate(text));
     } else {
       if (!text) { error.textContent = "Type an answer first."; return; }

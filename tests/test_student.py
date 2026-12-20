@@ -1,3 +1,4 @@
+import pytest
 from datetime import date
 
 from visa_engine.rules import load_rules
@@ -63,3 +64,10 @@ def test_family_needs_an_exemption():
 
 def test_no_approved_rules_means_not_eligible():
     assert assess_student(person(), []).eligible is False
+
+
+@pytest.mark.parametrize("family", [dict(age=5, has_partner=True), dict(age=17, children=1),
+                                    dict(children=1, school_age_children=2), dict(school_age_children=1)])
+def test_impossible_family_answers_are_refused(family):
+    with pytest.raises(ValueError):
+        person(**family)

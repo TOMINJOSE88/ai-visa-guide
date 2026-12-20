@@ -7,7 +7,7 @@ from datetime import date
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from visa_engine.checks import months_before, result
 from visa_engine.models import CheckResult, Rule, VisaResult
@@ -44,6 +44,14 @@ class StudentProfile(BaseModel):
     travel_from: Literal["elsewhere", "east_or_southern_africa", "west_africa"] = "elsewhere"
     returning_to_africa: bool = False
     exceptions_claimed: list[str] = []  # labels copied from the rules
+
+    @model_validator(mode="after")
+    def family_makes_sense(self):
+        if self.age < 18 and (self.has_partner or self.children):
+            raise ValueError("a partner or children can only be included from age 18")
+        if self.school_age_children > self.children:
+            raise ValueError("there cannot be more school-age children than children")
+        return self
 
 
 def claimed(profile: StudentProfile, rule: Rule) -> list[str]:

@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 
 from api.main import app, llm_dependency
 from llm.adapter import FakeLLM
-from llm.ask import ask, find, numbers
+from llm.ask import ask, find, numbers, small_talk
 from llm.processing import processing_answer
 from llm.search import load_index, search, visa_in
 
@@ -100,3 +100,14 @@ def test_old_times_are_not_repeated_and_other_questions_are_left_alone():
     for question in ("How long can I stay on the 485?", "Which approved insurer do I need?",
                      "How long does the 189 travel component last?"):
         assert processing_answer(question, None, today=date(2026, 12, 25)) is None, question
+
+
+def test_greetings_and_thanks_get_a_friendly_reply():
+    for message in ("hey how are you?", "Hi!", "G'day mate", "thank you so much"):
+        answer = ask(message, FakeLLM("NOT_FOUND"))
+        assert answer.written_by == "saved" and "485, 500 or 189" in answer.text, message
+
+
+def test_a_question_that_starts_with_hello_is_still_answered_as_a_question():
+    assert small_talk("hi, can I bring my partner on a student visa?") is None
+    assert small_talk("thanks, what documents do I need?") is None

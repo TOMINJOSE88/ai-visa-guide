@@ -57,6 +57,27 @@ POINTERS = [
 ]
 
 
+# Small talk gets a friendly reply without the AI. The whole message must be small talk,
+# so "hi, can I bring my partner?" is still treated as a question.
+HELLO = r"(hey|hi|hello|g'?day|yo|good (morning|afternoon|evening))( there| mate)?"
+HOW = r"how (are|r) (you|u)( doing| going| today)?|how'?s it going"
+SMALL_TALK = [
+    (rf"({HELLO}[ ,!.]*)?({HOW})|{HELLO}",
+     "G'day! I'm doing well, thanks. Ask me about the 485, 500 or 189 visa, such as who can apply, "
+     "what documents you need or how long it takes."),
+    (r"(ok |okay )?(thanks|thank you|cheers|ta)( so much| a lot| mate)?",
+     "You're welcome! Ask me anything else about the 485, 500 or 189 visa."),
+]
+
+
+def small_talk(message: str) -> Answer | None:
+    plain = " ".join(message.lower().replace("’", "'").split()).strip(" ?!.,")
+    for pattern, text in SMALL_TALK:
+        if re.fullmatch(pattern, plain):
+            return Answer(text=text, sources=[], written_by="saved")
+    return None
+
+
 class Source(BaseModel):
     visa: str
     title: str
@@ -121,6 +142,9 @@ def find(question: str, earlier: list[str], visa: str | None, passages) -> list[
 
 def ask(question: str, llm: LLM, visa: str | None = None, passages=None, earlier: list[str] | None = None) -> Answer:
     """earlier: the person's previous questions, oldest first. Answers are never fed back in."""
+    chat = small_talk(question)
+    if chat:
+        return chat
     earlier = list(earlier or [])
     named = (visa_in(q) for q in [question, *reversed(earlier)])
     timed = processing_answer(question, visa or next((v for v in named if v), None))

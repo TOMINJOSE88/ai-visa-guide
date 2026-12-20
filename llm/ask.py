@@ -44,6 +44,18 @@ def family_rules(question: str, visa: str | None, passages) -> list[dict]:
     return found
 
 
+# Things the saved pages do not give, and the official tool that does. Links copied from those pages.
+HOME = "https://immi.homeaffairs.gov.au/visas/"
+POINTERS = [
+    (r"processing|approv|fastest|quicke|how long .*\b(take|wait|decision|process)|wait(ing)? time",
+     "I don't have processing times, and they change often. Home Affairs' processing time guide has them.",
+     "Visa processing time guide", HOME + "getting-a-visa/visa-processing-times/global-visa-processing-times"),
+    (r"\bcosts?\b|\bfees?\b|\bprice",
+     "I don't have that fee. Home Affairs' Visa Pricing Estimator works it out.",
+     "Visa Pricing Estimator", HOME + "visa-pricing-estimator"),
+]
+
+
 class Source(BaseModel):
     visa: str
     title: str
@@ -61,6 +73,14 @@ def numbers(text: str) -> set[str]:
     text = re.sub(r"(?<=\d)[,\u00a0\u2009\u202f](?=\d{3}\b)", "", text)
     # 2,500.00 on the page is the same as 2,500 in an answer.
     return {n.rstrip("0").rstrip(".") if "." in n else n for n in re.findall(r"\d+(?:\.\d+)?", text)}
+
+
+def not_found(question: str) -> Answer:
+    """Say so plainly, and point to the official tool when there is one."""
+    for pattern, text, title, url in POINTERS:
+        if re.search(pattern, question, re.I):
+            return Answer(text=text, sources=[Source(visa="All visas", title=title, url=url)], written_by="none")
+    return Answer(text=NOT_FOUND_TEXT, sources=[], written_by="none")
 
 
 def as_sources(passages: list[dict]) -> list[Source]:
@@ -103,7 +123,7 @@ def ask(question: str, llm: LLM, visa: str | None = None, passages=None, earlier
     earlier = list(earlier or [])
     found = find(question, earlier, visa, passages)
     if not found:
-        return Answer(text=NOT_FOUND_TEXT, sources=[], written_by="none")
+        return not_found(question)
     listed = "\n\n".join(f"[S{i}] Subclass {p['visa']}: {p['title']}\n{p['text']}" for i, p in enumerate(found, 1))
     try:
         before = "".join(f"- {q}\n" for q in earlier)
@@ -112,6 +132,6 @@ def ask(question: str, llm: LLM, visa: str | None = None, passages=None, earlier
     except LLMError:
         return Answer(text=UNCHECKED_TEXT, sources=as_sources(found[:3]), written_by="search")
     if reply.strip().strip(".").upper().startswith("NOT_FOUND"):
-        return Answer(text=NOT_FOUND_TEXT, sources=[], written_by="none")
+        return not_found(question)
     return checked(reply, " ".join([*earlier, question]), found, question) or Answer(text=UNCHECKED_TEXT, sources=as_sources(found[:3]),
                                                      written_by="search")

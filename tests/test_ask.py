@@ -78,3 +78,12 @@ def test_a_family_question_always_sees_who_is_allowed():
 
 def test_a_plain_yes_about_family_is_not_shown():
     assert ask("can i add my partner in 500 visa?", FakeLLM("Yes, you can include your partner [S1].")).written_by == "search"
+
+
+def test_missing_times_and_fees_point_to_the_official_tool():
+    for question, title in (("which visa has fastest approval?", "Visa processing time guide"),
+                            ("How long does a 189 take to process?", "Visa processing time guide"),
+                            ("How much does the 189 visa cost?", "Visa Pricing Estimator")):
+        answer = ask(question, FakeLLM("NOT_FOUND"))
+        assert answer.written_by == "none" and [s.title for s in answer.sources] == [title], question
+    assert ask("How long can I stay?", FakeLLM("NOT_FOUND")).sources == []

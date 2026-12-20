@@ -51,3 +51,15 @@ def test_the_api_answers_and_rejects_empty_questions():
         assert client.post("/ask", json={"question": "x" * 301}).status_code == 422
     finally:
         app.dependency_overrides.clear()
+
+
+def test_a_follow_up_uses_the_question_before_it():
+    llm = FakeLLM("You must show AUD29,710 [S1].")
+    answer = ask("and for that?", llm, passages=PASSAGES, earlier=["How much money for a student visa?"])
+    assert answer.written_by == "ai" and "EARLIER QUESTIONS" in llm.calls[0][1]
+
+
+def test_only_a_few_short_earlier_questions_are_accepted():
+    client = TestClient(app)
+    for earlier in (["a"] * 4, ["x" * 301]):
+        assert client.post("/ask", json={"question": "Can I work?", "earlier": earlier}).status_code == 422

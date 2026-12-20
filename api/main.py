@@ -6,7 +6,7 @@ Then open http://127.0.0.1:8000/docs to try it in the browser.
 """
 
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
@@ -135,6 +135,7 @@ class Question(BaseModel):
 
     question: str = Field(min_length=3, max_length=300)
     visa: Literal["485", "500", "189"] | None = None
+    earlier: list[Annotated[str, Field(max_length=300)]] = Field(default=[], max_length=3)
 
 
 @app.post("/ask", response_model=Answer)
@@ -143,7 +144,7 @@ def ask_question(asked: Question, visitor: str = Depends(enforce_rate_limit),
     """A typed question, answered from the official pages with links. It never decides eligibility."""
     if not app.state.limits.ai_allowed(visitor):
         llm = NoLLM()
-    return ask(asked.question, llm, asked.visa)
+    return ask(asked.question, llm, asked.visa, earlier=asked.earlier)
 
 
 class FreshStaticFiles(StaticFiles):

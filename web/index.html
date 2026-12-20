@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=ask2">
+  <link rel="stylesheet" href="style.css?v=chat2">
 </head>
 <body>
   <!-- The Southern Cross -->
@@ -43,6 +43,21 @@
     <p id="rules-note"></p>
   </footer>
 
-  <script src="app.js?v=ask2"></script>
+  <button type="button" id="chat-open" class="chat-open">Ask AI</button>
+  <aside id="chat" class="chat" role="dialog" aria-label="Chat about visas" hidden>
+    <div class="chat-head">
+      <strong>Visa chat</strong>
+      <button type="button" id="chat-clear" class="quiet">Clear</button>
+      <button type="button" id="chat-close" class="quiet">Close</button>
+    </div>
+    <div id="chat-log" class="chat-log" aria-live="polite"></div>
+    <form id="chat-form" class="chat-form" novalidate>
+      <input id="chat-input" type="text" maxlength="300" autocomplete="off" aria-label="Your question" placeholder="Can I bring my partner?">
+      <button type="submit">Send</button>
+    </form>
+    <p class="chat-note">Not migration advice. Don't include your name or passport number.</p>
+  </aside>
+
+  <script src="app.js?v=chat2"></script>
 </body>
 </html>

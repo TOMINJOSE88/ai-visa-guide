@@ -5,7 +5,7 @@
 Check the rules for three Australian visas: Temporary Graduate (485), Student (500) and Skilled Independent (189). Every result links
 back to the official page or regulation it comes from.
 
-![The guide asking one question at a time](docs/screenshot-top.png)
+![A 30 second tour: the questions, a 189 points result and the chat](docs/demo.gif)
 
 **The rule that shapes the whole project: Python decides, the AI only explains.**
 Eligibility is plain code comparing a person's answers with approved rules. A language model may rewrite the
@@ -36,6 +36,9 @@ a minute to wake it up.
   passages only, with links. An answer whose citations or numbers don't match the passages is not shown.
   If the pages don't say, it tells you.
   Follow-up questions work: your last few questions are sent with the new one.
+- Common or risky questions get **text written in advance, not AI**: greetings, processing times, document
+  lists, "am I eligible?" (which points to the eligibility check), visa refusals, and whether relatives such as
+  parents can be included. Typos in key words are corrected first.
 - Shows each rule as pass or fail with the reason and a link to its source.
 - For each stream you meet, shows a **checklist of documents** you may need, in Home Affairs' own wording.
   A checklist appears only after a person has approved it (`python pipeline/documents.py --approve all`, adding `500` or `189` for those visas).
@@ -66,7 +69,11 @@ the chat is always right. Five questions were held out from tuning, and they pas
 Real use then found a mistake the test had missed: "can I add my partner in 500 visa?" was answered "Yes",
 from the list of partner documents, although most student visa applicants can no longer include family. Family
 questions now always see the rule on who is allowed, a plain "Yes" to them is not shown, and four such
-questions were added to the test. The full test has not been run again since.
+questions were added to the test.
+
+The test now has 35 questions. A later run reached the free AI key's daily limit, so only 13 ran: all 13 were
+correct and 22 were not run ([partial report](eval/report-partial.md)). There is **no full score for the current
+chat yet**.
 
 ```
 python eval/run.py --search-only   # free: does the search find the right text?
@@ -88,8 +95,8 @@ Migration Regulations   raw       clean      approved   Python          FastAPI 
 | **Silver** | Clean sections and tables, one row per heading | `pipeline/parse.py` |
 | **Gold** | 27 rules (13 for 485, 8 for 500, 6 for 189) with value, exceptions, source link, legal reference and the date a human approved them | `gold/*.json`, `pipeline/gold.py` |
 | **Engine** | One small function per rule, and `assess()` over all streams | `visa_engine/` |
-| **API** | `POST /assess`, `POST /explain`, `GET /rules`, `GET /examples`, `GET /health` | `api/` |
-| **AI layer** | A model adapter (Groq today) and a citation guard | `llm/` |
+| **API** | `POST /assess`, `POST /explain`, `POST /ask`, `GET /rules`, `GET /examples`, `GET /health` | `api/` |
+| **AI layer** | A model adapter (Groq today), keyword search for the chat, fixed replies, and guards | `llm/` |
 
 ### Design decisions
 
@@ -191,11 +198,11 @@ python pipeline/fetch.py 189
 python pipeline/parse.py 189
 python pipeline/gold.py 189
 
-# the text the question box searches (run after any fetch and parse)
+# the text the chat searches (run after any fetch and parse)
 python pipeline/qa_index.py
 ```
 
-`fetch.py` reads four public pages, identifies itself honestly, waits between requests, and stops if the site
+`fetch.py` reads only a few public pages, identifies itself honestly, waits between requests, and stops if the site
 refuses (HTTP 403). It saves nothing unless every page succeeds.
 
 ## Tests
@@ -204,7 +211,7 @@ The tests cover the engine at the edges of every rule (exactly 35 and 36, exactl
 all English tests at their minimum and one point below, exceptions, missing data, the API, the request limits,
 and the AI guard using a fake model, so they run offline and need no key. The sample people are checked on
 several dates, including a leap day. GitHub Actions runs the tests, then builds and starts the Docker image,
-on every push. `pipeline/` is not covered by automated tests yet.
+on every push. The parser and the change detection in `gold.py` are tested on small made-up pages.
 
 ## Limits
 
@@ -215,20 +222,25 @@ on every push. `pipeline/` is not covered by automated tests yet.
   pages alone and have not been checked against the legislation.
 - **Rules can go out of date.** Nothing yet warns when a regulation version changes. Run `pipeline/gold.py`
   after a fresh fetch to see changes to web-page values. Values taken from the regulations have no automatic check.
-- **The AI can still word things badly.** The guard checks citations and the verdict, not every number inside
-  a sentence. The verdicts and pass or fail marks always come from Python, never from the model.
-- **No deployment yet.** Request counts are kept in memory, which suits one container.
+- **The chat can still be wrong.** Its guards check citations and numbers, not whether a sentence is a fair
+  reading of the page. The verdicts and pass or fail marks always come from Python, never from the model.
+- **The pages were copied once.** Nothing fetches them again or warns when they change, and processing times
+  were read by hand.
+- **A small daily AI allowance.** The free key allows about 100 AI requests a day. After that, questions that
+  need the AI get links to the pages instead. Fixed replies and the eligibility checks keep working.
+- **One small server.** It runs on a free host that sleeps when idle, and request counts are kept in memory.
 
 ## Layout
 
 ```
 api/            FastAPI app and request limits
 visa_engine/    models, rule loader, checks, assess(), examples, command-line tool
-llm/            model adapter and the citation guard
+llm/            model adapter, search, fixed replies and the guards
 gold/           the approved rules (JSON)
 pipeline/       fetch, parse and approve scripts
 web/            the page: plain HTML, CSS and JavaScript
 tests/          pytest suite
+eval/           questions with known answers, and the chat accuracy reports
 docs/           screenshots
 ```
 
